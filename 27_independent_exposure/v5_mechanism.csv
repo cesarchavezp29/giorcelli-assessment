@@ -1,0 +1,10 @@
+test,spec,b,se,p,n,effect_of_tripling
+prewar share on asinh(THOR tons),region FE,-1.3746158146314087,0.1902206619821023,4.958653074309864e-13,8005,-1.5101698261515901
+prewar share on asinh(THOR tons),"region FE + log pop, area, density",0.09222923507543403,0.10319161747246051,0.37144671058030276,8005,0.10132417102833169
+prewar share on asinh(THOR tons),"province FE + log pop, area",0.0762473719312379,0.10568138479373655,0.4706121089424311,8005,0.08376629978230586
+"prewar share, treated vs control layer: P0 package layers",region FE,-2.6820236126291723,1.328465554008197,0.04349882675060011,2412,
+"prewar share, treated vs control layer: P0 package layers",region FE + log pop,0.49472099350694676,0.9042719371035939,0.5843147297527791,2412,
+"prewar share, treated vs control layer: C1 published pairs, layers rebuilt (B, rook)",region FE,-2.5729079857743113,1.3337997203239818,0.05373008735339118,2350,
+"prewar share, treated vs control layer: C1 published pairs, layers rebuilt (B, rook)",region FE + log pop,0.48627648949065494,0.8873885647674677,0.5837015317593113,2350,
+"prewar share, treated vs control layer: C5 frozen protocol, official ISTAT covariates, THOR targets (B)",region FE,-0.4040440446876391,1.1614814966392253,0.7279381548525792,3428,
+"prewar share, treated vs control layer: C5 frozen protocol, official ISTAT covariates, THOR targets (A)",region FE,-1.6651810796499693,1.1783459847792983,0.15761126232782474,3369,

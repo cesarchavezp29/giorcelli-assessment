@@ -1,0 +1,49 @@
+definition,rows,unique_date_loc,tons,universe,window,targets,naf,printed,ratio_to_printed
+assigned | all dates | all targets | all NAF,21779,4873,394606.875,assigned,all dates,all targets,all NAF,402045.0,0.9814992724694996
+assigned | all dates | all targets | 12 AF,14217,3221,213616.25,assigned,all dates,all targets,12 AF,402045.0,0.5313242298747652
+assigned | all dates | ground | all NAF,3913,682,57191.5,assigned,all dates,ground,all NAF,57722.0,0.9908093967637989
+assigned | all dates | ground | 12 AF,3143,524,42000.5,assigned,all dates,ground,12 AF,57722.0,0.7276341776099234
+assigned | all dates | transport | all NAF,4581,1196,74191.0,assigned,all dates,transport,all NAF,74332.0,0.9981031049884302
+assigned | all dates | transport | 12 AF,3078,741,41178.0,assigned,all dates,transport,12 AF,74332.0,0.5539740623150191
+assigned | all dates | ground+transport | all NAF,8494,1774,131382.5,assigned,all dates,ground+transport,all NAF,,
+assigned | all dates | ground+transport | 12 AF,6221,1186,83178.5,assigned,all dates,ground+transport,12 AF,,
+assigned | from 1944-03-01 | all targets | all NAF,13821,3059,251399.37,assigned,from 1944-03-01,all targets,all NAF,,
+assigned | from 1944-03-01 | all targets | 12 AF,9270,1940,133303.5,assigned,from 1944-03-01,all targets,12 AF,,
+assigned | from 1944-03-01 | ground | all NAF,2800,510,43921.0,assigned,from 1944-03-01,ground,all NAF,44308.0,0.9912656856549608
+assigned | from 1944-03-01 | ground | 12 AF,2141,379,30696.0,assigned,from 1944-03-01,ground,12 AF,44308.0,0.6927868556468357
+assigned | from 1944-03-01 | transport | all NAF,2895,781,39049.0,assigned,from 1944-03-01,transport,all NAF,38212.0,1.0219041138909244
+assigned | from 1944-03-01 | transport | 12 AF,1928,476,19008.0,assigned,from 1944-03-01,transport,12 AF,38212.0,0.4974353606197006
+assigned | from 1944-03-01 | ground+transport | all NAF,5695,1208,82970.0,assigned,from 1944-03-01,ground+transport,all NAF,82520.0,1.0054532234609792
+assigned | from 1944-03-01 | ground+transport | 12 AF,4069,792,49704.0,assigned,from 1944-03-01,ground+transport,12 AF,82520.0,0.6023267086766845
+assigned | from 1944-04-01 | all targets | all NAF,13162,2900,228858.37,assigned,from 1944-04-01,all targets,all NAF,,
+assigned | from 1944-04-01 | all targets | 12 AF,8902,1847,120878.5,assigned,from 1944-04-01,all targets,12 AF,,
+assigned | from 1944-04-01 | ground | all NAF,2668,490,41206.0,assigned,from 1944-04-01,ground,all NAF,44308.0,0.9299900695134061
+assigned | from 1944-04-01 | ground | 12 AF,2057,368,28449.0,assigned,from 1944-04-01,ground,12 AF,44308.0,0.6420736661550961
+assigned | from 1944-04-01 | transport | all NAF,2733,739,32120.0,assigned,from 1944-04-01,transport,all NAF,38212.0,0.84057364178792
+assigned | from 1944-04-01 | transport | 12 AF,1841,452,15598.0,assigned,from 1944-04-01,transport,12 AF,38212.0,0.4081963781011201
+assigned | from 1944-04-01 | ground+transport | all NAF,5401,1146,73326.0,assigned,from 1944-04-01,ground+transport,all NAF,82520.0,0.888584585555017
+assigned | from 1944-04-01 | ground+transport | 12 AF,3898,757,44047.0,assigned,from 1944-04-01,ground+transport,12 AF,82520.0,0.5337736306349976
+all Italy rows | all dates | all targets | all NAF,23689,5269,417004.625,all Italy rows,all dates,all targets,all NAF,402045.0,1.037208832344638
+all Italy rows | all dates | all targets | 12 AF,15005,3417,221972.0,all Italy rows,all dates,all targets,12 AF,402045.0,0.5521073511671579
+all Italy rows | all dates | ground | all NAF,4299,743,61283.5,all Italy rows,all dates,ground,all NAF,57722.0,1.0617009112643359
+all Italy rows | all dates | ground | 12 AF,3311,557,43524.5,all Italy rows,all dates,ground,12 AF,57722.0,0.7540365891687745
+all Italy rows | all dates | transport | all NAF,5263,1333,78869.0,all Italy rows,all dates,transport,all NAF,74332.0,1.0610369692729915
+all Italy rows | all dates | transport | 12 AF,3502,825,44561.0,all Italy rows,all dates,transport,12 AF,74332.0,0.5994860894365818
+all Italy rows | all dates | ground+transport | all NAF,9562,1961,140152.5,all Italy rows,all dates,ground+transport,all NAF,,
+all Italy rows | all dates | ground+transport | 12 AF,6813,1302,88085.5,all Italy rows,all dates,ground+transport,12 AF,,
+all Italy rows | from 1944-03-01 | all targets | all NAF,15135,3321,264933.12,all Italy rows,from 1944-03-01,all targets,all NAF,,
+all Italy rows | from 1944-03-01 | all targets | 12 AF,9814,2070,139105.25,all Italy rows,from 1944-03-01,all targets,12 AF,,
+all Italy rows | from 1944-03-01 | ground | all NAF,3050,548,46762.0,all Italy rows,from 1944-03-01,ground,all NAF,44308.0,1.0553850320483886
+all Italy rows | from 1944-03-01 | ground | 12 AF,2195,395,31176.0,all Italy rows,from 1944-03-01,ground,12 AF,44308.0,0.7036201137492101
+all Italy rows | from 1944-03-01 | transport | all NAF,3478,891,42173.0,all Italy rows,from 1944-03-01,transport,all NAF,38212.0,1.103658536585366
+all Italy rows | from 1944-03-01 | transport | 12 AF,2293,544,21695.0,all Italy rows,from 1944-03-01,transport,12 AF,38212.0,0.5677535852611745
+all Italy rows | from 1944-03-01 | ground+transport | all NAF,6528,1345,88935.0,all Italy rows,from 1944-03-01,ground+transport,all NAF,82520.0,1.0777387300048473
+all Italy rows | from 1944-03-01 | ground+transport | 12 AF,4488,875,52871.0,all Italy rows,from 1944-03-01,ground+transport,12 AF,82520.0,0.64070528356762
+all Italy rows | from 1944-04-01 | all targets | all NAF,14463,3155,241881.12,all Italy rows,from 1944-04-01,all targets,all NAF,,
+all Italy rows | from 1944-04-01 | all targets | 12 AF,9442,1975,126502.25,all Italy rows,from 1944-04-01,all targets,12 AF,,
+all Italy rows | from 1944-04-01 | ground | all NAF,2918,528,44047.0,all Italy rows,from 1944-04-01,ground,all NAF,44308.0,0.994109415906834
+all Italy rows | from 1944-04-01 | ground | 12 AF,2111,384,28929.0,all Italy rows,from 1944-04-01,ground,12 AF,44308.0,0.6529069242574704
+all Italy rows | from 1944-04-01 | transport | all NAF,3307,844,34957.0,all Italy rows,from 1944-04-01,transport,all NAF,38212.0,0.9148173348686277
+all Italy rows | from 1944-04-01 | transport | 12 AF,2202,518,18107.0,all Italy rows,from 1944-04-01,transport,12 AF,38212.0,0.4738563801947032
+all Italy rows | from 1944-04-01 | ground+transport | all NAF,6225,1278,79004.0,all Italy rows,from 1944-04-01,ground+transport,all NAF,82520.0,0.9573921473582162
+all Italy rows | from 1944-04-01 | ground+transport | 12 AF,4313,838,47036.0,all Italy rows,from 1944-04-01,ground+transport,12 AF,82520.0,0.5699951526902569

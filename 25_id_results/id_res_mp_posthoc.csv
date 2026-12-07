@@ -1,0 +1,17 @@
+test,outcome,spec,b,se,p,N,ncl,F,pboot
+MP-ID4-fix,tot_ad,FWL 2SLS base (base check = 83.551),83.55099684039617,27.82025861303019,.0036284641005458,5443,76,48.55017343690868,
+MP-ID4-fix,reduced form FWL,base,.6403242089631208,.1987533347782907,.0018859668492841,5443,76,,
+MP-ID4-fix,tot_ad,FWL 2SLS front (base check = 83.551),82.81777979953287,26.92203191965028,.0029255386413212,5443,76,47.71814407666655,
+MP-ID4-fix,reduced form FWL,front,.63267505141424,.1881462610477536,.0012178580009062,5443,76,,
+MP-ID1-boot,produzione_due,"areg joint pre-ERP leads, cluster Wald F",5.69926917966554,,3.98464070957e-07,2301,76,13,
+MP-ID1-boot,produzione_due,"joint pre-ERP leads, WCR Webb p",5.699269433497046,,,,,13,.1647164716471647
+MP-ID1-boot,produzione_due,"joint 1945-1950 leads, WCR Webb p",4.998764540249525,,,,,6,.0839083908390839
+MP-ID1-boot,vino,"areg joint pre-ERP leads, cluster Wald F",5.496483498535387,,7.07181987668e-07,2328,76,13,
+MP-ID1-boot,vino,"joint pre-ERP leads, WCR Webb p",5.496483520522484,,,,,13,.345034503450345
+MP-ID1-boot,vino,"joint 1945-1950 leads, WCR Webb p",.778660720325888,,,,,6,.7952795279527953
+MP-ID1-boot,uva,"areg joint pre-ERP leads, cluster Wald F",4.722921106174623,,6.72006104163e-06,2328,76,13,
+MP-ID1-boot,uva,"joint pre-ERP leads, WCR Webb p",4.722921080205641,,,,,13,.4486448644864486
+MP-ID1-boot,uva,"joint 1945-1950 leads, WCR Webb p",.7047006949544864,,,,,6,.8261826182618262
+MP-ID1-boot,trattrici,"areg joint pre-ERP leads, cluster Wald F",7.546047495427584,,1.42946367768e-08,2199,76,11,
+MP-ID1-boot,trattrici,"joint pre-ERP leads, WCR Webb p",7.545828082867978,,,,,11,.1765176517651765
+MP-ID1-boot,trattrici,"joint 1945-1950 leads, WCR Webb p",3.878805544175891,,,,,5,.0209020902090209

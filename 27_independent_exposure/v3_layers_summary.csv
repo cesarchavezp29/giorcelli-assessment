@@ -1,0 +1,4 @@
+adjacency,treated_layer_pkg,rebuilt,common,pkg_only,rebuilt_only,control_layer_pkg,c_rebuilt,c_common,c_pkg_only,c_rebuilt_only,0903A treated layer adjacent to THOR-bombed,0903A treated layer bombed itself,0903A control layer adjacent to THOR-bombed,0903A control layer bombed itself,0903B treated layer adjacent to THOR-bombed,0903B treated layer bombed itself,0903B control layer adjacent to THOR-bombed,0903B control layer bombed itself,0908B treated layer adjacent to THOR-bombed,0908B treated layer bombed itself,0908B control layer adjacent to THOR-bombed,0908B control layer bombed itself
+rook,1382,1364,1341,41,23,1054,1058,1024,30,34,1178,68,58,4,1269,34,49,4,1263,34,46,4
+queen,1382,1389,1365,17,24,1054,1079,1043,11,36,1195,68,58,4,1281,34,49,4,1275,34,46,4
+tolerance 50 m,1382,1390,1366,16,24,1054,1082,1044,10,38,1195,68,58,4,1281,34,49,4,1275,34,46,4

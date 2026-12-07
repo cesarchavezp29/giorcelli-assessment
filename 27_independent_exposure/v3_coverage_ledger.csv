@@ -1,0 +1,9 @@
+status,records,tons,missing_tons
+coordinates inside polygon,9730,115564.12,1911
+"coordinates, no municipality within 2 km",875,14889.75,98
+name approximate,782,18663.87,25
+name exact,10914,252558.805,357
+nearest polygon within 2 km,353,7822.08,10
+"no coordinates, not identified",1032,7481.0,214
+"no coordinates, unique name",3,27.0,0
+ALL,23689,417006.625,2615

@@ -1,0 +1,31 @@
+level,name,wheat_1937_thousand_q,maize_1937_thousand_q,source_page_pdf,printed_page,prov_num,produzione_due,agri_code,name_1951,pkg_thousand_q,implied_maize_thousand_q,pkg_ge_wheat,n_prov,official_wheat_plus_maize,ratio
+province,Torino,1039.0,,74.0,59.0,82.0,1.72517e+06,82.0,Torino,1725.17,686.1700439453125,True,,,
+province,Vercelli,662.0,,74.0,59.0,89.0,1.13921e+06,89.0,Vercelli,1139.21,477.2099609375,True,,,
+province,Novara,414.0,,74.0,59.0,52.0,1.04568e+06,52.0,Novara,1045.68,631.6800537109375,True,,,
+province,Cuneo,1717.0,,74.0,59.0,23.0,2.87668e+06,23.0,Cuneo,2876.68,1159.679931640625,True,,,
+province,Asti,676.0,,74.0,59.0,8.0,1.03159e+06,8.0,Asti,1031.59,355.5899658203125,True,,,
+province,Alessandria,1893.0,,74.0,59.0,2.0,2.30834e+06,2.0,Alessandria,2308.34,415.340087890625,True,,,
+province,Aosta,273.0,,74.0,59.0,4.0,485920.0,4.0,Aosta,485.92,212.92001342773438,True,,,
+province,Imperia,26.0,,74.0,59.0,39.0,25980.0,39.0,Imperia,25.98,-0.020000457763671875,True,,,
+province,Savona,87.0,,74.0,59.0,78.0,114630.0,78.0,Savona,114.63,27.62999725341797,True,,,
+province,Genova,84.0,,74.0,59.0,36.0,111690.0,36.0,Genova,111.69,27.69000244140625,True,,,
+province,La Spezia,45.0,,74.0,59.0,75.0,146500.0,75.0,La Spezia,146.5,101.5,True,,,
+province,Varese,193.0,,74.0,59.0,88.0,391280.0,88.0,Varese,391.28,198.27999877929688,True,,,
+province,Como,324.0,,74.0,59.0,24.0,764160.0,24.0,Como,764.16,440.15997314453125,True,,,
+province,Sondrio,7.0,,74.0,59.0,74.0,52880.0,74.0,Sondrio,52.88,45.880001068115234,True,,,
+province,Milano,1509.0,,74.0,59.0,46.0,3.55188e+06,46.0,Milano,3551.88,2042.8798828125,True,,,
+province,Bergamo,682.0,,74.0,59.0,11.0,1.67855e+06,11.0,Bergamo,1678.55,996.550048828125,True,,,
+province,Brescia,1604.0,,74.0,59.0,16.0,3.24925e+06,16.0,Brescia,3249.25,1645.25,True,,,
+province,Pavia,1378.0,,74.0,59.0,63.0,2.36451e+06,63.0,Pavia,2364.51,986.510009765625,True,,,
+province,Cremona,1127.0,,74.0,59.0,25.0,2.80937e+06,25.0,Cremona,2809.37,1682.3701171875,True,,,
+province,Mantova,1616.0,,74.0,59.0,47.0,2.79537e+06,47.0,Mantova,2795.37,1179.3701171875,True,,,
+province,Bolzano,67.0,,74.0,59.0,17.0,102700.0,17.0,Bolzano,102.7,35.69999694824219,True,,,
+province,Trento,185.0,,74.0,59.0,81.0,461040.0,81.0,Trento,461.04,276.0400085449219,True,,,
+province,Verona,1308.0,,74.0,59.0,92.0,2.30983e+06,92.0,Verona,2309.83,1001.830078125,True,,,
+province,Vicenza,788.0,,74.0,59.0,91.0,1.7409e+06,91.0,Vicenza,1740.9,952.9000244140625,True,,,
+province,Belluno,24.0,,74.0,59.0,12.0,169140.0,12.0,Belluno,169.14,145.13999938964844,True,,,
+compartment,Piemonte,,,,,,,,,10612.59,,,7.0,10718.0,0.9901651281722337
+compartment,Liguria,,,,,,,,,398.8,,,4.0,401.0,0.9945136852692488
+compartment,Lombardia,,,,,,,,,17657.25,,,9.0,17406.0,1.0144346776973456
+compartment,Venezia Tridentina,,,,,,,,,563.74,,,2.0,564.0,0.9995389897772606
+compartment,Veneto,,,,,,,,,15851.29,,,8.0,15799.0,1.0033097056182354

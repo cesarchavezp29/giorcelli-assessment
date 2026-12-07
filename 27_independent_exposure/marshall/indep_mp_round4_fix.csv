@@ -1,0 +1,10 @@
+test,outcome,spec,b,se,p,N,ncl,F
+front,produzione_due,RF + Gustav/Gothic x post (corrected link),72.24674017574176,25.52232018428117,.0060158105437289,2215,73,
+front,produzione_due,IV + Gustav/Gothic x post (corrected link),0,0,,2215,73,48.2303150582864
+front,produzione_due,"FWL+ivreg2 IV, controls base (corrected link)",9487.74179189146,3222.284622758891,.0043539751347096,2215,73,46.25770877681735
+front,produzione_due,"FWL+ivreg2 IV, controls front (corrected link)",9614.969619835167,3263.847637793487,.0043353871889113,2215,73,45.36401696743624
+front,produzione_due,"IV baseline controls, front-line sample (corrected link)",9487.741791914626,3661.417027616989,.0115692815522286,2215,73,35.82725388321041
+front,produzione_due,agri codes without front-line data: 15,,,,,,
+top5g,produzione_due,global top five present in wheat sample (agri codes): 14 17 36 70 92,,,,,,
+top5g,produzione_due,RF drop global top five (corrected link),73.78801636697416,54.60619082822305,.1811524251409961,2058,68,
+top5g,produzione_due,IV drop global top five (corrected link),13951.43367862591,11453.24452889835,.2274504012793141,2058,68,2.109058444640614

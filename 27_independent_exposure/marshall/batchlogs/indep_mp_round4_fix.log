@@ -1,0 +1,1239 @@
+
+  ___  ____  ____  ____  ____ ©
+ /__    /   ____/   /   ____/      17.0
+___/   /   /___/   /   /___/       MP—Parallel Edition
+
+ Statistics and Data Science       Copyright 1985-2021 StataCorp LLC
+                                   StataCorp
+                                   4905 Lakeway Drive
+                                   College Station, Texas 77845 USA
+                                   800-STATA-PC        https://www.stata.com
+                                   979-696-4600        stata@stata.com
+
+Stata license: Unlimited-user 64-core network perpetual
+Serial number: 18461036
+  Licensed to: TEAM BTCR
+               TEAM BTCR
+
+Notes:
+      1. Stata is running in batch mode.
+      2. Unicode is supported; see help unicode_advice.
+      3. More than 2 billion observations are allowed; see help obs_advice.
+      4. Maximum number of variables is set to 10,000; see help set_maxvar.
+
+. do D:\Giorcelli_Audit\code\indep_mp_round4_fix.do 
+
+. * Round 4 correction of own earlier code: id_res_mp_tests.do (H1 front-line, 
+> top5) and id_res_mp_round2.do (R2-4 front-line sample,
+. * wheat_drop5g) merged pre_prov.dta (provincial prov_num) into data_plots.dta
+>  by prov_num, but data_plots uses its own province codes
+. * (deviation 4). Here the provincial variables are attached through marshall/
+> thor_by_agri_code.csv (code/indep_mp_agri_link.py).
+. clear all
+
+. set more off
+
+. global D "D:/Giorcelli_Audit/downloads/pkg_marshall/x/ICPSR_167821-V1.1"
+
+. global M "D:/Giorcelli_Audit/27_independent_exposure/marshall"
+
+. global O "D:/Giorcelli_Audit/25_id_results"
+
+. log using "$M/indep_mp_round4_fix_main.log", replace text
+-------------------------------------------------------------------------------
+      name:  <unnamed>
+       log:  D:/Giorcelli_Audit/27_independent_exposure/marshall/indep_mp_round
+> 4_fix_main.log
+  log type:  text
+ opened on:   6 Dec 2026, 19:24:04
+
+. #delim ;
+delimiter now ;
+. global trends densitaabPerkm2_trend* employment_rate_trend* potenza_cv_trend*
+> share_industria_trend* share_agricoltura_trend* tot_mf_dead_cap_trend*;
+
+. #delim cr
+delimiter now cr
+. tempname P
+
+. postfile `P' str10 test str24 outcome str70 spec double(b se p N ncl F) using
+>  "$M/indep_mp_round4_fix.dta", replace
+
+. program define export_ar
+  1.     args Y Z absvars tag cond
+  2.     ivreghdfe `Y' ${trends} (rec_grants_mil_post = `Z') if `cond', absorb(
+> `absvars') cluster(prov_num)
+  3.     capture drop es
+  4.     gen es = e(sample)
+  5.     local bIV = _b[rec_grants_mil_post]
+  6.     local F = e(widstat)
+  7.     reghdfe `Y' `Z' ${trends} if es, absorb(`absvars') cluster(prov_num)
+  8.     local tRF = _b[`Z']/_se[`Z']
+  9.     local G = e(N_clust)
+ 10.     capture drop rY rG rZ
+ 11.     reghdfe `Y' ${trends} if es, absorb(`absvars') resid(rY)
+ 12.     reghdfe rec_grants_mil_post ${trends} if es, absorb(`absvars') resid(r
+> G)
+ 13.     reghdfe `Z' ${trends} if es, absorb(`absvars') resid(rZ)
+ 14.     preserve
+ 15.     keep if es
+ 16.     keep prov_num rY rG rZ
+ 17.     gen double bIV = `bIV'
+ 18.     gen double tRF = `tRF'
+ 19.     gen double G = `G'
+ 20.     gen double F = `F'
+ 21.     export delimited using "$O/ar_inputs/`tag'.csv", replace
+ 22.     restore
+ 23. end
+
+. use "$D/pre_prov.dta", clear
+
+. keep prov_num real_above_gothic real_above_gustav
+
+. rename prov_num pnum
+
+. tempfile aux
+
+. save `aux'
+file D:\temp\ST_6b40_000001.tmp saved as .dta format
+
+. import delimited using "$M/thor_by_agri_code.csv", clear
+(encoding automatically selected: ISO-8859-1)
+(6 vars, 94 obs)
+
+. keep agri_code prov_num
+
+. rename (agri_code prov_num) (prov_num pnum)
+
+. merge m:1 pnum using `aux', keep(master match) nogen
+(variable pnum was byte, now float to accommodate using data's values)
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             3
+        from master                         3  
+        from using                          0  
+
+    Matched                                91  
+    -----------------------------------------
+
+. tempfile link
+
+. save `link'
+file D:\temp\ST_6b40_000002.tmp saved as .dta format
+
+. use "$D/data_plots.dta", clear
+
+. merge m:1 prov_num using `link', keep(master match) nogen
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                             3,770  
+    -----------------------------------------
+
+. gen gustav_post = real_above_gustav*post
+(47 missing values generated)
+
+. gen gothic_post = real_above_gothic*post
+(47 missing values generated)
+
+. gen top5g = inlist(pnum,14,68,90,34,16)
+
+. local s "keep_regione_2==1 & year>=1937 & year<1970"
+
+. local a "prov_num reg_year year"
+
+. reghdfe produzione_due tonnage_prov_best_post gustav_post gothic_post ${trend
+> s} if `s', absorb(`a') cluster(prov_num)
+(dropped 59 singleton observations)
+(MWFE estimator converged in 5 iterations)
+note: gustav_post is probably collinear with the fixed effects (all partialled-
+> out values are close to zero; tol = 1.0e-09)
+
+HDFE Linear regression                            Number of obs   =      2,215
+Absorbing 3 HDFE groups                           F(  20,     72) =       5.05
+Statistics robust to heteroskedasticity           Prob > F        =     0.0000
+                                                  R-squared       =     0.9505
+                                                  Adj R-squared   =     0.9331
+                                                  Within R-sq.    =     0.1810
+Number of clusters (prov_num) =         73        Root MSE        =  2.574e+05
+
+                              (Std. err. adjusted for 73 clusters in prov_num)
+------------------------------------------------------------------------------
+             |               Robust
+produzione~e | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+tonna~t_post |   72.24674   25.52232     2.83   0.006     21.36892    123.1246
+ gustav_post |          0  (omitted)
+ gothic_post |  -141253.8   101691.3    -1.39   0.169    -343971.7    61464.08
+densitaabP~d |   25917.96   63019.41     0.41   0.682    -99708.94    151544.9
+densitaabP~2 |  -1143.822   2044.268    -0.56   0.578    -5218.994    2931.351
+densitaabP~3 |   12.10818   20.41587     0.59   0.555    -28.59011    52.80647
+employment~d |    2398690    2064458     1.16   0.249     -1716731     6514112
+employment~2 |  -81032.45   69842.35    -1.16   0.250    -220260.6    58195.72
+employment~3 |   845.3854   727.7147     1.16   0.249    -605.2874    2296.058
+potenza_cv~d |  -1.952428   .5256073    -3.71   0.000    -3.000207   -.9046488
+potenza_cv~2 |   .0645628   .0180496     3.58   0.001     .0285816    .1005441
+potenza_cv~3 |   -.000634   .0001909    -3.32   0.001    -.0010145   -.0002535
+share_indu~d |    1619000    2263753     0.72   0.477     -2893710     6131710
+share_indu~2 |  -41691.74   76026.42    -0.55   0.585    -193247.6    109864.2
+share_indu~3 |   285.1264   786.7794     0.36   0.718     -1283.29    1853.543
+share_agri~d |  -454201.7    1717116    -0.26   0.792     -3877210     2968807
+share_agri~2 |   19762.25    58719.1     0.34   0.737    -97292.13    136816.6
+share_agri~3 |  -251.4088   613.9299    -0.41   0.683    -1475.256    972.4381
+tot_mf_dea~d |   -3802200   1.55e+07    -0.25   0.807    -3.47e+07    2.71e+07
+tot_mf_dea~2 |   153084.9   515451.9     0.30   0.767    -874449.7     1180619
+tot_mf_dea~3 |  -1741.989   5410.218    -0.32   0.748    -12527.06    9043.083
+       _cons |   -8579117    5865350    -1.46   0.148    -2.03e+07     3113245
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+    prov_num |        73          73           0    *|
+    reg_year |       483           1         482     |
+        year |        32          32           0     |
+-----------------------------------------------------+
+* = FE nested within cluster; treated as redundant for DoF computation
+
+. post `P' ("front") ("produzione_due") ("RF + Gustav/Gothic x post (corrected 
+> link)") (_b[tonnage_prov_best_post]) (_se[tonnage_prov_best_post]) (2*ttail(e
+> (df_r),abs(_b[tonnage_prov_best_post]/_se[tonnage_prov_best_post]))) (e(N)) (
+> e(N_clust)) (.)
+
+. ivreghdfe produzione_due gustav_post gothic_post ${trends} (rec_grants_mil_po
+> st = tonnage_prov_best_post) if `s', absorb(`a') cluster(prov_num)
+(dropped 59 singleton observations)
+(MWFE estimator converged in 5 iterations)
+
+IV (2SLS) estimation
+--------------------
+
+Estimates efficient for homoskedasticity only
+Statistics robust to heteroskedasticity and clustering on prov_num
+
+Number of clusters (prov_num) =     73                Number of obs =     2215
+                                                      F( 20,    72) =     2.36
+                                                      Prob > F      =   0.0043
+Total (centered) SS     =  1.32660e+14                Centered R2   =   0.1292
+Total (uncentered) SS   =  1.32660e+14                Uncentered R2 =   0.1292
+Residual SS             =  1.15515e+14                Root MSE      =   259681
+
+------------------------------------------------------------------------------
+             |               Robust
+produzione~e | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+rec_grants~t |          0  (omitted)
+ gustav_post |          0  (omitted)
+ gothic_post |          0  (omitted)
+densitaabP~d |          0  (omitted)
+densitaabP~2 |          0  (omitted)
+densitaabP~3 |  -2.576688   1.238232    -2.08   0.041    -5.045057   -.1083177
+employment~d |          0  (omitted)
+employment~2 |          0  (omitted)
+employment~3 |    18.0807   30.80126     0.59   0.559    -43.32048    79.48189
+potenza_cv~d |  -1.303265     .32981    -3.95   0.000    -1.960729   -.6458005
+potenza_cv~2 |   .0419336   .0117305     3.57   0.001     .0185492    .0653179
+potenza_cv~3 |  -.0003889   .0001274    -3.05   0.003    -.0006428    -.000135
+share_indu~d |          0  (omitted)
+share_indu~2 |          0  (omitted)
+share_indu~3 |  -85.15294   33.76945    -2.52   0.014    -152.4711   -17.83477
+share_agri~d |          0  (omitted)
+share_agri~2 |          0  (omitted)
+share_agri~3 |    -42.369   27.89047    -1.52   0.133    -97.96764    13.22965
+tot_mf_dea~d |          0  (omitted)
+tot_mf_dea~2 |          0  (omitted)
+tot_mf_dea~3 |          0  (omitted)
+------------------------------------------------------------------------------
+Underidentification test (Kleibergen-Paap rk LM statistic):              4.749
+                                                   Chi-sq(1) P-val =    0.0293
+------------------------------------------------------------------------------
+Weak identification test (Cragg-Donald Wald F statistic):              667.748
+                         (Kleibergen-Paap rk Wald F statistic):         48.230
+Stock-Yogo weak ID test critical values: 10% maximal IV size             16.38
+                                         15% maximal IV size              8.96
+                                         20% maximal IV size              6.66
+                                         25% maximal IV size              5.53
+Source: Stock-Yogo (2005).  Reproduced by permission.
+NB: Critical values are for Cragg-Donald F statistic and i.i.d. errors.
+------------------------------------------------------------------------------
+Warning: estimated covariance matrix of moment conditions not of full rank.
+         overidentification statistic not reported, and standard errors and
+         model tests should be interpreted with caution.
+Possible causes:
+         number of clusters insufficient to calculate robust covariance matrix
+         singleton dummy variable (dummy with one 1 and N-1 0s or vice versa)
+partial option may address problem.
+------------------------------------------------------------------------------
+Collinearities detected among instruments: 1 instrument(s) dropped
+Instrumented:         rec_grants_mil_post
+Included instruments: gustav_post gothic_post densitaabPerkm2_trend
+                      densitaabPerkm2_trend_2 densitaabPerkm2_trend_3
+                      employment_rate_trend employment_rate_trend_2
+                      employment_rate_trend_3 potenza_cv_trend
+                      potenza_cv_trend_2 potenza_cv_trend_3
+                      share_industria_trend share_industria_trend_2
+                      share_industria_trend_3 share_agricoltura_trend
+                      share_agricoltura_trend_2 share_agricoltura_trend_3
+                      tot_mf_dead_cap_trend tot_mf_dead_cap_trend_2
+                      tot_mf_dead_cap_trend_3
+Excluded instruments: tonnage_prov_best_post
+Partialled-out:       _cons
+                      nb: total SS, model F and R2s are after partialling-out;
+                          any small-sample adjustments include partialled-out
+                          variables in regressor count K
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+    prov_num |        73          73           0    *|
+    reg_year |       483           1         482     |
+        year |        32          32           0     |
+-----------------------------------------------------+
+* = FE nested within cluster; treated as redundant for DoF computation
+
+. post `P' ("front") ("produzione_due") ("IV + Gustav/Gothic x post (corrected 
+> link)") (_b[rec_grants_mil_post]) (_se[rec_grants_mil_post]) (2*ttail(e(df_r)
+> ,abs(_b[rec_grants_mil_post]/_se[rec_grants_mil_post]))) (e(N)) (e(N_clust)) 
+> (e(widstat))
+
+. * ivreghdfe returns an all-omitted fit here (as for tot_ad in id_res_mp_posth
+> oc.do): FWL partialling + ivreg2, validated on the baseline
+. gen frontok = gustav_post<. & gothic_post<.
+
+. preserve
+
+. keep if `s' & frontok & produzione_due<. & rec_grants_mil_post<. & tonnage_pr
+> ov_best_post<.
+(1,393 observations deleted)
+
+. foreach ctl in base front {
+  2.     if "`ctl'"=="base" local xx ""
+  3.     else local xx "gustav_post gothic_post"
+  4.     capture drop r_y r_x r_z
+  5.     reghdfe produzione_due `xx' ${trends}, absorb(`a') resid(r_y)
+  6.     reghdfe rec_grants_mil_post `xx' ${trends}, absorb(`a') resid(r_x)
+  7.     reghdfe tonnage_prov_best_post `xx' ${trends}, absorb(`a') resid(r_z)
+  8.     ivreg2 r_y (r_x = r_z), cluster(prov_num) small
+  9.     post `P' ("front") ("produzione_due") ("FWL+ivreg2 IV, controls `ctl' 
+> (corrected link)") (_b[r_x]) (_se[r_x]) (2*ttail(e(df_r),abs(_b[r_x]/_se[r_x]
+> ))) (e(N)) (e(N_clust)) (e(widstat))
+ 10. }
+(dropped 59 singleton observations)
+(MWFE estimator converged in 5 iterations)
+
+HDFE Linear regression                            Number of obs   =      2,215
+Absorbing 3 HDFE groups                           F(  18,   1657) =      16.30
+                                                  Prob > F        =     0.0000
+                                                  R-squared       =     0.9486
+                                                  Adj R-squared   =     0.9313
+                                                  Within R-sq.    =     0.1504
+                                                  Root MSE        =  2.608e+05
+
+------------------------------------------------------------------------------
+produzione~e | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+densitaabP~d |   33991.01   39295.54     0.87   0.387    -43083.13    111065.1
+densitaabP~2 |  -1446.598   1283.657    -1.13   0.260     -3964.36    1071.163
+densitaabP~3 |   15.41185   13.35625     1.15   0.249    -10.78505    41.60875
+employment~d |   930441.8    1516242     0.61   0.540     -2043510     3904394
+employment~2 |   -26513.5   49538.38    -0.54   0.593    -123677.9    70650.91
+employment~3 |   253.0674   515.6194     0.49   0.624    -758.2668    1264.402
+potenza_cv~d |  -1.900733   .4394591    -4.33   0.000    -2.762687    -1.03878
+potenza_cv~2 |   .0626798   .0143359     4.37   0.000     .0345614    .0907983
+potenza_cv~3 |  -.0006136   .0001489    -4.12   0.000    -.0009057   -.0003215
+share_indu~d |    3417548    1682586     2.03   0.042     117330.5     6717766
+share_indu~2 |  -108386.9   54995.51    -1.97   0.049    -216254.9   -518.8392
+share_indu~3 |   1008.151   572.6142     1.76   0.078    -114.9728    2131.274
+share_agri~d |    1238360    1394564     0.89   0.375     -1496933     3973653
+share_agri~2 |  -42996.98   45653.47    -0.94   0.346    -132541.6    46547.58
+share_agri~3 |   428.9169    476.186     0.90   0.368    -505.0726    1362.906
+tot_mf_dea~d |   -9348366   1.44e+07    -0.65   0.515    -3.75e+07    1.88e+07
+tot_mf_dea~2 |   358094.1   468847.5     0.76   0.445    -561501.8     1277690
+tot_mf_dea~3 |  -3931.299   4876.785    -0.81   0.420    -13496.61     5634.01
+       _cons |   -8242776    4055921    -2.03   0.042    -1.62e+07   -287506.3
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+    prov_num |        73           0          73     |
+    reg_year |       483          16         467     |
+        year |        32          32           0    ?|
+-----------------------------------------------------+
+? = number of redundant parameters may be higher
+(dropped 59 singleton observations)
+(MWFE estimator converged in 5 iterations)
+
+HDFE Linear regression                            Number of obs   =      2,215
+Absorbing 3 HDFE groups                           F(  18,   1657) =      38.15
+                                                  Prob > F        =     0.0000
+                                                  R-squared       =     0.9609
+                                                  Adj R-squared   =     0.9478
+                                                  Within R-sq.    =     0.2930
+                                                  Root MSE        =    10.1787
+
+------------------------------------------------------------------------------
+rec_grants~t | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+densitaabP~d |   .8893302   1.533655     0.58   0.562    -2.118775    3.897436
+densitaabP~2 |  -.0336916   .0500995    -0.67   0.501    -.1319566    .0645734
+densitaabP~3 |   .0003704   .0005213     0.71   0.477    -.0006521    .0013928
+employment~d |  -313.0234   59.17699    -5.29   0.000     -429.093   -196.9539
+employment~2 |   11.60775    1.93342     6.00   0.000     7.815549    15.39995
+employment~3 |  -.1260274    .020124    -6.26   0.000    -.1654984   -.0865563
+potenza_cv~d |   2.65e-06   .0000172     0.15   0.877     -.000031    .0000363
+potenza_cv~2 |  -8.88e-08   5.60e-07    -0.16   0.874    -1.19e-06    1.01e-06
+potenza_cv~3 |   9.53e-10   5.81e-09     0.16   0.870    -1.04e-08    1.24e-08
+share_indu~d |   345.7465   65.66917     5.26   0.000     216.9432    474.5498
+share_indu~2 |  -12.80703   2.146405    -5.97   0.000    -17.01698   -8.597074
+share_indu~3 |   .1389595   .0223484     6.22   0.000     .0951255    .1827936
+share_agri~d |   331.5652   54.42805     6.09   0.000     224.8102    438.3202
+share_agri~2 |  -12.28313   1.781797    -6.89   0.000    -15.77794   -8.788321
+share_agri~3 |   .1331991   .0185849     7.17   0.000     .0967467    .1696515
+tot_mf_dea~d |   -454.974   560.3089    -0.81   0.417    -1553.962     644.014
+tot_mf_dea~2 |   16.76557   18.29852     0.92   0.360    -19.12509    52.65622
+tot_mf_dea~3 |  -.1762932   .1903347    -0.93   0.354    -.5496151    .1970286
+       _cons |   185.0833   158.2974     1.17   0.242    -125.4007    495.5673
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+    prov_num |        73           0          73     |
+    reg_year |       483          16         467     |
+        year |        32          32           0    ?|
+-----------------------------------------------------+
+? = number of redundant parameters may be higher
+(dropped 59 singleton observations)
+(MWFE estimator converged in 5 iterations)
+
+HDFE Linear regression                            Number of obs   =      2,215
+Absorbing 3 HDFE groups                           F(  18,   1657) =      44.75
+                                                  Prob > F        =     0.0000
+                                                  R-squared       =     0.8316
+                                                  Adj R-squared   =     0.7749
+                                                  Within R-sq.    =     0.3271
+                                                  Root MSE        =   655.7060
+
+------------------------------------------------------------------------------
+tonna~t_post | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+densitaabP~d |   86.93407   98.79705     0.88   0.379    -106.8461    280.7143
+densitaabP~2 |  -3.268839   3.227378    -1.01   0.311    -9.599008    3.061329
+densitaabP~3 |   .0359805   .0335803     1.07   0.284    -.0298839    .1018449
+employment~d |  -18150.94   3812.143    -4.76   0.000    -25628.07   -10673.82
+employment~2 |   673.8379   124.5496     5.41   0.000     429.5466    918.1291
+employment~3 |  -7.320588   1.296373    -5.65   0.000     -9.86329   -4.777887
+potenza_cv~d |    .001269   .0011049     1.15   0.251    -.0008981    .0034362
+potenza_cv~2 |  -.0000466    .000036    -1.29   0.196    -.0001173    .0000241
+potenza_cv~3 |   5.02e-07   3.74e-07     1.34   0.180    -2.32e-07    1.24e-06
+share_indu~d |   23583.42   4230.366     5.57   0.000     15285.99    31880.84
+share_indu~2 |  -874.2474     138.27    -6.32   0.000     -1145.45   -603.0451
+share_indu~3 |   9.475035    1.43967     6.58   0.000     6.651272     12.2988
+share_agri~d |   23341.44    3506.22     6.66   0.000     16464.36    30218.53
+share_agri~2 |  -865.3151   114.7822    -7.54   0.000    -1090.449   -640.1817
+share_agri~3 |   9.376833   1.197229     7.83   0.000     7.028591    11.72507
+tot_mf_dea~d |  -77036.95   36094.74    -2.13   0.033      -147833    -6240.85
+tot_mf_dea~2 |   2849.348   1178.779     2.42   0.016     537.2953    5161.401
+tot_mf_dea~3 |  -30.47347   12.26124    -2.49   0.013    -54.52262    -6.42432
+       _cons |   -437.253   10197.42    -0.04   0.966    -20438.43    19563.93
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+    prov_num |        73           0          73     |
+    reg_year |       483          16         467     |
+        year |        32          32           0    ?|
+-----------------------------------------------------+
+? = number of redundant parameters may be higher
+
+IV (2SLS) estimation
+--------------------
+
+Estimates efficient for homoskedasticity only
+Statistics robust to heteroskedasticity and clustering on prov_num
+
+Number of clusters (prov_num) =     73                Number of obs =     2215
+                                                      F(  1,    72) =     8.67
+                                                      Prob > F      =   0.0044
+Total (centered) SS     =  1.12704e+14                Centered R2   =   0.0540
+Total (uncentered) SS   =  1.12704e+14                Uncentered R2 =   0.0540
+Residual SS             =  1.06621e+14                Root MSE      =   219498
+
+------------------------------------------------------------------------------
+             |               Robust
+         r_y | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+         r_x |   9487.742   3222.285     2.94   0.004     3064.235    15911.25
+       _cons |  -5.69e-08   1.60e-08    -3.56   0.001    -8.88e-08   -2.50e-08
+------------------------------------------------------------------------------
+Underidentification test (Kleibergen-Paap rk LM statistic):              5.082
+                                                   Chi-sq(1) P-val =    0.0242
+------------------------------------------------------------------------------
+Weak identification test (Cragg-Donald Wald F statistic):              683.477
+                         (Kleibergen-Paap rk Wald F statistic):         46.258
+Stock-Yogo weak ID test critical values: 10% maximal IV size             16.38
+                                         15% maximal IV size              8.96
+                                         20% maximal IV size              6.66
+                                         25% maximal IV size              5.53
+Source: Stock-Yogo (2005).  Reproduced by permission.
+NB: Critical values are for Cragg-Donald F statistic and i.i.d. errors.
+------------------------------------------------------------------------------
+Hansen J statistic (overidentification test of all instruments):         0.000
+                                                 (equation exactly identified)
+------------------------------------------------------------------------------
+Instrumented:         r_x
+Excluded instruments: r_z
+------------------------------------------------------------------------------
+(dropped 59 singleton observations)
+(MWFE estimator converged in 5 iterations)
+note: gustav_post is probably collinear with the fixed effects (all partialled-
+> out values are close to zero; tol = 1.0e-09)
+
+HDFE Linear regression                            Number of obs   =      2,215
+Absorbing 3 HDFE groups                           F(  19,   1656) =      15.75
+                                                  Prob > F        =     0.0000
+                                                  R-squared       =     0.9488
+                                                  Adj R-squared   =     0.9315
+                                                  Within R-sq.    =     0.1530
+                                                  Root MSE        =  2.605e+05
+
+------------------------------------------------------------------------------
+produzione~e | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+ gustav_post |          0  (omitted)
+ gothic_post |  -128947.1    57105.2    -2.26   0.024    -240953.1   -16941.15
+densitaabP~d |   32354.82   39253.72     0.82   0.410    -44637.32      109347
+densitaabP~2 |  -1385.788   1282.355    -1.08   0.280    -3900.997    1129.421
+densitaabP~3 |   14.76901    13.3428     1.11   0.269    -11.40152    40.93953
+employment~d |    1073674    1515698     0.71   0.479     -1899212     4046560
+employment~2 |  -31841.38   49533.45    -0.64   0.520    -128996.2    65313.41
+employment~3 |   310.9705   515.6209     0.60   0.547     -700.367    1322.308
+potenza_cv~d |  -1.864228   .4392142    -4.24   0.000    -2.725702   -1.002755
+potenza_cv~2 |   .0613236   .0143308     4.28   0.000     .0332151     .089432
+potenza_cv~3 |  -.0005991   .0001489    -4.02   0.000    -.0008911    -.000307
+share_indu~d |    3331078    1680945     1.98   0.048     34076.89     6628078
+share_indu~2 |  -105161.1   54946.19    -1.91   0.056    -212932.5    2610.192
+share_indu~3 |   973.0197   572.1189     1.70   0.089    -149.1328    2095.172
+share_agri~d |    1232683    1392844     0.89   0.376     -1499238     3964605
+share_agri~2 |  -42775.12   45597.22    -0.94   0.348    -132209.4    46659.15
+share_agri~3 |   426.2877   475.5995     0.90   0.370     -506.552    1359.127
+tot_mf_dea~d |   -9366170   1.43e+07    -0.65   0.514    -3.75e+07    1.88e+07
+tot_mf_dea~2 |   358867.2   468268.8     0.77   0.444      -559594     1277328
+tot_mf_dea~3 |  -3942.527   4870.767    -0.81   0.418    -13496.04    5610.983
+       _cons |   -8578652    4053643    -2.12   0.034    -1.65e+07   -627845.4
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+    prov_num |        73           0          73     |
+    reg_year |       483          16         467     |
+        year |        32          32           0    ?|
+-----------------------------------------------------+
+? = number of redundant parameters may be higher
+(dropped 59 singleton observations)
+(MWFE estimator converged in 5 iterations)
+note: gustav_post is probably collinear with the fixed effects (all partialled-
+> out values are close to zero; tol = 1.0e-09)
+
+HDFE Linear regression                            Number of obs   =      2,215
+Absorbing 3 HDFE groups                           F(  19,   1656) =      36.79
+                                                  Prob > F        =     0.0000
+                                                  R-squared       =     0.9611
+                                                  Adj R-squared   =     0.9480
+                                                  Within R-sq.    =     0.2968
+                                                  Root MSE        =    10.1545
+
+------------------------------------------------------------------------------
+rec_grants~t | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+ gustav_post |          0  (omitted)
+ gothic_post |    6.64617   2.226189     2.99   0.003     2.279729    11.01261
+densitaabP~d |   .9736622   1.530267     0.64   0.525    -2.027799    3.975123
+densitaabP~2 |  -.0368259   .0499913    -0.74   0.461    -.1348788     .061227
+densitaabP~3 |   .0004035   .0005202     0.78   0.438    -.0006167    .0014237
+employment~d |  -320.4059   59.08796    -5.42   0.000    -436.3008   -204.5109
+employment~2 |   11.88236   1.931012     6.15   0.000     8.094879    15.66984
+employment~3 |  -.1290118    .020101    -6.42   0.000    -.1684378   -.0895858
+potenza_cv~d |   7.73e-07   .0000171     0.05   0.964    -.0000328    .0000344
+potenza_cv~2 |  -1.89e-08   5.59e-07    -0.03   0.973    -1.11e-06    1.08e-06
+potenza_cv~3 |   2.04e-10   5.80e-09     0.04   0.972    -1.12e-08    1.16e-08
+share_indu~d |   350.2034   65.52994     5.34   0.000     221.6731    478.7336
+share_indu~2 |  -12.97328   2.142022    -6.06   0.000    -17.17464   -8.771928
+share_indu~3 |   .1407703   .0223035     6.31   0.000     .0970243    .1845163
+share_agri~d |   331.8578   54.29864     6.11   0.000     225.3566     438.359
+share_agri~2 |  -12.29457   1.777562    -6.92   0.000    -15.78107   -8.808061
+share_agri~3 |   .1333346   .0185408     7.19   0.000     .0969688    .1697005
+tot_mf_dea~d |  -454.0564   558.9759    -0.81   0.417     -1550.43    642.3176
+tot_mf_dea~2 |   16.72572   18.25499     0.92   0.360    -19.07957    52.53101
+tot_mf_dea~3 |  -.1757146   .1898819    -0.93   0.355    -.5481486    .1967194
+       _cons |   202.3949   158.0272     1.28   0.200    -107.5593    512.3491
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+    prov_num |        73           0          73     |
+    reg_year |       483          16         467     |
+        year |        32          32           0    ?|
+-----------------------------------------------------+
+? = number of redundant parameters may be higher
+(dropped 59 singleton observations)
+(MWFE estimator converged in 5 iterations)
+note: gustav_post is probably collinear with the fixed effects (all partialled-
+> out values are close to zero; tol = 1.0e-09)
+
+HDFE Linear regression                            Number of obs   =      2,215
+Absorbing 3 HDFE groups                           F(  19,   1656) =      42.48
+                                                  Prob > F        =     0.0000
+                                                  R-squared       =     0.8317
+                                                  Adj R-squared   =     0.7750
+                                                  Within R-sq.    =     0.3277
+                                                  Root MSE        =   655.6259
+
+------------------------------------------------------------------------------
+tonna~t_post | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+ gustav_post |          0  (omitted)
+ gothic_post |   170.3419   143.7341     1.19   0.236    -111.5778    452.2617
+densitaabP~d |   89.09551   98.80183     0.90   0.367    -104.6941    282.8852
+densitaabP~2 |  -3.349171   3.227696    -1.04   0.300    -9.679966    2.981624
+densitaabP~3 |   .0368297   .0335839     1.10   0.273    -.0290417    .1027011
+employment~d |  -18340.15    3815.02    -4.81   0.000    -25822.92   -10857.38
+employment~2 |   680.8761    124.676     5.46   0.000     436.3369    925.4153
+employment~3 |   -7.39708   1.297821    -5.70   0.000    -9.942622   -4.851538
+potenza_cv~d |   .0012208   .0011055     1.10   0.270    -.0009475    .0033891
+potenza_cv~2 |  -.0000448   .0000361    -1.24   0.214    -.0001156    .0000259
+potenza_cv~3 |   4.83e-07   3.75e-07     1.29   0.198    -2.52e-07    1.22e-06
+share_indu~d |   23697.65   4230.947     5.60   0.000     15399.08    31996.22
+share_indu~2 |  -878.5087   138.2999    -6.35   0.000     -1149.77   -607.2476
+share_indu~3 |   9.521444   1.440026     6.61   0.000      6.69698    12.34591
+share_agri~d |   23348.94   3505.797     6.66   0.000     16472.68    30225.21
+share_agri~2 |  -865.6082   114.7685    -7.54   0.000    -1090.715   -640.5016
+share_agri~3 |   9.380306   1.197087     7.84   0.000     7.032343    11.72827
+tot_mf_dea~d |  -77013.43   36090.34    -2.13   0.033    -147800.9   -6225.929
+tot_mf_dea~2 |   2848.327   1178.635     2.42   0.016     536.5545    5160.099
+tot_mf_dea~3 |  -30.45864   12.25975    -2.48   0.013    -54.50488   -6.412401
+       _cons |   6.446456   10203.04     0.00   0.999    -20005.78    20018.67
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+    prov_num |        73           0          73     |
+    reg_year |       483          16         467     |
+        year |        32          32           0    ?|
+-----------------------------------------------------+
+? = number of redundant parameters may be higher
+
+IV (2SLS) estimation
+--------------------
+
+Estimates efficient for homoskedasticity only
+Statistics robust to heteroskedasticity and clustering on prov_num
+
+Number of clusters (prov_num) =     73                Number of obs =     2215
+                                                      F(  1,    72) =     8.68
+                                                      Prob > F      =   0.0043
+Total (centered) SS     =  1.12358e+14                Centered R2   =   0.0568
+Total (uncentered) SS   =  1.12358e+14                Uncentered R2 =   0.0568
+Residual SS             =  1.05975e+14                Root MSE      =   218833
+
+------------------------------------------------------------------------------
+             |               Robust
+         r_y | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+         r_x |    9614.97   3263.848     2.95   0.004     3108.608    16121.33
+       _cons |  -4.87e-08   1.60e-08    -3.05   0.003    -8.06e-08   -1.69e-08
+------------------------------------------------------------------------------
+Underidentification test (Kleibergen-Paap rk LM statistic):              5.010
+                                                   Chi-sq(1) P-val =    0.0252
+------------------------------------------------------------------------------
+Weak identification test (Cragg-Donald Wald F statistic):              681.180
+                         (Kleibergen-Paap rk Wald F statistic):         45.364
+Stock-Yogo weak ID test critical values: 10% maximal IV size             16.38
+                                         15% maximal IV size              8.96
+                                         20% maximal IV size              6.66
+                                         25% maximal IV size              5.53
+Source: Stock-Yogo (2005).  Reproduced by permission.
+NB: Critical values are for Cragg-Donald F statistic and i.i.d. errors.
+------------------------------------------------------------------------------
+Hansen J statistic (overidentification test of all instruments):         0.000
+                                                 (equation exactly identified)
+------------------------------------------------------------------------------
+Instrumented:         r_x
+Excluded instruments: r_z
+------------------------------------------------------------------------------
+
+. restore
+
+. ivreghdfe produzione_due ${trends} (rec_grants_mil_post = tonnage_prov_best_p
+> ost) if `s' & frontok, absorb(`a') cluster(prov_num)
+(dropped 59 singleton observations)
+(MWFE estimator converged in 5 iterations)
+
+IV (2SLS) estimation
+--------------------
+
+Estimates efficient for homoskedasticity only
+Statistics robust to heteroskedasticity and clustering on prov_num
+
+Number of clusters (prov_num) =     73                Number of obs =     2215
+                                                      F( 19,    72) =     6.59
+                                                      Prob > F      =   0.0000
+Total (centered) SS     =  1.32660e+14                Centered R2   =   0.1963
+Total (uncentered) SS   =  1.32660e+14                Uncentered R2 =   0.1963
+Residual SS             =  1.06621e+14                Root MSE      =   249411
+
+------------------------------------------------------------------------------
+             |               Robust
+produzione~e | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+rec_grants~t |   9487.742   3661.417     2.59   0.012      2188.84    16786.64
+densitaabP~d |   25553.27   58307.57     0.44   0.663    -90680.75    141787.3
+densitaabP~2 |  -1126.941   1852.868    -0.61   0.545    -4820.566    2566.683
+densitaabP~3 |    11.8978   18.21923     0.65   0.516    -24.42157    48.21716
+employment~d |    3900327    2408348     1.62   0.110    -900626.4     8701281
+employment~2 |  -136644.9   83686.68    -1.63   0.107    -303471.2    30181.49
+employment~3 |   1448.782   884.7892     1.64   0.106    -315.0126    3212.577
+potenza_cv~d |  -1.925923   .4883897    -3.94   0.000     -2.89951    -.952336
+potenza_cv~2 |   .0635225   .0164266     3.87   0.000     .0307766    .0962684
+potenza_cv~3 |  -.0006226   .0001707    -3.65   0.000    -.0009628   -.0002824
+share_indu~d |   137194.7    2402031     0.06   0.955     -4651166     4925556
+share_indu~2 |    13122.9   83212.35     0.16   0.875    -152757.9    179003.7
+share_indu~3 |  -310.2616   879.8101    -0.35   0.725    -2064.131    1443.608
+share_agri~d |   -1907444    2017357    -0.95   0.348     -5928972     2114083
+share_agri~2 |   73542.19    71196.9     1.03   0.305    -68386.24    215470.6
+share_agri~3 |   -834.842   757.9226    -1.10   0.274    -2345.733    676.0491
+tot_mf_dea~d |   -5031690   1.57e+07    -0.32   0.749    -3.63e+07    2.62e+07
+tot_mf_dea~2 |   199026.7   527722.6     0.38   0.707      -852969     1251022
+tot_mf_dea~3 |  -2258.675   5578.413    -0.40   0.687    -13379.04    8861.688
+------------------------------------------------------------------------------
+Underidentification test (Kleibergen-Paap rk LM statistic):              5.082
+                                                   Chi-sq(1) P-val =    0.0242
+------------------------------------------------------------------------------
+Weak identification test (Cragg-Donald Wald F statistic):              529.363
+                         (Kleibergen-Paap rk Wald F statistic):         35.827
+Stock-Yogo weak ID test critical values: 10% maximal IV size             16.38
+                                         15% maximal IV size              8.96
+                                         20% maximal IV size              6.66
+                                         25% maximal IV size              5.53
+Source: Stock-Yogo (2005).  Reproduced by permission.
+NB: Critical values are for Cragg-Donald F statistic and i.i.d. errors.
+------------------------------------------------------------------------------
+Hansen J statistic (overidentification test of all instruments):         0.000
+                                                 (equation exactly identified)
+------------------------------------------------------------------------------
+Instrumented:         rec_grants_mil_post
+Included instruments: densitaabPerkm2_trend densitaabPerkm2_trend_2
+                      densitaabPerkm2_trend_3 employment_rate_trend
+                      employment_rate_trend_2 employment_rate_trend_3
+                      potenza_cv_trend potenza_cv_trend_2 potenza_cv_trend_3
+                      share_industria_trend share_industria_trend_2
+                      share_industria_trend_3 share_agricoltura_trend
+                      share_agricoltura_trend_2 share_agricoltura_trend_3
+                      tot_mf_dead_cap_trend tot_mf_dead_cap_trend_2
+                      tot_mf_dead_cap_trend_3
+Excluded instruments: tonnage_prov_best_post
+Partialled-out:       _cons
+                      nb: total SS, model F and R2s are after partialling-out;
+                          any small-sample adjustments include partialled-out
+                          variables in regressor count K
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+    prov_num |        73          73           0    *|
+    reg_year |       483           1         482     |
+        year |        32          32           0     |
+-----------------------------------------------------+
+* = FE nested within cluster; treated as redundant for DoF computation
+
+. post `P' ("front") ("produzione_due") ("IV baseline controls, front-line samp
+> le (corrected link)") (_b[rec_grants_mil_post]) (_se[rec_grants_mil_post]) (2
+> *ttail(e(df_r),abs(_b[rec_grants_mil_post]/_se[rec_grants_mil_post]))) (e(N))
+>  (e(N_clust)) (e(widstat))
+
+. levelsof prov_num if `s' & !frontok & produzione_due<., local(miss)
+15
+
+. post `P' ("front") ("produzione_due") ("agri codes without front-line data: `
+> miss'") (.) (.) (.) (.) (.) (.)
+
+. levelsof prov_num if `s' & top5g & produzione_due<., local(inS)
+14 17 36 70 92
+
+. post `P' ("top5g") ("produzione_due") ("global top five present in wheat samp
+> le (agri codes): `inS'") (.) (.) (.) (.) (.) (.)
+
+. reghdfe produzione_due tonnage_prov_best_post ${trends} if `s' & !top5g, abso
+> rb(`a') cluster(prov_num)
+(dropped 91 singleton observations)
+(MWFE estimator converged in 5 iterations)
+
+HDFE Linear regression                            Number of obs   =      2,058
+Absorbing 3 HDFE groups                           F(  19,     67) =       5.95
+Statistics robust to heteroskedasticity           Prob > F        =     0.0000
+                                                  R-squared       =     0.9451
+                                                  Adj R-squared   =     0.9258
+                                                  Within R-sq.    =     0.1780
+Number of clusters (prov_num) =         68        Root MSE        =  2.658e+05
+
+                              (Std. err. adjusted for 68 clusters in prov_num)
+------------------------------------------------------------------------------
+             |               Robust
+produzione~e | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+tonna~t_post |   73.78802   54.60619     1.35   0.181     -35.2064    182.7824
+densitaabP~d |   21855.19   57577.98     0.38   0.705    -93070.94    136781.3
+densitaabP~2 |  -1043.721   1884.263    -0.55   0.581    -4804.725    2717.283
+densitaabP~3 |   11.39924   18.88017     0.60   0.548    -26.28573    49.08422
+employment~d |    2237779    3281190     0.68   0.498     -4311504     8787061
+employment~2 |  -71343.36   110289.6    -0.65   0.520    -291482.3    148795.6
+employment~3 |   676.7489   1146.528     0.59   0.557    -1611.731    2965.229
+potenza_cv~d |  -1.926304   .5628226    -3.42   0.001    -3.049702   -.8029052
+potenza_cv~2 |   .0634435    .019001     3.34   0.001     .0255174    .1013696
+potenza_cv~3 |  -.0006165   .0001978    -3.12   0.003    -.0010113   -.0002217
+share_indu~d |    2862238    3299900     0.87   0.389     -3724389     9448865
+share_indu~2 |  -84582.22   110857.7    -0.76   0.448    -305855.2    136690.7
+share_indu~3 |   763.0993   1153.182     0.66   0.510    -1538.662     3064.86
+share_agri~d |   768675.5    2972588     0.26   0.797     -5164635     6701986
+share_agri~2 |  -22250.48   100556.4    -0.22   0.826    -222961.9    178460.9
+share_agri~3 |   215.3618   1053.667     0.20   0.839    -1887.766     2318.49
+tot_mf_dea~d |   887299.2   1.56e+07     0.06   0.955    -3.02e+07    3.20e+07
+tot_mf_dea~2 |   30849.45     525750     0.06   0.953     -1018552     1080251
+tot_mf_dea~3 |  -861.7511   5591.078    -0.15   0.878    -12021.59    10298.09
+       _cons |  -1.24e+07    6352829    -1.96   0.054    -2.51e+07    245978.4
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+    prov_num |        68          68           0    *|
+    reg_year |       451           1         450     |
+        year |        31          31           0     |
+-----------------------------------------------------+
+* = FE nested within cluster; treated as redundant for DoF computation
+
+. post `P' ("top5g") ("produzione_due") ("RF drop global top five (corrected li
+> nk)") (_b[tonnage_prov_best_post]) (_se[tonnage_prov_best_post]) (2*ttail(e(d
+> f_r),abs(_b[tonnage_prov_best_post]/_se[tonnage_prov_best_post]))) (e(N)) (e(
+> N_clust)) (.)
+
+. ivreghdfe produzione_due ${trends} (rec_grants_mil_post = tonnage_prov_best_p
+> ost) if `s' & !top5g, absorb(`a') cluster(prov_num)
+(dropped 91 singleton observations)
+(MWFE estimator converged in 5 iterations)
+
+IV (2SLS) estimation
+--------------------
+
+Estimates efficient for homoskedasticity only
+Statistics robust to heteroskedasticity and clustering on prov_num
+
+Number of clusters (prov_num) =     68                Number of obs =     2058
+                                                      F( 19,    67) =     8.50
+                                                      Prob > F      =   0.0000
+Total (centered) SS     =  1.30704e+14                Centered R2   =   0.1465
+Total (uncentered) SS   =  1.30704e+14                Uncentered R2 =   0.1465
+Residual SS             =  1.11553e+14                Root MSE      =   264959
+
+------------------------------------------------------------------------------
+             |               Robust
+produzione~e | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+rec_grants~t |   13951.43   11453.24     1.22   0.227    -8909.338    36812.21
+densitaabP~d |   19749.37   51683.09     0.38   0.704    -83410.51    122909.3
+densitaabP~2 |  -958.9208   1642.521    -0.58   0.561    -4237.407    2319.565
+densitaabP~3 |   10.44383   16.04953     0.65   0.517    -21.59115    42.47882
+employment~d |    4477168    4489437     1.00   0.322     -4483785    1.34e+07
+employment~2 |  -154555.8   157184.3    -0.98   0.329    -468296.9    159185.3
+employment~3 |   1583.556    1670.56     0.95   0.347    -1750.896    4918.007
+potenza_cv~d |  -1.781654   .5624621    -3.17   0.002    -2.904333   -.6589748
+potenza_cv~2 |    .058009   .0189106     3.07   0.003     .0202633    .0957546
+potenza_cv~3 |  -.0005581   .0001938    -2.88   0.005    -.0009448   -.0001713
+share_indu~d |   373704.8    4537116     0.08   0.935     -8682417     9429827
+share_indu~2 |   7797.234   159926.2     0.05   0.961    -311416.8    327011.2
+share_indu~3 |  -243.0469   1707.496    -0.14   0.887    -3651.223     3165.13
+share_agri~d |   -1503167    4176083    -0.36   0.720     -9838664     6832330
+share_agri~2 |   62112.71   147269.4     0.42   0.675    -231838.3    356063.7
+share_agri~3 |  -702.8481   1573.088    -0.45   0.656    -3842.745    2437.049
+tot_mf_dea~d |   -3420457   1.74e+07    -0.20   0.845    -3.82e+07    3.13e+07
+tot_mf_dea~2 |   191711.7   603218.4     0.32   0.752     -1012317     1395741
+tot_mf_dea~3 |  -2634.491   6498.064    -0.41   0.686    -15604.68     10335.7
+------------------------------------------------------------------------------
+Underidentification test (Kleibergen-Paap rk LM statistic):              2.227
+                                                   Chi-sq(1) P-val =    0.1356
+------------------------------------------------------------------------------
+Weak identification test (Cragg-Donald Wald F statistic):               65.576
+                         (Kleibergen-Paap rk Wald F statistic):          2.109
+Stock-Yogo weak ID test critical values: 10% maximal IV size             16.38
+                                         15% maximal IV size              8.96
+                                         20% maximal IV size              6.66
+                                         25% maximal IV size              5.53
+Source: Stock-Yogo (2005).  Reproduced by permission.
+NB: Critical values are for Cragg-Donald F statistic and i.i.d. errors.
+------------------------------------------------------------------------------
+Hansen J statistic (overidentification test of all instruments):         0.000
+                                                 (equation exactly identified)
+------------------------------------------------------------------------------
+Instrumented:         rec_grants_mil_post
+Included instruments: densitaabPerkm2_trend densitaabPerkm2_trend_2
+                      densitaabPerkm2_trend_3 employment_rate_trend
+                      employment_rate_trend_2 employment_rate_trend_3
+                      potenza_cv_trend potenza_cv_trend_2 potenza_cv_trend_3
+                      share_industria_trend share_industria_trend_2
+                      share_industria_trend_3 share_agricoltura_trend
+                      share_agricoltura_trend_2 share_agricoltura_trend_3
+                      tot_mf_dead_cap_trend tot_mf_dead_cap_trend_2
+                      tot_mf_dead_cap_trend_3
+Excluded instruments: tonnage_prov_best_post
+Partialled-out:       _cons
+                      nb: total SS, model F and R2s are after partialling-out;
+                          any small-sample adjustments include partialled-out
+                          variables in regressor count K
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+    prov_num |        68          68           0    *|
+    reg_year |       451           1         450     |
+        year |        31          31           0     |
+-----------------------------------------------------+
+* = FE nested within cluster; treated as redundant for DoF computation
+
+. post `P' ("top5g") ("produzione_due") ("IV drop global top five (corrected li
+> nk)") (_b[rec_grants_mil_post]) (_se[rec_grants_mil_post]) (2*ttail(e(df_r),a
+> bs(_b[rec_grants_mil_post]/_se[rec_grants_mil_post]))) (e(N)) (e(N_clust)) (e
+> (widstat))
+
+. export_ar produzione_due tonnage_prov_best_post "`a'" wheat_drop5g "`s' & !to
+> p5g"
+(dropped 91 singleton observations)
+(MWFE estimator converged in 5 iterations)
+
+IV (2SLS) estimation
+--------------------
+
+Estimates efficient for homoskedasticity only
+Statistics robust to heteroskedasticity and clustering on prov_num
+
+Number of clusters (prov_num) =     68                Number of obs =     2058
+                                                      F( 19,    67) =     8.50
+                                                      Prob > F      =   0.0000
+Total (centered) SS     =  1.30704e+14                Centered R2   =   0.1465
+Total (uncentered) SS   =  1.30704e+14                Uncentered R2 =   0.1465
+Residual SS             =  1.11553e+14                Root MSE      =   264959
+
+------------------------------------------------------------------------------
+             |               Robust
+produzione~e | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+rec_grants~t |   13951.43   11453.24     1.22   0.227    -8909.338    36812.21
+densitaabP~d |   19749.37   51683.09     0.38   0.704    -83410.51    122909.3
+densitaabP~2 |  -958.9208   1642.521    -0.58   0.561    -4237.407    2319.565
+densitaabP~3 |   10.44383   16.04953     0.65   0.517    -21.59115    42.47882
+employment~d |    4477168    4489437     1.00   0.322     -4483785    1.34e+07
+employment~2 |  -154555.8   157184.3    -0.98   0.329    -468296.9    159185.3
+employment~3 |   1583.556    1670.56     0.95   0.347    -1750.896    4918.007
+potenza_cv~d |  -1.781654   .5624621    -3.17   0.002    -2.904333   -.6589748
+potenza_cv~2 |    .058009   .0189106     3.07   0.003     .0202633    .0957546
+potenza_cv~3 |  -.0005581   .0001938    -2.88   0.005    -.0009448   -.0001713
+share_indu~d |   373704.8    4537116     0.08   0.935     -8682417     9429827
+share_indu~2 |   7797.234   159926.2     0.05   0.961    -311416.8    327011.2
+share_indu~3 |  -243.0469   1707.496    -0.14   0.887    -3651.223     3165.13
+share_agri~d |   -1503167    4176083    -0.36   0.720     -9838664     6832330
+share_agri~2 |   62112.71   147269.4     0.42   0.675    -231838.3    356063.7
+share_agri~3 |  -702.8481   1573.088    -0.45   0.656    -3842.745    2437.049
+tot_mf_dea~d |   -3420457   1.74e+07    -0.20   0.845    -3.82e+07    3.13e+07
+tot_mf_dea~2 |   191711.7   603218.4     0.32   0.752     -1012317     1395741
+tot_mf_dea~3 |  -2634.491   6498.064    -0.41   0.686    -15604.68     10335.7
+------------------------------------------------------------------------------
+Underidentification test (Kleibergen-Paap rk LM statistic):              2.227
+                                                   Chi-sq(1) P-val =    0.1356
+------------------------------------------------------------------------------
+Weak identification test (Cragg-Donald Wald F statistic):               65.576
+                         (Kleibergen-Paap rk Wald F statistic):          2.109
+Stock-Yogo weak ID test critical values: 10% maximal IV size             16.38
+                                         15% maximal IV size              8.96
+                                         20% maximal IV size              6.66
+                                         25% maximal IV size              5.53
+Source: Stock-Yogo (2005).  Reproduced by permission.
+NB: Critical values are for Cragg-Donald F statistic and i.i.d. errors.
+------------------------------------------------------------------------------
+Hansen J statistic (overidentification test of all instruments):         0.000
+                                                 (equation exactly identified)
+------------------------------------------------------------------------------
+Instrumented:         rec_grants_mil_post
+Included instruments: densitaabPerkm2_trend densitaabPerkm2_trend_2
+                      densitaabPerkm2_trend_3 employment_rate_trend
+                      employment_rate_trend_2 employment_rate_trend_3
+                      potenza_cv_trend potenza_cv_trend_2 potenza_cv_trend_3
+                      share_industria_trend share_industria_trend_2
+                      share_industria_trend_3 share_agricoltura_trend
+                      share_agricoltura_trend_2 share_agricoltura_trend_3
+                      tot_mf_dead_cap_trend tot_mf_dead_cap_trend_2
+                      tot_mf_dead_cap_trend_3
+Excluded instruments: tonnage_prov_best_post
+Partialled-out:       _cons
+                      nb: total SS, model F and R2s are after partialling-out;
+                          any small-sample adjustments include partialled-out
+                          variables in regressor count K
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+    prov_num |        68          68           0    *|
+    reg_year |       451           1         450     |
+        year |        31          31           0     |
+-----------------------------------------------------+
+* = FE nested within cluster; treated as redundant for DoF computation
+(MWFE estimator converged in 5 iterations)
+
+HDFE Linear regression                            Number of obs   =      2,058
+Absorbing 3 HDFE groups                           F(  19,     67) =       5.95
+Statistics robust to heteroskedasticity           Prob > F        =     0.0000
+                                                  R-squared       =     0.9451
+                                                  Adj R-squared   =     0.9258
+                                                  Within R-sq.    =     0.1780
+Number of clusters (prov_num) =         68        Root MSE        =  2.658e+05
+
+                              (Std. err. adjusted for 68 clusters in prov_num)
+------------------------------------------------------------------------------
+             |               Robust
+produzione~e | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+tonna~t_post |   73.78802   54.60619     1.35   0.181     -35.2064    182.7824
+densitaabP~d |   21855.19   57577.98     0.38   0.705    -93070.94    136781.3
+densitaabP~2 |  -1043.721   1884.263    -0.55   0.581    -4804.725    2717.283
+densitaabP~3 |   11.39924   18.88017     0.60   0.548    -26.28573    49.08422
+employment~d |    2237779    3281190     0.68   0.498     -4311504     8787061
+employment~2 |  -71343.36   110289.6    -0.65   0.520    -291482.3    148795.6
+employment~3 |   676.7489   1146.528     0.59   0.557    -1611.731    2965.229
+potenza_cv~d |  -1.926304   .5628226    -3.42   0.001    -3.049702   -.8029052
+potenza_cv~2 |   .0634435    .019001     3.34   0.001     .0255174    .1013696
+potenza_cv~3 |  -.0006165   .0001978    -3.12   0.003    -.0010113   -.0002217
+share_indu~d |    2862238    3299900     0.87   0.389     -3724389     9448865
+share_indu~2 |  -84582.22   110857.7    -0.76   0.448    -305855.2    136690.7
+share_indu~3 |   763.0993   1153.182     0.66   0.510    -1538.662     3064.86
+share_agri~d |   768675.5    2972588     0.26   0.797     -5164635     6701986
+share_agri~2 |  -22250.48   100556.4    -0.22   0.826    -222961.9    178460.9
+share_agri~3 |   215.3618   1053.667     0.20   0.839    -1887.766     2318.49
+tot_mf_dea~d |   887299.2   1.56e+07     0.06   0.955    -3.02e+07    3.20e+07
+tot_mf_dea~2 |   30849.45     525750     0.06   0.953     -1018552     1080251
+tot_mf_dea~3 |  -861.7511   5591.078    -0.15   0.878    -12021.59    10298.09
+       _cons |  -1.24e+07    6352829    -1.96   0.054    -2.51e+07    245978.4
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+    prov_num |        68          68           0    *|
+    reg_year |       451           1         450     |
+        year |        31          31           0     |
+-----------------------------------------------------+
+* = FE nested within cluster; treated as redundant for DoF computation
+(MWFE estimator converged in 5 iterations)
+
+HDFE Linear regression                            Number of obs   =      2,058
+Absorbing 3 HDFE groups                           F(  18,   1536) =      17.50
+                                                  Prob > F        =     0.0000
+                                                  R-squared       =     0.9446
+                                                  Adj R-squared   =     0.9258
+                                                  Within R-sq.    =     0.1702
+                                                  Root MSE        =  2.657e+05
+
+------------------------------------------------------------------------------
+produzione~e | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+densitaabP~d |   25087.81   40312.69     0.62   0.534    -53985.91    104161.5
+densitaabP~2 |  -1165.187   1317.027    -0.88   0.376    -3748.548    1418.173
+densitaabP~3 |   12.72493   13.70523     0.93   0.353    -14.15802    39.60788
+employment~d |    2174057    2269342     0.96   0.338     -2277279     6625393
+employment~2 |  -68973.95   73954.55    -0.93   0.351    -214036.5     76088.6
+employment~3 |   651.5565   767.4128     0.85   0.396    -853.7311    2156.844
+potenza_cv~d |  -1.995876    .481744    -4.14   0.000    -2.940822   -1.050931
+potenza_cv~2 |   .0660408   .0157168     4.20   0.000     .0352121    .0968696
+potenza_cv~3 |  -.0006448   .0001633    -3.95   0.000    -.0009651   -.0003245
+share_indu~d |    3203562    2386365     1.34   0.180     -1477315     7884439
+share_indu~2 |  -97239.57   77811.09    -1.25   0.212    -249866.8    55387.64
+share_indu~3 |   899.0538   807.9359     1.11   0.266    -685.7203    2483.828
+share_agri~d |    1051234    2161292     0.49   0.627     -3188161     5290629
+share_agri~2 |   -32729.7   70484.93    -0.46   0.642    -170986.6    105527.2
+share_agri~3 |   327.7389   732.0155     0.45   0.654    -1108.117    1763.594
+tot_mf_dea~d |  -768624.7   1.57e+07    -0.05   0.961    -3.15e+07    3.00e+07
+tot_mf_dea~2 |   91840.04   512554.6     0.18   0.858    -913540.8     1097221
+tot_mf_dea~3 |  -1514.568   5334.596    -0.28   0.777    -11978.43    8949.293
+       _cons |  -1.29e+07    4577065    -2.83   0.005    -2.19e+07    -3966994
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+    prov_num |        68           0          68     |
+    reg_year |       451          15         436     |
+        year |        31          31           0    ?|
+-----------------------------------------------------+
+? = number of redundant parameters may be higher
+(MWFE estimator converged in 5 iterations)
+
+HDFE Linear regression                            Number of obs   =      2,058
+Absorbing 3 HDFE groups                           F(  18,   1536) =      11.86
+                                                  Prob > F        =     0.0000
+                                                  R-squared       =     0.9622
+                                                  Adj R-squared   =     0.9494
+                                                  Within R-sq.    =     0.1220
+                                                  Root MSE        =     9.2524
+
+------------------------------------------------------------------------------
+rec_grants~t | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+densitaabP~d |   .3826448   1.403648     0.27   0.785    -2.370623    3.135913
+densitaabP~2 |  -.0147846   .0458576    -0.32   0.747    -.1047346    .0751654
+densitaabP~3 |   .0001635   .0004772     0.34   0.732    -.0007725    .0010995
+employment~d |  -165.0806   79.01622    -2.09   0.037    -320.0717   -10.08954
+employment~2 |    6.13427   2.575024     2.38   0.017     1.083336     11.1852
+employment~3 |  -.0668031   .0267205    -2.50   0.013    -.1192157   -.0143905
+potenza_cv~d |  -.0000154   .0000168    -0.92   0.360    -.0000483    .0000175
+potenza_cv~2 |   5.76e-07   5.47e-07     1.05   0.293    -4.98e-07    1.65e-06
+potenza_cv~3 |  -6.22e-09   5.69e-09    -1.09   0.275    -1.74e-08    4.94e-09
+share_indu~d |   202.8363   83.09083     2.44   0.015     39.85284    365.8198
+share_indu~2 |  -7.528746   2.709305    -2.78   0.006    -12.84307   -2.214419
+share_indu~3 |   .0818626   .0281315     2.91   0.004     .0266824    .1370429
+share_agri~d |   183.0923   75.25403     2.43   0.015     35.48084    330.7039
+share_agri~2 |  -6.798041   2.454215    -2.77   0.006    -11.61201   -1.984074
+share_agri~3 |   .0738696   .0254881     2.90   0.004     .0238746    .1238647
+tot_mf_dea~d |   190.0759   546.1846     0.35   0.728    -881.2704    1261.422
+tot_mf_dea~2 |  -7.158526   17.84664    -0.40   0.688    -42.16489    27.84783
+tot_mf_dea~3 |   .0802729   .1857453     0.43   0.666    -.2840683    .4446142
+       _cons |   69.59721   159.3688     0.44   0.662    -243.0063    382.2007
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+    prov_num |        68           0          68     |
+    reg_year |       451          15         436     |
+        year |        31          31           0    ?|
+-----------------------------------------------------+
+? = number of redundant parameters may be higher
+(MWFE estimator converged in 5 iterations)
+
+HDFE Linear regression                            Number of obs   =      2,058
+Absorbing 3 HDFE groups                           F(  18,   1536) =      12.10
+                                                  Prob > F        =     0.0000
+                                                  R-squared       =     0.8179
+                                                  Adj R-squared   =     0.7561
+                                                  Within R-sq.    =     0.1241
+                                                  Root MSE        =   348.2689
+
+------------------------------------------------------------------------------
+tonna~t_post | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+densitaabP~d |   43.80962   52.83486     0.83   0.407    -59.82647    147.4457
+densitaabP~2 |  -1.646153   1.726129    -0.95   0.340    -5.031972    1.739667
+densitaabP~3 |   .0179662   .0179624     1.00   0.317    -.0172673    .0531997
+employment~d |  -863.5804   2974.259    -0.29   0.772    -6697.618    4970.457
+employment~2 |   32.11103   96.92676     0.33   0.740    -158.0117    222.2338
+employment~3 |   -.341416   1.005791    -0.34   0.734    -2.314285    1.631453
+potenza_cv~d |  -.0009429   .0006314    -1.49   0.136    -.0021813    .0002956
+potenza_cv~2 |   .0000352   .0000206     1.71   0.088    -5.20e-06    .0000756
+potenza_cv~3 |  -3.83e-07   2.14e-07    -1.79   0.074    -8.03e-07    3.70e-08
+share_indu~d |   4625.736   3127.632     1.48   0.139    -1509.144    10760.62
+share_indu~2 |  -171.5367   101.9813    -1.68   0.093    -371.5739     28.5005
+share_indu~3 |   1.842501   1.058902     1.74   0.082    -.2345451    3.919548
+share_agri~d |   3829.325   2832.646     1.35   0.177    -1726.937    9385.587
+share_agri~2 |  -142.0179   92.37939    -1.54   0.124     -323.221    39.18517
+share_agri~3 |   1.522973   .9593987     1.59   0.113    -.3588969    3.404843
+tot_mf_dea~d |  -22441.64      20559    -1.09   0.275    -62768.31    17885.03
+tot_mf_dea~2 |    826.565   671.7675     1.23   0.219    -491.1134    2144.243
+tot_mf_dea~3 |  -8.847198   6.991661    -1.27   0.206    -22.56141    4.867013
+       _cons |   -6920.24   5998.821    -1.15   0.249    -18686.99    4846.505
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+    prov_num |        68           0          68     |
+    reg_year |       451          15         436     |
+        year |        31          31           0    ?|
+-----------------------------------------------------+
+? = number of redundant parameters may be higher
+(1,712 observations deleted)
+file D:/Giorcelli_Audit/25_id_results/ar_inputs/wheat_drop5g.csv saved
+
+. postclose `P'
+
+. use "$M/indep_mp_round4_fix.dta", clear
+
+. export delimited using "$M/indep_mp_round4_fix.csv", replace
+file D:/Giorcelli_Audit/27_independent_exposure/marshall/indep_mp_round4_fix.cs
+> v saved
+
+. list, clean noobs
+
+     test          outcome                                                     
+>               spec           b          se           p      N   ncl          
+>  F  
+    front   produzione_due                             RF + Gustav/Gothic x pos
+> t (corrected link)    72.24674    25.52232   .00601581   2215    73          
+>  .  
+    front   produzione_due                             IV + Gustav/Gothic x pos
+> t (corrected link)           0           0           .   2215    73   48.2303
+> 15  
+    front   produzione_due                          FWL+ivreg2 IV, controls bas
+> e (corrected link)   9487.7418   3222.2846   .00435398   2215    73   46.2577
+> 09  
+    front   produzione_due                         FWL+ivreg2 IV, controls fron
+> t (corrected link)   9614.9696   3263.8476   .00433539   2215    73   45.3640
+> 17  
+    front   produzione_due               IV baseline controls, front-line sampl
+> e (corrected link)   9487.7418    3661.417   .01156928   2215    73   35.8272
+> 54  
+    front   produzione_due                                 agri codes without f
+> ront-line data: 15           .           .           .      .     .          
+>  .  
+    top5g   produzione_due   global top five present in wheat sample (agri code
+> s): 14 17 36 70 92           .           .           .      .     .          
+>  .  
+    top5g   produzione_due                               RF drop global top fiv
+> e (corrected link)   73.788016   54.606191   .18115243   2058    68          
+>  .  
+    top5g   produzione_due                               IV drop global top fiv
+> e (corrected link)   13951.434   11453.245    .2274504   2058    68   2.10905
+> 84  
+
+. log close
+      name:  <unnamed>
+       log:  D:/Giorcelli_Audit/27_independent_exposure/marshall/indep_mp_round
+> 4_fix_main.log
+  log type:  text
+ closed on:   6 Dec 2026, 19:24:26
+-------------------------------------------------------------------------------
+
+. 
+end of do-file

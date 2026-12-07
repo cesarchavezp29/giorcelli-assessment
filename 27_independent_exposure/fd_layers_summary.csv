@@ -1,0 +1,26 @@
+,0
+pkg_bombed_flag,764
+thor_bombed_v2,750
+pkg_bombed_and_thor,666
+targets,314
+controls,314
+layer1_bomb,1382
+layer1_nobomb,1054
+layer_overlap,0
+A bomb layer vs all neighbours: rebuilt/common/pkg-only/rebuilt-only,1646/1382/0/264
+A bomb layer vs neighbours not targets: rebuilt/common/pkg-only/rebuilt-only,1556/1382/0/174
+A bomb layer vs neighbours not package-bombed: rebuilt/common/pkg-only/rebuilt-only,1404/1382/0/22
+"A bomb layer vs neighbours not package-bombed, not controls: rebuilt/common/pkg-only/rebuilt-only",1400/1382/0/18
+A nobomb layer vs all neighbours: rebuilt/common/pkg-only/rebuilt-only,1328/1054/0/274
+A nobomb layer vs neighbours not package-bombed: rebuilt/common/pkg-only/rebuilt-only,1317/1054/0/263
+"A nobomb layer vs neighbours not package-bombed, not targets, not controls: rebuilt/common/pkg-only/rebuilt-only",1110/1054/0/56
+A nobomb layer vs ... and not in bomb layer: rebuilt/common/pkg-only/rebuilt-only,1086/1054/0/32
+B treated-adjacent municipalities adjacent to a THOR-bombed municipality,1283 of 1382
+B treated-adjacent municipalities themselves bombed in THOR,35 of 1382
+B target-distant municipalities adjacent to a THOR-bombed municipality,47 of 1054
+B target-distant municipalities themselves bombed in THOR,4 of 1054
+B targets bombed in THOR,263 of 314
+B controls bombed in THOR,0 of 314
+B controls adjacent to a THOR-bombed municipality,14 of 314
+"B km to nearest THOR-bombed municipality, treated-adjacent: p10/median/p90",3.1/5.8/11.0
+"B km to nearest THOR-bombed municipality, target-distant: p10/median/p90",8.0/14.4/30.7

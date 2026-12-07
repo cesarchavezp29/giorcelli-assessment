@@ -1,0 +1,861 @@
+-------------------------------------------------------------------------------
+      name:  <unnamed>
+       log:  D:/Giorcelli_Audit/27_independent_exposure/v6_regs.log
+  log type:  text
+ opened on:   6 Dec 2026, 19:03:59
+
+. tempname P
+
+. postfile `P' int vid str12 outcome str8 term double(b se p N ncl ntreat nctrl
+> ) using "$O/v6_regs.dta", replace
+(file D:/Giorcelli_Audit/27_independent_exposure/v6_regs.dta not found)
+
+. global trends alt_year rural_year pop_year
+
+. 
+. forvalues v = 23/28 {
+  2.     * ---- H3 women in the labour force (Figure 3 specification)
+.     use "$D/census_8mila.dta", clear
+  3.     drop if capoluogo==1
+  4.     merge m:1 pro_com using "$O/v6_variants_wide.dta", keepusing(role`v') 
+> keep(match) nogen
+  5.     keep if role`v'<.
+  6.     foreach yr in 1951 1961 1971 1981 2001 2011 {
+  7.         gen tr_`yr' = role`v'*(year==`yr')
+  8.     }
+  9.     capture noisily reghdfe attivi_f tr_1951 tr_1961 tr_1971 tr_1981 tr_20
+> 01 tr_2011, absorb(region_year pro_com ${trends}) cluster(pro_com)
+ 10.     if _rc==0 {
+ 11.         quietly count if role`v'==1 & year==1991 & e(sample)
+ 12.         local nt = r(N)
+ 13.         quietly count if role`v'==0 & year==1991 & e(sample)
+ 14.         local nc = r(N)
+ 15.         foreach yr in 1951 1961 1971 1981 2001 2011 {
+ 16.             post `P' (`v') ("attivi_f") ("`yr'") (_b[tr_`yr']) (_se[tr_`yr
+> ']) (2*ttail(e(df_r),abs(_b[tr_`yr']/_se[tr_`yr']))) (e(N)) (e(N_clust)) (`nt
+> ') (`nc')
+ 17.         }
+ 18.         test tr_1951 tr_1961 tr_1971 tr_1981
+ 19.         post `P' (`v') ("attivi_f") ("leads_p") (r(F)) (.) (r(p)) (e(N)) (
+> e(N_clust)) (`nt') (`nc')
+ 20.     }
+ 21.     * ---- H1 local-tax revenue per capita (Table 5 A1)
+.     use "$D/balance_sheets.dta", clear
+ 22.     drop if capoluogo==1
+ 23.     keep if year<=2010
+ 24.     bysort year: egen postyr = max(layer1_match_post)
+ 25.     merge m:1 pro_com using "$O/v6_variants_wide.dta", keepusing(role`v') 
+> keep(match) nogen
+ 26.     keep if role`v'<.
+ 27.     gen tr_post = role`v'*postyr
+ 28.     capture noisily reghdfe rev_tributi_tot_cap tr_post, absorb(region_yea
+> r pro_com year ${trends}) cluster(pro_com)
+ 29.     if _rc==0 post `P' (`v') ("rev_tax") ("post") (_b[tr_post]) (_se[tr_po
+> st]) (2*ttail(e(df_r),abs(_b[tr_post]/_se[tr_post]))) (e(N)) (e(N_clust)) (.)
+>  (.)
+ 30.     * ---- H2 nursery pupils (Table 5 B1)
+.     use "$D/census_asc.dta", clear
+ 31.     drop if capoluogo==1
+ 32.     bysort year: egen postyr = max(layer1_match_post)
+ 33.     merge m:1 pro_com using "$O/v6_variants_wide.dta", keepusing(role`v') 
+> keep(match) nogen
+ 34.     keep if role`v'<.
+ 35.     gen tr_post = role`v'*postyr
+ 36.     capture noisily reghdfe iscritti_nido_2 tr_post, absorb(region_year pr
+> o_com year) cluster(pro_com)
+ 37.     if _rc==0 post `P' (`v') ("nursery") ("post") (_b[tr_post]) (_se[tr_po
+> st]) (2*ttail(e(df_r),abs(_b[tr_post]/_se[tr_post]))) (e(N)) (e(N_clust)) (.)
+>  (.)
+ 38. }
+(826 observations deleted)
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                            25,069  
+    -----------------------------------------
+(10,538 observations deleted)
+(MWFE estimator converged in 11 iterations)
+
+HDFE Linear regression                            Number of obs   =     14,378
+Absorbing 5 HDFE groups                           F(   6,   2066) =       2.63
+Statistics robust to heteroskedasticity           Prob > F        =     0.0152
+                                                  R-squared       =     0.9150
+                                                  Adj R-squared   =     0.8985
+                                                  Within R-sq.    =     0.0001
+Number of clusters (pro_com) =      2,067         Root MSE        =   269.9965
+
+                            (Std. err. adjusted for 2,067 clusters in pro_com)
+------------------------------------------------------------------------------
+             |               Robust
+    attivi_f | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+     tr_1951 |   11.88786   19.11788     0.62   0.534    -25.60446    49.38018
+     tr_1961 |   18.69715   16.52339     1.13   0.258    -13.70708    51.10138
+     tr_1971 |   21.12665   11.21307     1.88   0.060    -.8634529    43.11675
+     tr_1981 |   14.17327   5.594143     2.53   0.011     3.202521    25.14401
+     tr_2001 |    8.21098   7.916378     1.04   0.300    -7.313932    23.73589
+     tr_2011 |    12.1456   12.67092     0.96   0.338    -12.70351    36.99471
+       _cons |   525.0042   3.645442   144.02   0.000      517.855    532.1533
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+ region_year |       140           1         139     |
+     pro_com |      2067        2067           0    *|
+    alt_year |        70           7          63     |
+  rural_year |        14           7           7    ?|
+    pop_year |        70           7          63    ?|
+-----------------------------------------------------+
+? = number of redundant parameters may be higher
+* = FE nested within cluster; treated as redundant for DoF computation
+
+ ( 1)  tr_1951 = 0
+ ( 2)  tr_1961 = 0
+ ( 3)  tr_1971 = 0
+ ( 4)  tr_1981 = 0
+
+       F(  4,  2066) =    2.22
+            Prob > F =    0.0643
+(2,345 observations deleted)
+(0 observations deleted)
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                            70,927  
+    -----------------------------------------
+(29,739 observations deleted)
+(dropped 1 singleton observations)
+(MWFE estimator converged in 12 iterations)
+
+HDFE Linear regression                            Number of obs   =     40,616
+Absorbing 6 HDFE groups                           F(   1,   2060) =       4.90
+Statistics robust to heteroskedasticity           Prob > F        =     0.0269
+                                                  R-squared       =     0.8903
+                                                  Adj R-squared   =     0.8820
+                                                  Within R-sq.    =     0.0006
+Number of clusters (pro_com) =      2,061         Root MSE        =    73.4662
+
+                            (Std. err. adjusted for 2,061 clusters in pro_com)
+------------------------------------------------------------------------------
+             |               Robust
+rev_tribut~p | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+     tr_post |   10.69664   4.830152     2.21   0.027     1.224148    20.16913
+       _cons |   318.1516    2.27344   139.94   0.000     313.6932    322.6101
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+ region_year |       418           1         417     |
+     pro_com |      2061        2061           0    *|
+        year |        21          21           0     |
+    alt_year |       210          21         189    ?|
+  rural_year |        42          21          21    ?|
+    pop_year |       210          21         189    ?|
+-----------------------------------------------------+
+? = number of redundant parameters may be higher
+* = FE nested within cluster; treated as redundant for DoF computation
+(590 observations deleted)
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                            18,075  
+    -----------------------------------------
+(7,620 observations deleted)
+(MWFE estimator converged in 3 iterations)
+
+HDFE Linear regression                            Number of obs   =      6,272
+Absorbing 3 HDFE groups                           F(   1,   2090) =       2.41
+Statistics robust to heteroskedasticity           Prob > F        =     0.1204
+                                                  R-squared       =     0.8798
+                                                  Adj R-squared   =     0.8171
+                                                  Within R-sq.    =     0.0006
+Number of clusters (pro_com) =      2,091         Root MSE        =    12.2769
+
+                            (Std. err. adjusted for 2,091 clusters in pro_com)
+------------------------------------------------------------------------------
+             |               Robust
+iscritt~do_2 | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+     tr_post |    1.08961   .7012505     1.55   0.120    -.2856117    2.464832
+       _cons |   13.27789   .2593911    51.19   0.000      12.7692    13.78658
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+ region_year |        60           1          59     |
+     pro_com |      2091        2091           0    *|
+        year |         3           3           0     |
+-----------------------------------------------------+
+* = FE nested within cluster; treated as redundant for DoF computation
+(826 observations deleted)
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                            25,069  
+    -----------------------------------------
+(12,274 observations deleted)
+(MWFE estimator converged in 11 iterations)
+
+HDFE Linear regression                            Number of obs   =     12,642
+Absorbing 5 HDFE groups                           F(   6,   1817) =       3.54
+Statistics robust to heteroskedasticity           Prob > F        =     0.0017
+                                                  R-squared       =     0.9199
+                                                  Adj R-squared   =     0.9039
+                                                  Within R-sq.    =     0.0006
+Number of clusters (pro_com) =      1,818         Root MSE        =   264.8764
+
+                            (Std. err. adjusted for 1,818 clusters in pro_com)
+------------------------------------------------------------------------------
+             |               Robust
+    attivi_f | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+     tr_1951 |   23.06019    19.7403     1.17   0.243    -15.65587    61.77625
+     tr_1961 |   25.69665   16.94313     1.52   0.130     -7.53341     58.9267
+     tr_1971 |   27.37176   11.37397     2.41   0.016     5.064329    49.67919
+     tr_1981 |   21.25171   5.466005     3.89   0.000      10.5314    31.97203
+     tr_2001 |   1.836781    6.54225     0.28   0.779    -10.99434     14.6679
+     tr_2011 |  -4.182702   11.56188    -0.36   0.718    -26.85868    18.49328
+       _cons |   531.8498   3.754928   141.64   0.000     524.4853    539.2142
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+ region_year |       140           1         139     |
+     pro_com |      1818        1818           0    *|
+    alt_year |        70           7          63     |
+  rural_year |        14           7           7    ?|
+    pop_year |        70           7          63    ?|
+-----------------------------------------------------+
+? = number of redundant parameters may be higher
+* = FE nested within cluster; treated as redundant for DoF computation
+
+ ( 1)  tr_1951 = 0
+ ( 2)  tr_1961 = 0
+ ( 3)  tr_1971 = 0
+ ( 4)  tr_1981 = 0
+
+       F(  4,  1817) =    4.28
+            Prob > F =    0.0019
+(2,345 observations deleted)
+(0 observations deleted)
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                            70,927  
+    -----------------------------------------
+(34,622 observations deleted)
+(dropped 1 singleton observations)
+(MWFE estimator converged in 12 iterations)
+
+HDFE Linear regression                            Number of obs   =     35,740
+Absorbing 6 HDFE groups                           F(   1,   1811) =       3.50
+Statistics robust to heteroskedasticity           Prob > F        =     0.0614
+                                                  R-squared       =     0.8922
+                                                  Adj R-squared   =     0.8837
+                                                  Within R-sq.    =     0.0005
+Number of clusters (pro_com) =      1,812         Root MSE        =    73.5354
+
+                            (Std. err. adjusted for 1,812 clusters in pro_com)
+------------------------------------------------------------------------------
+             |               Robust
+rev_tribut~p | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+     tr_post |   9.782689   5.226366     1.87   0.061    -.4676506    20.03303
+       _cons |   317.6204   2.420448   131.22   0.000     312.8732    322.3676
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+ region_year |       418           1         417     |
+     pro_com |      1812        1812           0    *|
+        year |        21          21           0     |
+    alt_year |       210          21         189    ?|
+  rural_year |        42          21          21    ?|
+    pop_year |       210          21         189    ?|
+-----------------------------------------------------+
+? = number of redundant parameters may be higher
+* = FE nested within cluster; treated as redundant for DoF computation
+(590 observations deleted)
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                            18,075  
+    -----------------------------------------
+(8,865 observations deleted)
+(MWFE estimator converged in 3 iterations)
+
+HDFE Linear regression                            Number of obs   =      5,525
+Absorbing 3 HDFE groups                           F(   1,   1841) =       1.98
+Statistics robust to heteroskedasticity           Prob > F        =     0.1599
+                                                  R-squared       =     0.8869
+                                                  Adj R-squared   =     0.8275
+                                                  Within R-sq.    =     0.0004
+Number of clusters (pro_com) =      1,842         Root MSE        =    11.5475
+
+                            (Std. err. adjusted for 1,842 clusters in pro_com)
+------------------------------------------------------------------------------
+             |               Robust
+iscritt~do_2 | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+     tr_post |   .8723641   .6204653     1.41   0.160    -.3445255    2.089254
+       _cons |   13.31706    .226175    58.88   0.000     12.87348    13.76065
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+ region_year |        60           1          59     |
+     pro_com |      1842        1842           0    *|
+        year |         3           3           0     |
+-----------------------------------------------------+
+* = FE nested within cluster; treated as redundant for DoF computation
+(826 observations deleted)
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                            25,069  
+    -----------------------------------------
+(8,895 observations deleted)
+(MWFE estimator converged in 10 iterations)
+
+HDFE Linear regression                            Number of obs   =     16,010
+Absorbing 5 HDFE groups                           F(   6,   2301) =       0.86
+Statistics robust to heteroskedasticity           Prob > F        =     0.5260
+                                                  R-squared       =     0.9088
+                                                  Adj R-squared   =     0.8913
+                                                  Within R-sq.    =     0.0003
+Number of clusters (pro_com) =      2,302         Root MSE        =   278.0376
+
+                            (Std. err. adjusted for 2,302 clusters in pro_com)
+------------------------------------------------------------------------------
+             |               Robust
+    attivi_f | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+     tr_1951 |  -5.620373   18.84086    -0.30   0.765    -42.56721    31.32646
+     tr_1961 |  -4.893793   16.94747    -0.29   0.773    -38.12771    28.34013
+     tr_1971 |  -2.177496   11.72087    -0.19   0.853    -25.16207    20.80708
+     tr_1981 |   2.172277   5.599065     0.39   0.698    -8.807464    13.15202
+     tr_2001 |   11.97232   7.173859     1.67   0.095    -2.095589    26.04022
+     tr_2011 |   20.17811   11.42574     1.77   0.078    -2.227713    42.58393
+       _cons |   518.1437   3.884605   133.38   0.000      510.526    525.7614
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+ region_year |       140           1         139     |
+     pro_com |      2302        2302           0    *|
+    alt_year |        70           7          63     |
+  rural_year |        14           7           7    ?|
+    pop_year |        70           7          63    ?|
+-----------------------------------------------------+
+? = number of redundant parameters may be higher
+* = FE nested within cluster; treated as redundant for DoF computation
+
+ ( 1)  tr_1951 = 0
+ ( 2)  tr_1961 = 0
+ ( 3)  tr_1971 = 0
+ ( 4)  tr_1981 = 0
+
+       F(  4,  2301) =    0.20
+            Prob > F =    0.9369
+(2,345 observations deleted)
+(0 observations deleted)
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                            70,927  
+    -----------------------------------------
+(25,049 observations deleted)
+(dropped 1 singleton observations)
+(MWFE estimator converged in 11 iterations)
+
+HDFE Linear regression                            Number of obs   =     45,280
+Absorbing 6 HDFE groups                           F(   1,   2297) =       9.67
+Statistics robust to heteroskedasticity           Prob > F        =     0.0019
+                                                  R-squared       =     0.8929
+                                                  Adj R-squared   =     0.8850
+                                                  Within R-sq.    =     0.0011
+Number of clusters (pro_com) =      2,298         Root MSE        =    73.0840
+
+                            (Std. err. adjusted for 2,298 clusters in pro_com)
+------------------------------------------------------------------------------
+             |               Robust
+rev_tribut~p | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+     tr_post |   14.27665   4.591441     3.11   0.002     5.272844    23.28045
+       _cons |   316.4354   2.236401   141.49   0.000     312.0498     320.821
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+ region_year |       418           1         417     |
+     pro_com |      2298        2298           0    *|
+        year |        21          21           0     |
+    alt_year |       210          21         189    ?|
+  rural_year |        42          21          21    ?|
+    pop_year |       210          21         189    ?|
+-----------------------------------------------------+
+? = number of redundant parameters may be higher
+* = FE nested within cluster; treated as redundant for DoF computation
+(590 observations deleted)
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                            18,075  
+    -----------------------------------------
+(6,425 observations deleted)
+(MWFE estimator converged in 4 iterations)
+
+HDFE Linear regression                            Number of obs   =      6,986
+Absorbing 3 HDFE groups                           F(   1,   2329) =      16.13
+Statistics robust to heteroskedasticity           Prob > F        =     0.0001
+                                                  R-squared       =     0.8804
+                                                  Adj R-squared   =     0.8183
+                                                  Within R-sq.    =     0.0034
+Number of clusters (pro_com) =      2,330         Root MSE        =    12.1111
+
+                            (Std. err. adjusted for 2,330 clusters in pro_com)
+------------------------------------------------------------------------------
+             |               Robust
+iscritt~do_2 | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+     tr_post |   2.529561   .6299015     4.02   0.000     1.294335    3.764787
+       _cons |   12.47677   .2414652    51.67   0.000     12.00326    12.95028
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+ region_year |        60           1          59     |
+     pro_com |      2330        2330           0    *|
+        year |         3           3           0     |
+-----------------------------------------------------+
+* = FE nested within cluster; treated as redundant for DoF computation
+(826 observations deleted)
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                            25,069  
+    -----------------------------------------
+(10,353 observations deleted)
+(MWFE estimator converged in 10 iterations)
+
+HDFE Linear regression                            Number of obs   =     14,549
+Absorbing 5 HDFE groups                           F(   6,   2089) =       0.40
+Statistics robust to heteroskedasticity           Prob > F        =     0.8818
+                                                  R-squared       =     0.9191
+                                                  Adj R-squared   =     0.9034
+                                                  Within R-sq.    =     0.0000
+Number of clusters (pro_com) =      2,090         Root MSE        =   256.7205
+
+                            (Std. err. adjusted for 2,090 clusters in pro_com)
+------------------------------------------------------------------------------
+             |               Robust
+    attivi_f | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+     tr_1951 |   .9849807   17.03767     0.06   0.954    -32.42759    34.39755
+     tr_1961 |   5.266718   14.27184     0.37   0.712     -22.7218    33.25524
+     tr_1971 |  -.5224957   10.05029    -0.05   0.959    -20.23212    19.18713
+     tr_1981 |   .5595135   4.670068     0.12   0.905    -8.598958    9.717985
+     tr_2001 |    6.10828   6.968836     0.88   0.381    -7.558307    19.77487
+     tr_2011 |    5.51969   11.39204     0.48   0.628    -16.82125    27.86063
+       _cons |   514.7616   3.462483   148.67   0.000     507.9713    521.5518
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+ region_year |       140           1         139     |
+     pro_com |      2090        2090           0    *|
+    alt_year |        70           7          63     |
+  rural_year |        14           7           7    ?|
+    pop_year |        70           7          63    ?|
+-----------------------------------------------------+
+? = number of redundant parameters may be higher
+* = FE nested within cluster; treated as redundant for DoF computation
+
+ ( 1)  tr_1951 = 0
+ ( 2)  tr_1961 = 0
+ ( 3)  tr_1971 = 0
+ ( 4)  tr_1981 = 0
+
+       F(  4,  2089) =    0.30
+            Prob > F =    0.8806
+(2,345 observations deleted)
+(0 observations deleted)
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                            70,927  
+    -----------------------------------------
+(29,322 observations deleted)
+(MWFE estimator converged in 12 iterations)
+
+HDFE Linear regression                            Number of obs   =     41,005
+Absorbing 6 HDFE groups                           F(   1,   2082) =       9.12
+Statistics robust to heteroskedasticity           Prob > F        =     0.0026
+                                                  R-squared       =     0.8907
+                                                  Adj R-squared   =     0.8823
+                                                  Within R-sq.    =     0.0011
+Number of clusters (pro_com) =      2,083         Root MSE        =    74.8479
+
+                            (Std. err. adjusted for 2,083 clusters in pro_com)
+------------------------------------------------------------------------------
+             |               Robust
+rev_tribut~p | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+     tr_post |   14.89303   4.932461     3.02   0.003     5.219964     24.5661
+       _cons |   313.0452   2.414085   129.67   0.000     308.3109    317.7794
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+ region_year |       419           1         418     |
+     pro_com |      2083        2083           0    *|
+        year |        21          21           0     |
+    alt_year |       210          21         189    ?|
+  rural_year |        42          21          21    ?|
+    pop_year |       210          21         189    ?|
+-----------------------------------------------------+
+? = number of redundant parameters may be higher
+* = FE nested within cluster; treated as redundant for DoF computation
+(590 observations deleted)
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                            18,075  
+    -----------------------------------------
+(7,490 observations deleted)
+(MWFE estimator converged in 4 iterations)
+
+HDFE Linear regression                            Number of obs   =      6,348
+Absorbing 3 HDFE groups                           F(   1,   2116) =      19.30
+Statistics robust to heteroskedasticity           Prob > F        =     0.0000
+                                                  R-squared       =     0.8962
+                                                  Adj R-squared   =     0.8421
+                                                  Within R-sq.    =     0.0045
+Number of clusters (pro_com) =      2,117         Root MSE        =    11.4640
+
+                            (Std. err. adjusted for 2,117 clusters in pro_com)
+------------------------------------------------------------------------------
+             |               Robust
+iscritt~do_2 | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+     tr_post |   2.728989   .6212636     4.39   0.000     1.510638     3.94734
+       _cons |   12.44122   .2393842    51.97   0.000     11.97177    12.91067
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+ region_year |        60           1          59     |
+     pro_com |      2117        2117           0    *|
+        year |         3           3           0     |
+-----------------------------------------------------+
+* = FE nested within cluster; treated as redundant for DoF computation
+(826 observations deleted)
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                            25,069  
+    -----------------------------------------
+(9,919 observations deleted)
+(MWFE estimator converged in 11 iterations)
+
+HDFE Linear regression                            Number of obs   =     15,022
+Absorbing 5 HDFE groups                           F(   6,   2160) =       1.22
+Statistics robust to heteroskedasticity           Prob > F        =     0.2912
+                                                  R-squared       =     0.9147
+                                                  Adj R-squared   =     0.8982
+                                                  Within R-sq.    =     0.0001
+Number of clusters (pro_com) =      2,161         Root MSE        =   282.7306
+
+                            (Std. err. adjusted for 2,161 clusters in pro_com)
+------------------------------------------------------------------------------
+             |               Robust
+    attivi_f | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+     tr_1951 |  -3.560155   24.73571    -0.14   0.886    -52.06844    44.94813
+     tr_1961 |   11.67951   22.31311     0.52   0.601    -32.07791    55.43693
+     tr_1971 |   9.030939   15.62546     0.58   0.563    -21.61157    39.67345
+     tr_1981 |   10.85377   6.761966     1.61   0.109    -2.406865    24.11441
+     tr_2001 |   1.029456   8.094647     0.13   0.899    -14.84466    16.90357
+     tr_2011 |  -1.066768   13.07457    -0.08   0.935    -26.70682    24.57329
+       _cons |   543.3096   5.577234    97.42   0.000     532.3723    554.2469
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+ region_year |       140           1         139     |
+     pro_com |      2161        2161           0    *|
+    alt_year |        70           7          63     |
+  rural_year |        14           7           7    ?|
+    pop_year |        70           7          63    ?|
+-----------------------------------------------------+
+? = number of redundant parameters may be higher
+* = FE nested within cluster; treated as redundant for DoF computation
+
+ ( 1)  tr_1951 = 0
+ ( 2)  tr_1961 = 0
+ ( 3)  tr_1971 = 0
+ ( 4)  tr_1981 = 0
+
+       F(  4,  2160) =    1.68
+            Prob > F =    0.1525
+(2,345 observations deleted)
+(0 observations deleted)
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                            70,927  
+    -----------------------------------------
+(28,127 observations deleted)
+(MWFE estimator converged in 11 iterations)
+
+HDFE Linear regression                            Number of obs   =     42,298
+Absorbing 6 HDFE groups                           F(   1,   2151) =       9.02
+Statistics robust to heteroskedasticity           Prob > F        =     0.0027
+                                                  R-squared       =     0.8892
+                                                  Adj R-squared   =     0.8809
+                                                  Within R-sq.    =     0.0011
+Number of clusters (pro_com) =      2,152         Root MSE        =    73.8918
+
+                            (Std. err. adjusted for 2,152 clusters in pro_com)
+------------------------------------------------------------------------------
+             |               Robust
+rev_tribut~p | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+     tr_post |   14.40832    4.79673     3.00   0.003     5.001611    23.81503
+       _cons |   307.5638   2.472871   124.38   0.000     302.7143    312.4133
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+ region_year |       419           1         418     |
+     pro_com |      2152        2152           0    *|
+        year |        21          21           0     |
+    alt_year |       210          21         189    ?|
+  rural_year |        42          21          21    ?|
+    pop_year |       210          21         189    ?|
+-----------------------------------------------------+
+? = number of redundant parameters may be higher
+* = FE nested within cluster; treated as redundant for DoF computation
+(590 observations deleted)
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                            18,075  
+    -----------------------------------------
+(7,160 observations deleted)
+(MWFE estimator converged in 4 iterations)
+
+HDFE Linear regression                            Number of obs   =      6,545
+Absorbing 3 HDFE groups                           F(   1,   2182) =       9.51
+Statistics robust to heteroskedasticity           Prob > F        =     0.0021
+                                                  R-squared       =     0.8920
+                                                  Adj R-squared   =     0.8358
+                                                  Within R-sq.    =     0.0025
+Number of clusters (pro_com) =      2,183         Root MSE        =    12.2829
+
+                            (Std. err. adjusted for 2,183 clusters in pro_com)
+------------------------------------------------------------------------------
+             |               Robust
+iscritt~do_2 | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+     tr_post |   2.207392   .7158391     3.08   0.002     .8035943    3.611189
+       _cons |   13.28748   .2900543    45.81   0.000     12.71867    13.85629
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+ region_year |        60           1          59     |
+     pro_com |      2183        2183           0    *|
+        year |         3           3           0     |
+-----------------------------------------------------+
+* = FE nested within cluster; treated as redundant for DoF computation
+(826 observations deleted)
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                            25,069  
+    -----------------------------------------
+(9,359 observations deleted)
+(MWFE estimator converged in 11 iterations)
+
+HDFE Linear regression                            Number of obs   =     15,573
+Absorbing 5 HDFE groups                           F(   6,   2238) =       1.61
+Statistics robust to heteroskedasticity           Prob > F        =     0.1393
+                                                  R-squared       =     0.9165
+                                                  Adj R-squared   =     0.9004
+                                                  Within R-sq.    =     0.0008
+Number of clusters (pro_com) =      2,239         Root MSE        =   286.9427
+
+                            (Std. err. adjusted for 2,239 clusters in pro_com)
+------------------------------------------------------------------------------
+             |               Robust
+    attivi_f | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+     tr_1951 |  -24.74985   20.52113    -1.21   0.228    -64.99229    15.49259
+     tr_1961 |   -14.2128   18.61843    -0.76   0.445      -50.724    22.29839
+     tr_1971 |  -8.100176   13.16302    -0.62   0.538    -33.91318    17.71283
+     tr_1981 |  -.1880047   6.147188    -0.03   0.976    -12.24279    11.86678
+     tr_2001 |   13.87801   7.339136     1.89   0.059     -.514219    28.27023
+     tr_2011 |    27.9993   12.07684     2.32   0.021     4.316317    51.68228
+       _cons |   529.0136   4.157317   127.25   0.000      520.861    537.1662
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+ region_year |       140           1         139     |
+     pro_com |      2239        2239           0    *|
+    alt_year |        70           7          63     |
+  rural_year |        14           7           7    ?|
+    pop_year |        70           7          63    ?|
+-----------------------------------------------------+
+? = number of redundant parameters may be higher
+* = FE nested within cluster; treated as redundant for DoF computation
+
+ ( 1)  tr_1951 = 0
+ ( 2)  tr_1961 = 0
+ ( 3)  tr_1971 = 0
+ ( 4)  tr_1981 = 0
+
+       F(  4,  2238) =    0.67
+            Prob > F =    0.6137
+(2,345 observations deleted)
+(0 observations deleted)
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                            70,927  
+    -----------------------------------------
+(26,556 observations deleted)
+(MWFE estimator converged in 12 iterations)
+
+HDFE Linear regression                            Number of obs   =     43,835
+Absorbing 6 HDFE groups                           F(   1,   2231) =      10.11
+Statistics robust to heteroskedasticity           Prob > F        =     0.0015
+                                                  R-squared       =     0.8875
+                                                  Adj R-squared   =     0.8791
+                                                  Within R-sq.    =     0.0012
+Number of clusters (pro_com) =      2,232         Root MSE        =    75.6800
+
+                            (Std. err. adjusted for 2,232 clusters in pro_com)
+------------------------------------------------------------------------------
+             |               Robust
+rev_tribut~p | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+     tr_post |   15.10335   4.749859     3.18   0.001     5.788741    24.41795
+       _cons |   314.5624   2.250373   139.78   0.000     310.1494    318.9754
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+ region_year |       419           1         418     |
+     pro_com |      2232        2232           0    *|
+        year |        21          21           0     |
+    alt_year |       210          21         189    ?|
+  rural_year |        42          21          21    ?|
+    pop_year |       210          21         189    ?|
+-----------------------------------------------------+
+? = number of redundant parameters may be higher
+* = FE nested within cluster; treated as redundant for DoF computation
+(590 observations deleted)
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                            18,075  
+    -----------------------------------------
+(6,760 observations deleted)
+(MWFE estimator converged in 4 iterations)
+
+HDFE Linear regression                            Number of obs   =      6,784
+Absorbing 3 HDFE groups                           F(   1,   2262) =       6.84
+Statistics robust to heteroskedasticity           Prob > F        =     0.0090
+                                                  R-squared       =     0.8971
+                                                  Adj R-squared   =     0.8435
+                                                  Within R-sq.    =     0.0016
+Number of clusters (pro_com) =      2,263         Root MSE        =    12.3422
+
+                            (Std. err. adjusted for 2,263 clusters in pro_com)
+------------------------------------------------------------------------------
+             |               Robust
+iscritt~do_2 | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+     tr_post |   1.723298   .6590503     2.61   0.009     .4308918    3.015705
+       _cons |   13.33911   .2452009    54.40   0.000     12.85826    13.81995
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+ region_year |        60           1          59     |
+     pro_com |      2263        2263           0    *|
+        year |         3           3           0     |
+-----------------------------------------------------+
+* = FE nested within cluster; treated as redundant for DoF computation
+
+. postclose `P'
+
+. use "$O/v6_regs.dta", clear
+
+. export delimited using "$O/v6_regs.csv", replace
+(file D:/Giorcelli_Audit/27_independent_exposure/v6_regs.csv not found)
+file D:/Giorcelli_Audit/27_independent_exposure/v6_regs.csv saved
+
+. log close
+      name:  <unnamed>
+       log:  D:/Giorcelli_Audit/27_independent_exposure/v6_regs.log
+  log type:  text
+ closed on:   6 Dec 2026, 19:05:05
+-------------------------------------------------------------------------------

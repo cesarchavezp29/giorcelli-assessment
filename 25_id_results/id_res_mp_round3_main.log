@@ -1,0 +1,301 @@
+-------------------------------------------------------------------------------
+      name:  <unnamed>
+       log:  D:/Giorcelli_Audit/25_id_results/id_res_mp_round3_main.log
+  log type:  text
+ opened on:   6 Dec 2026, 17:55:57
+
+. tempname P
+
+. postfile `P' str24 test str40 outcome str90 spec double(b se p N ncl) using "
+> $O/id_res_mp_round3.dta", replace
+(file D:/Giorcelli_Audit/25_id_results/id_res_mp_round3.dta not found)
+
+. use "$D/pre_prov.dta", clear
+
+. keep prov_num densitaabPerkm2 employment_rate potenza_cv share_industria shar
+> e_agricoltura reg_num
+
+. rename reg_num reg_aux
+
+. tempfile aux
+
+. save `aux'
+file D:\temp\ST_2c60_000001.tmp saved as .dta format
+
+. use "$D/data_ind_year.dta", clear
+
+. merge m:1 prov_num using `aux', keep(master match) nogen
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                            32,071  
+    -----------------------------------------
+
+. local si "keep_industry_3==1 & keep_regione_2==1"
+
+. gen tt = tot_mf_dead_cap_trend_2/tot_mf_dead_cap_trend
+(645 missing values generated)
+
+. gen deaths = tot_mf_dead_cap_trend/tt
+(645 missing values generated)
+
+. bysort prov_num: egen war_deaths = mean(deaths)
+(645 missing values generated)
+
+. keep if `si' & inlist(year,1927,1937)
+(30,685 observations deleted)
+
+. keep prov_num ind_num year tot_es tot_ad tonnage_prov_best reg_aux densitaabP
+> erkm2 employment_rate potenza_cv share_industria share_agricoltura war_deaths
+
+. reshape wide tot_es tot_ad, i(prov_num ind_num) j(year)
+(j = 1927 1937)
+
+Data                               Long   ->   Wide
+-----------------------------------------------------------------------------
+Number of observations            1,386   ->   702         
+Number of variables                  13   ->   14          
+j variable (2 values)              year   ->   (dropped)
+xij variables:
+                                 tot_es   ->   tot_es1927 tot_es1937
+                                 tot_ad   ->   tot_ad1927 tot_ad1937
+-----------------------------------------------------------------------------
+
+. gen d_es = tot_es1937 - tot_es1927
+(18 missing values generated)
+
+. gen d_ad = tot_ad1937 - tot_ad1927
+(18 missing values generated)
+
+. local C "densitaabPerkm2 employment_rate potenza_cv share_industria share_agr
+> icoltura war_deaths"
+
+. foreach dv in d_ad d_es {
+  2.     reghdfe `dv' tonnage_prov_best `C', absorb(reg_aux ind_num) cluster(pr
+> ov_num)
+  3.     capture drop s6
+  4.     gen s6 = e(sample)
+  5.     post `P' ("R3-4") ("`dv'") ("+ all six controls") (_b[tonnage_prov_bes
+> t]) (_se[tonnage_prov_best]) (2*ttail(e(df_r),abs(_b[tonnage_prov_best]/_se[t
+> onnage_prov_best]))) (e(N)) (e(N_clust))
+  6.     reghdfe `dv' tonnage_prov_best if s6, absorb(reg_aux ind_num) cluster(
+> prov_num)
+  7.     post `P' ("R3-4") ("`dv'") ("no controls, all-six sample") (_b[tonnage
+> _prov_best]) (_se[tonnage_prov_best]) (2*ttail(e(df_r),abs(_b[tonnage_prov_be
+> st]/_se[tonnage_prov_best]))) (e(N)) (e(N_clust))
+  8.     reghdfe `dv' tonnage_prov_best, absorb(reg_aux ind_num) cluster(prov_n
+> um)
+  9.     post `P' ("R3-4") ("`dv'") ("no controls, full sample (round 1)") (_b[
+> tonnage_prov_best]) (_se[tonnage_prov_best]) (2*ttail(e(df_r),abs(_b[tonnage_
+> prov_best]/_se[tonnage_prov_best]))) (e(N)) (e(N_clust))
+ 10.     count if !s6
+ 11.     levelsof prov_num if !s6 & !missing(`dv'), local(lost)
+ 12.     di "`dv' provinces lost with controls: `lost'"
+ 13. }
+(MWFE estimator converged in 2 iterations)
+
+HDFE Linear regression                            Number of obs   =        666
+Absorbing 2 HDFE groups                           F(   7,     73) =      11.20
+Statistics robust to heteroskedasticity           Prob > F        =     0.0000
+                                                  R-squared       =     0.1847
+                                                  Adj R-squared   =     0.1435
+                                                  Within R-sq.    =     0.0506
+Number of clusters (prov_num) =         74        Root MSE        =  4950.1427
+
+                              (Std. err. adjusted for 74 clusters in prov_num)
+------------------------------------------------------------------------------
+             |               Robust
+        d_ad | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+tonnage_pr~t |   .1356091   .0703528     1.93   0.058    -.0046038    .2758219
+densitaabP~2 |   1.654215   2.309327     0.72   0.476    -2.948266    6.256697
+employment~e |   14208.49   7194.455     1.97   0.052    -130.0407    28547.02
+  potenza_cv |   .0091507   .0029471     3.11   0.003     .0032772    .0150243
+share_indu~a |  -8933.539   8544.567    -1.05   0.299    -25962.84    8095.758
+share_agri~a |   -7017.03   8463.764    -0.83   0.410    -23885.29    9851.227
+  war_deaths |   -19696.1   34329.55    -0.57   0.568     -88114.8     48722.6
+       _cons |  -3695.311    1656.08    -2.23   0.029    -6995.873   -394.7487
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+     reg_aux |        18           0          18     |
+     ind_num |         9           1           8     |
+-----------------------------------------------------+
+(MWFE estimator converged in 2 iterations)
+
+HDFE Linear regression                            Number of obs   =        666
+Absorbing 2 HDFE groups                           F(   1,     73) =       5.45
+Statistics robust to heteroskedasticity           Prob > F        =     0.0223
+                                                  R-squared       =     0.1477
+                                                  Adj R-squared   =     0.1130
+                                                  Within R-sq.    =     0.0076
+Number of clusters (prov_num) =         74        Root MSE        =  5037.4212
+
+                              (Std. err. adjusted for 74 clusters in prov_num)
+------------------------------------------------------------------------------
+             |               Robust
+        d_ad | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+tonnage_pr~t |   .3133945   .1342631     2.33   0.022     .0458085    .5809805
+       _cons |   435.4814   151.8512     2.87   0.005     132.8424    738.1203
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+     reg_aux |        18           0          18     |
+     ind_num |         9           1           8     |
+-----------------------------------------------------+
+(MWFE estimator converged in 2 iterations)
+
+HDFE Linear regression                            Number of obs   =        684
+Absorbing 2 HDFE groups                           F(   1,     75) =       5.45
+Statistics robust to heteroskedasticity           Prob > F        =     0.0222
+                                                  R-squared       =     0.1477
+                                                  Adj R-squared   =     0.1139
+                                                  Within R-sq.    =     0.0075
+Number of clusters (prov_num) =         76        Root MSE        =  4976.3920
+
+                              (Std. err. adjusted for 76 clusters in prov_num)
+------------------------------------------------------------------------------
+             |               Robust
+        d_ad | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+tonnage_pr~t |    .313245   .1341435     2.34   0.022     .0460174    .5804725
+       _cons |    436.129    148.215     2.94   0.004     140.8695    731.3885
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+     reg_aux |        18           0          18     |
+     ind_num |         9           1           8     |
+-----------------------------------------------------+
+  36
+77 83
+d_ad provinces lost with controls: 77 83
+(MWFE estimator converged in 2 iterations)
+
+HDFE Linear regression                            Number of obs   =        666
+Absorbing 2 HDFE groups                           F(   7,     73) =      27.47
+Statistics robust to heteroskedasticity           Prob > F        =     0.0000
+                                                  R-squared       =     0.6861
+                                                  Adj R-squared   =     0.6703
+                                                  Within R-sq.    =     0.0563
+Number of clusters (prov_num) =         74        Root MSE        =   538.1590
+
+                              (Std. err. adjusted for 74 clusters in prov_num)
+------------------------------------------------------------------------------
+             |               Robust
+        d_es | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+tonnage_pr~t |   .0305732   .0115997     2.64   0.010      .007455    .0536915
+densitaabP~2 |   .6262113   .4072715     1.54   0.128    -.1854795    1.437902
+employment~e |   -692.396   1043.946    -0.66   0.509    -2772.978    1388.186
+  potenza_cv |   .0011895   .0004652     2.56   0.013     .0002624    .0021167
+share_indu~a |   315.7267   1281.261     0.25   0.806    -2237.822    2869.276
+share_agri~a |   1665.378   1027.368     1.62   0.109     -382.163    3712.919
+  war_deaths |  -975.1425   10907.01    -0.09   0.929    -22712.78    20762.49
+       _cons |    9.86035   236.4129     0.04   0.967    -461.3098    481.0305
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+     reg_aux |        18           0          18     |
+     ind_num |         9           1           8     |
+-----------------------------------------------------+
+(MWFE estimator converged in 2 iterations)
+
+HDFE Linear regression                            Number of obs   =        666
+Absorbing 2 HDFE groups                           F(   1,     73) =       7.21
+Statistics robust to heteroskedasticity           Prob > F        =     0.0090
+                                                  R-squared       =     0.6696
+                                                  Adj R-squared   =     0.6562
+                                                  Within R-sq.    =     0.0067
+Number of clusters (prov_num) =         74        Root MSE        =   549.5229
+
+                              (Std. err. adjusted for 74 clusters in prov_num)
+------------------------------------------------------------------------------
+             |               Robust
+        d_es | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+tonnage_pr~t |   .0321678   .0119784     2.69   0.009      .008295    .0560407
+       _cons |   309.9791   22.91011    13.53   0.000     264.3194    355.6389
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+     reg_aux |        18           0          18     |
+     ind_num |         9           1           8     |
+-----------------------------------------------------+
+(MWFE estimator converged in 2 iterations)
+
+HDFE Linear regression                            Number of obs   =        684
+Absorbing 2 HDFE groups                           F(   1,     75) =       7.22
+Statistics robust to heteroskedasticity           Prob > F        =     0.0089
+                                                  R-squared       =     0.6562
+                                                  Adj R-squared   =     0.6426
+                                                  Within R-sq.    =     0.0064
+Number of clusters (prov_num) =         76        Root MSE        =   554.3786
+
+                              (Std. err. adjusted for 76 clusters in prov_num)
+------------------------------------------------------------------------------
+             |               Robust
+        d_es | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+tonnage_pr~t |   .0321624   .0119693     2.69   0.009     .0083183    .0560064
+       _cons |   305.4988   22.70748    13.45   0.000     260.2632    350.7344
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+     reg_aux |        18           0          18     |
+     ind_num |         9           1           8     |
+-----------------------------------------------------+
+  36
+77 83
+d_es provinces lost with controls: 77 83
+
+. postclose `P'
+
+. use "$O/id_res_mp_round3.dta", clear
+
+. export delimited using "$O/id_res_mp_round3.csv", replace
+(file D:/Giorcelli_Audit/25_id_results/id_res_mp_round3.csv not found)
+file D:/Giorcelli_Audit/25_id_results/id_res_mp_round3.csv saved
+
+. list, clean noobs
+
+    test   outcome                                 spec           b          se
+>            p     N   ncl  
+    R3-4      d_ad                   + all six controls   .13560907   .07035277
+>    .05780098   666    74  
+    R3-4      d_ad          no controls, all-six sample   .31339449   .13426312
+>    .02234124   666    74  
+    R3-4      d_ad   no controls, full sample (round 1)   .31324495   .13414352
+>    .02221291   684    76  
+    R3-4      d_es                   + all six controls   .03057324   .01159974
+>    .01025002   666    74  
+    R3-4      d_es          no controls, all-six sample   .03216785   .01197838
+>    .00895937   666    74  
+    R3-4      d_es   no controls, full sample (round 1)   .03216237    .0119693
+>    .00887328   684    76  
+
+. log close
+      name:  <unnamed>
+       log:  D:/Giorcelli_Audit/25_id_results/id_res_mp_round3_main.log
+  log type:  text
+ closed on:   6 Dec 2026, 17:56:05
+-------------------------------------------------------------------------------

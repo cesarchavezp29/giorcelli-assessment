@@ -1,0 +1,20 @@
+design,test,spec,b,se,p,n
+P0 package layers,S1 log 1936 population on layer,region FE,0.3150617894636496,0.059646601619686976,1.27682521804584e-07,1887
+P0 package layers,S1 log 1991 population on layer,region FE,0.3813793381244108,0.07531276001441793,4.1067780058791666e-07,1887
+P0 package layers,S1 growth 1936-1951 on layer,region FE,0.0019476067183948425,0.008716335066140075,0.8231905033102344,1887
+P0 package layers,S1 growth 1951-1991 on layer,region FE,0.06436994194236607,0.03286528748368796,0.05015968570016072,1887
+P0 package layers,S2 pre-war dwelling share on layer,region FE,-3.387977085555269,1.402966279925144,0.01574095276194223,1887
+P0 package layers,S2 pre-war dwelling share on layer,region FE + log 1936 population,-1.1183125511881855,1.216578105887441,0.3579763749300845,1887
+P0 package layers,S2 pre-war dwelling share on layer,region FE + log 1991 population,0.49532783939557246,0.9432107668401507,0.5994784003655154,1887
+P0 package layers,S2 pre-war dwelling share on layer,region FE + log 1936 population + growth 1936-51 and 1951-91,-0.7185442942023063,0.826219447476925,0.38447678362163185,1887
+P0 package layers,S1 log 1936 population on layer,pair FE,0.22531285241826932,0.06844291047596149,0.0009948385943951718,1887
+P0 package layers,S2 pre-war dwelling share on layer,pair FE,-3.869001849683809,1.553663670024846,0.012765537254740163,1887
+P0 package layers,S2 pre-war dwelling share on layer,pair FE + log 1936 population,-2.2811649771943614,1.3086376591757276,0.08130564965705073,1887
+"C3 (B) rebuilt matching, published covariates",S1 log 1936 population on layer,region FE,0.2601163361382059,0.05201741657049221,5.716333053688873e-07,1662
+"C3 (B) rebuilt matching, published covariates",S1 log 1991 population on layer,region FE,0.2934442430082255,0.0699115352567513,2.700383270403301e-05,1662
+"C3 (B) rebuilt matching, published covariates",S1 growth 1936-1951 on layer,region FE,-0.002291011768324516,0.008229721961741687,0.7807186403721098,1662
+"C3 (B) rebuilt matching, published covariates",S1 growth 1951-1991 on layer,region FE,0.035618918638343745,0.03990831456067128,0.3721149525570553,1662
+"C3 (B) rebuilt matching, published covariates",S2 pre-war dwelling share on layer,region FE,-2.0607716091535027,1.396847745636958,0.14013149666213826,1662
+"C3 (B) rebuilt matching, published covariates",S2 pre-war dwelling share on layer,region FE + log 1936 population,-0.39560048098490186,1.339750030865739,0.7677805111971352,1662
+"C3 (B) rebuilt matching, published covariates",S2 pre-war dwelling share on layer,region FE + log 1991 population,0.7686652521086091,1.0522250185107394,0.46507597441073334,1662
+"C3 (B) rebuilt matching, published covariates",S2 pre-war dwelling share on layer,region FE + log 1936 population + growth 1936-51 and 1951-91,-0.4893045271067986,0.838251840445176,0.5594085784557576,1662

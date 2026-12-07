@@ -1,0 +1,45 @@
+   sheets: ['R01_DatiCPA']
+dati-cpa_1991/R01_DatiCPA_1991.xls 25657 1209
+   sheets: ['R02_DatiCPA']
+dati-cpa_1991/R02_DatiCPA_1991.xls 1162 74
+   sheets: ['R03_DatiCPA']
+dati-cpa_1991/R03_DatiCPA_1991.xls 37966 1546
+   sheets: ['R04_DatiCPA']
+dati-cpa_1991/R04_DatiCPA_1991.xls 8423 339
+   sheets: ['R05_DatiCPA']
+dati-cpa_1991/R05_DatiCPA_1991.xls 27712 582
+   sheets: ['R06_DatiCPA']
+dati-cpa_1991/R06_DatiCPA_1991.xls 5687 219
+   sheets: ['R07_DatiCPA']
+dati-cpa_1991/R07_DatiCPA_1991.xls 9663 235
+   sheets: ['R08_DatiCPA']
+dati-cpa_1991/R08_DatiCPA_1991.xls 30765 341
+   sheets: ['R09_DatiCPA']
+dati-cpa_1991/R09_DatiCPA_1991.xls 22874 287
+   sheets: ['R10_DatiCPA']
+dati-cpa_1991/R10_DatiCPA_1991.xls 5996 92
+   sheets: ['R11_DatiCPA']
+dati-cpa_1991/R11_DatiCPA_1991.xls 9605 246
+   sheets: ['R12_DatiCPA']
+dati-cpa_1991/R12_DatiCPA_1991.xls 22476 376
+   sheets: ['R13_DatiCPA']
+dati-cpa_1991/R13_DatiCPA_1991.xls 7292 305
+   sheets: ['R14_DatiCPA']
+dati-cpa_1991/R14_DatiCPA_1991.xls 1601 136
+   sheets: ['R15_DatiCPA']
+dati-cpa_1991/R15_DatiCPA_1991.xls 19316 551
+   sheets: ['R16_DatiCPA']
+dati-cpa_1991/R16_DatiCPA_1991.xls 17045 257
+   sheets: ['R17_DatiCPA']
+dati-cpa_1991/R17_DatiCPA_1991.xls 3203 131
+   sheets: ['R18_DatiCPA']
+dati-cpa_1991/R18_DatiCPA_1991.xls 8781 409
+   sheets: ['R19_DatiCPA']
+dati-cpa_1991/R19_DatiCPA_1991.xls 27545 390
+   sheets: ['R20_DatiCPA']
+dati-cpa_1991/R20_DatiCPA_1991.xls 7196 375
+8100 municipalities | total population 56778031 | merge with boundary file: {'both': 8100, 'left_only': 0, 'right_only': 0} | population equal to boundary-file POP_1991: 8100
+                   mean        min         max
+share_owner   76.891720  17.500000  100.000000
+share_under5   4.618991   0.000000   11.283699
+share_prewar  40.312327   0.314961  100.000000

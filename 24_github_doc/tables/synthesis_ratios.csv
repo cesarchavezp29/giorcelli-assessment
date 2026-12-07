@@ -1,0 +1,16 @@
+group,paper,quantity,paper_value,audit_value,ratio
+"Historical inputs and totals, against the primary source",STEM,STEM freshmen in 1960,12222,12222,1.0
+"Historical inputs and totals, against the primary source",Marshall Plan,Tons of tactical bombing,82520,82970,0.9946
+"Historical inputs and totals, against the primary source",Fiscal Decentralization,Tons of bombing after the armistice,327689,329855,0.9934
+"Historical inputs and totals, against the primary source",TWI,Instructors,48424,23367,2.0723
+"Historical inputs and totals, against the primary source",Sino-Soviet,Steel output of 304 plants,46730,84.95407,550.0619
+"Estimates, published against re-estimated",TWI,Productivity effect after ten years,0.242,0.245,0.9878
+"Estimates, published against re-estimated",Marshall Plan,Effect of aid on wheat and maize,9446,9364,1.0088
+"Estimates, published against re-estimated",Fiscal Decentralization,Effect on local tax revenue,12.32,14.38,0.8567
+"Estimates, published against re-estimated",Opera,Event-study coefficient for 1801,2.73,1.9,1.4368
+"Estimates, published against re-estimated",Opera,Effect of copyright on premieres,2.242,1.078,2.0798
+"Estimates, published against re-estimated",Fiscal Decentralization,Effect on nursery pupils,2.39,0.69,3.4638
+"Estimates, published against re-estimated",TWI,Sales effect in the first year,0.052,0.015,3.4667
+"Estimates, published against re-estimated",Fiscal Decentralization,"Effect on women in the labour force, 2011",22.78,3.71,6.1402
+"Printed statistics, against the largest value arithmetic allows",ESMWT,SD of a variable bounded by 0 and 1,0.51,0.5,1.02
+"Printed statistics, against the largest value arithmetic allows",AER 2019,SD of plants per firm,1.58,1.108,1.426

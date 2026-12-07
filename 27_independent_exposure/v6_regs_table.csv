@@ -1,0 +1,7 @@
+variant,rev,nursery,w2001,w2011,leads_p
+"C1p published pairs kept only if target has THOR tonnage, both members",10.70 (4.83) p=0.027,1.09 (0.70) p=0.120,8.21 (7.92) p=0.300,12.15 (12.67) p=0.338,0.064
+"C1p published pairs kept only if target has THOR tonnage, both members",9.78 (5.23) p=0.061,0.87 (0.62) p=0.160,1.84 (6.54) p=0.779,-4.18 (11.56) p=0.718,0.002
+"C1c published pairs, layers rebuilt, clean control layer (B)",14.28 (4.59) p=0.002,2.53 (0.63) p=0.000,11.97 (7.17) p=0.095,20.18 (11.43) p=0.078,0.937
+"C3c frozen protocol, published covariates, THOR targets, clean control",14.89 (4.93) p=0.003,2.73 (0.62) p=0.000,6.11 (6.97) p=0.381,5.52 (11.39) p=0.628,0.881
+"C2u reduced covariates inside the package matching universe, THOR targ",14.41 (4.80) p=0.003,2.21 (0.72) p=0.002,1.03 (8.09) p=0.899,-1.07 (13.07) p=0.935,0.152
+"C4u package flag as target, C3 eligibility for controls, published cov",15.10 (4.75) p=0.001,1.72 (0.66) p=0.009,13.88 (7.34) p=0.059,28.00 (12.08) p=0.021,0.614

@@ -1,0 +1,9 @@
+shared_fragments,family_a,file_a,page_a,family_b,file_b,page_b,fragments
+2,twi,w28833.pdf,68,closinggap,w31959.pdf,31,2.61 0.73 1 4 | 4.09 0.37 3.30 4.74
+2,twi,w28833.pdf,68,closinggap,giorcelli_closingproductivitygapwithus.pdf,10,2.61 0.73 1 4 | 4.09 0.37 3.30 4.74
+2,closinggap,w31959.pdf,31,twi,20200781appendix.pdf,24,2.61 0.73 1 4 | 4.09 0.37 3.30 4.74
+2,closinggap,w31959.pdf,31,twi,bianchi_giorcelli_twi_appendix.pdf,24,2.61 0.73 1 4 | 4.09 0.37 3.30 4.74
+2,twi,20200781appendix.pdf,24,closinggap,giorcelli_closingproductivitygapwithus.pdf,10,2.61 0.73 1 4 | 4.09 0.37 3.30 4.74
+2,twi,bianchi_giorcelli_twi_appendix.pdf,24,closinggap,giorcelli_closingproductivitygapwithus.pdf,10,2.61 0.73 1 4 | 4.09 0.37 3.30 4.74
+1,stem,w25928.pdf,40,marshall,w29537.pdf,65,1960 0.01 0.05 0.1
+1,stem,w25928.pdf,40,marshall,bianchi_giorcelli_marshall_plan_italy_appendix.pdf,24,1960 0.01 0.05 0.1

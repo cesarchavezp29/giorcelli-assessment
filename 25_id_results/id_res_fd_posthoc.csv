@@ -1,0 +1,13 @@
+test,outcome,spec,b,se,p,N,ncl,pboot
+FWL-check,attivi_f pooled,FWL regress cl region,18.77165112215448,19.30202894908991,.343010211138625,16675,20,
+FWL-check,attivi_f pooled,FWL WCR Webb p (areg-based = 0.348),,,,,,.3500350035003501
+FD-RES3-fix,rev_tributi_tot_cap,drop top 1% pop91 (census pop),12.76812962667935,4.502962930962847,.0046143476448632,46659,2367,
+FWL-check,rev_tributi_tot_cap,FWL regress cl region,12.32102370552327,5.863241749149063,.0491777107994864,47157,20,
+FWL-check,rev_tributi_tot_cap,FWL WCR Webb p (areg-based = 0.0245),,,,,,.0181018101810181
+T5-SE,iscritti_nido_2,"col 1 region-year, cl pro_com (printed 0.746)",2.47490021983298,.6373112453162563,,7277,2427,
+T5-SE,iscritti_nido_2,"col 4 province-year, cl pro_com (printed 0.775)",2.773936845792539,.7664638108683237,,7259,2421,
+T5-SE,iscritti_nido_2,"col 1 region-year, cl pair (printed 0.746)",2.47490021983298,.7455632282742339,,7277,314,
+T5-SE,iscritti_nido_2,"col 4 province-year, cl pair (printed 0.775)",2.773936845792539,.7751431396969882,,7259,314,
+T5-SE,iscritti_nido_2,"col 1 region-year, cl cod_pro (printed 0.746)",2.47490021983298,.8403260374805606,,7277,105,
+T5-SE,iscritti_nido_2,"col 4 province-year, cl cod_pro (printed 0.775)",2.773936845792539,.7487530638542931,,7259,99,
+T5-SE,iscritti_nido_2,"col 1 region-year, robust (printed 0.746)",2.47490021983298,.6191842827857944,,7277,,

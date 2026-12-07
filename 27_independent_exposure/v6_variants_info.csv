@@ -1,0 +1,7 @@
+vid,variant,targets,controls,treated_layer,control_layer,control_layer_bordering_a_mission_before_cleaning,pairs,eligible_targets,eligible_controls
+23,"C1p published pairs kept only if target has THOR tonnage, both members dropped otherwise (B)",258,258,1160,931,41,258,,
+24,"C1p published pairs kept only if target has THOR tonnage, both members dropped otherwise (A)",217,217,1007,835,49,217,,
+25,"C1c published pairs, layers rebuilt, clean control layer (B)",314,314,1339,991,45,314,,
+26,"C3c frozen protocol, published covariates, THOR targets, clean control layer (B)",261,261,1223,894,25,261,572.0,2140.0
+27,"C2u reduced covariates inside the package matching universe, THOR targets (B)",284,284,1326,857,25,284,572.0,2141.0
+28,"C4u package flag as target, C3 eligibility for controls, published covariates",289,289,1262,1001,22,289,666.0,2124.0

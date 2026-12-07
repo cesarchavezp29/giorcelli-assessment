@@ -1,0 +1,32 @@
+shared_rare_numbers,family_a,file_a,page_a,family_b,file_b,page_b,numbers
+8,twi,w28833.pdf,77,stem,bianchi_giorcelli_stem_appendix.pdf,54,-0.0330 -0.0516 -0.0551 0.0135 0.0144 0.0147 0.0148 0.0334
+8,twi,20200781appendix.pdf,33,stem,bianchi_giorcelli_stem_appendix.pdf,54,-0.0330 -0.0516 -0.0551 0.0135 0.0144 0.0147 0.0148 0.0334
+8,stem,bianchi_giorcelli_stem_appendix.pdf,54,twi,bianchi_giorcelli_twi_appendix.pdf,33,-0.0330 -0.0516 -0.0551 0.0135 0.0144 0.0147 0.0148 0.0334
+6,sino,w29455_rev0.pdf,78,aer,giorcelli_productivity_program_appendix.pdf,66,2437 2471 321 340 3679 3682
+6,sino,tsinghua_copy.pdf,40,aer,giorcelli_productivity_program_appendix.pdf,27,2.08 2.12 3.12 3.45 3.49 3.59
+6,sino,Giorcelli_Li_Technology_Transfer_China.pdf,37,aer,giorcelli_transfers_technology_management.pdf,22,29252 30744 3215 3332 3339 605
+5,twi,w28833.pdf,77,stem,bianchi_giorcelli_stem_appendix.pdf,42,0.0125 0.0294 0.0342 0.0441 0.0821
+5,twi,20200781appendix.pdf,33,stem,bianchi_giorcelli_stem_appendix.pdf,42,0.0125 0.0294 0.0342 0.0441 0.0821
+5,stem,bianchi_giorcelli_stem_appendix.pdf,42,twi,bianchi_giorcelli_twi_appendix.pdf,33,0.0125 0.0294 0.0342 0.0441 0.0821
+5,sino,w29455.pdf,41,aer,giorcelli_productivity_program_appendix.pdf,27,2.41 3.12 3.45 3.49 3.59
+5,sino,Giorcelli_Li_Technology_Transfer_China.pdf,19,aer,giorcelli_productivity_program_appendix.pdf,27,2.41 3.12 3.45 3.49 3.59
+4,sino,w29455.pdf,74,aer,giorcelli_productivity_program_appendix.pdf,66,2437 2471 3679 3682
+4,sino,tsinghua_copy.pdf,73,aer,giorcelli_productivity_program_appendix.pdf,66,2437 2471 3679 3682
+4,sino,Giorcelli_Li_OnlineAppendix.pdf,30,aer,giorcelli_productivity_program_appendix.pdf,66,2437 2471 3679 3682
+4,sino,w29455.pdf,41,fd,bianchi_giorcelli_fd_appendix.pdf,24,0.610 1.03 1.05 7.81
+4,sino,w29455.pdf,41,fd,bianchi_giorcelli_fd_paper.pdf,21,0.608 1.03 1.05 7.81
+4,sino,w29455.pdf,41,fd,fd_full_final.pdf,32,0.608 1.03 1.05 7.81
+4,sino,Giorcelli_Li_Technology_Transfer_China.pdf,19,fd,bianchi_giorcelli_fd_appendix.pdf,24,0.610 1.03 1.05 7.81
+4,sino,Giorcelli_Li_Technology_Transfer_China.pdf,19,fd,bianchi_giorcelli_fd_paper.pdf,21,0.608 1.03 1.05 7.81
+4,sino,Giorcelli_Li_Technology_Transfer_China.pdf,19,fd,fd_full_final.pdf,32,0.608 1.03 1.05 7.81
+4,twi,w28833.pdf,77,stem,bianchi_giorcelli_stem_appendix.pdf,23,0.0125 0.0303 0.0342 0.0441
+4,twi,20200781appendix.pdf,33,stem,bianchi_giorcelli_stem_appendix.pdf,23,0.0125 0.0303 0.0342 0.0441
+4,stem,bianchi_giorcelli_stem_appendix.pdf,23,twi,bianchi_giorcelli_twi_appendix.pdf,33,0.0125 0.0303 0.0342 0.0441
+4,sino,tsinghua_copy.pdf,35,aer,giorcelli_transfers_technology_management.pdf,22,1414 3332 3339 605
+4,sino,tsinghua_copy.pdf,40,esmwt,giorcelli_esmwt.pdf,80,2.51 2.53 2.59 2.64
+4,esmwt,giorcelli_esmwt.pdf,85,aer,giorcelli_productivity_program_appendix.pdf,29,2.11 2.37 2.42 2.74
+4,esmwt,giorcelli_esmwt.pdf,85,aer,giorcelli_productivity_program_appendix.pdf,27,2.33 2.43 2.49 2.57
+4,sino,w29455_rev0.pdf,34,aer,giorcelli_productivity_program_appendix.pdf,27,1.55 4.23 4.30 4.51
+4,closinggap,w31959.pdf,17,aer,giorcelli_productivity_program.pdf,10,1625 3624 6065 809
+4,closinggap,giorcelli_closingproductivitygapwithus.pdf,10,aer,giorcelli_productivity_program.pdf,10,1625 3624 6065 809
+4,closinggap,giorcelli_closingproductivitygapwithus.pdf,16,aer,giorcelli_productivity_program.pdf,31,10.1257 1169 1351 398

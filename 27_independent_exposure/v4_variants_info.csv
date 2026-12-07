@@ -1,0 +1,4 @@
+vid,variant,eligible_targets,eligible_controls,pairs,treated_layer,control_layer,targets_also_published,controls_also_published
+18,"C3 frozen protocol, published covariates, THOR targets (B)",588,2141,261,1223,919,215,171
+19,"C3 frozen protocol, published covariates, THOR targets (A)",524,2142,224,1078,867,177,146
+20,"C4 frozen protocol, published covariates, package flag as target",685,2208,295,1298,981,258,197

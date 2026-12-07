@@ -1,0 +1,6 @@
+package_var,thor_definition,n_nonmissing,exact_equal,within_5pct,pearson,spearman,thor_total,package_total,thor_positive_where_pkg_missing,pkg_missing_n
+tonnage_prov_lax,g+t+bridges+tunnels+waterways+airfields from 1944-03-01 (primary),75,42,60,0.997891551343968,0.9961023073202653,198568.0,198149.0,1,16
+tonnage_prov_lax,g+t+bridges+tunnels+waterways+airfields from 1943-09-03 (secondary),75,14,24,0.9350477635168069,0.9206170828913416,257496.0,198149.0,8,16
+tonnage_prov_lax,"g+t+bridges from 1944-03-01 (round-3 closest, reference)",75,29,49,0.968126419580673,0.9848858795244744,181827.0,198149.0,1,16
+tonnage_prov_best_vero,g+t from 1943-09-03 (appendix note),91,50,63,0.9953341077399499,0.9892606774160896,118246.0,117551.0,0,0
+tonnage_prov_best_vero,g+t from 1943-09-08 (paper text),91,56,67,0.9954149338343199,0.992986389111289,117563.0,117551.0,0,0

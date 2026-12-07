@@ -1,0 +1,3 @@
+vid,variant,eligible_targets,eligible_controls,pairs,treated_layer,control_layer,smd_pop,smd_area_km2,smd_dens,smd_dwellings,smd_share_owner,smd_share_under5,smd_share_prewar
+21,"C5 frozen protocol, official ISTAT covariates, THOR targets (B)",658,4519,504,1966,1447,-0.012,-0.01,-0.01,-0.005,-0.005,-0.032,-0.144
+22,"C5 frozen protocol, official ISTAT covariates, THOR targets (A)",648,4555,506,1954,1400,-0.005,-0.014,-0.012,0.001,0.003,-0.021,-0.187

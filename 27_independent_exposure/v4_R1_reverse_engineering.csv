@@ -1,0 +1,17 @@
+variant,pairs,distinct_controls,targets_also_published,controls_also_published
+"R1 probit NN, support=True, caliper=0.15, replacement=False, order=descending",313,313,280,221
+"R1 probit NN, support=True, caliper=0.15, replacement=False, order=file",275,275,242,184
+"R1 probit NN, support=True, caliper=0.15, replacement=True, order=descending",583,219,314,131
+"R1 probit NN, support=True, caliper=0.15, replacement=True, order=file",583,219,314,131
+"R1 probit NN, support=True, caliper=None, replacement=False, order=descending",583,583,314,262
+"R1 probit NN, support=True, caliper=None, replacement=False, order=file",583,583,314,262
+"R1 probit NN, support=True, caliper=None, replacement=True, order=descending",583,219,314,131
+"R1 probit NN, support=True, caliper=None, replacement=True, order=file",583,219,314,131
+"R1 probit NN, support=False, caliper=0.15, replacement=False, order=descending",313,313,268,220
+"R1 probit NN, support=False, caliper=0.15, replacement=False, order=file",275,275,242,183
+"R1 probit NN, support=False, caliper=0.15, replacement=True, order=descending",666,219,314,130
+"R1 probit NN, support=False, caliper=0.15, replacement=True, order=file",666,219,314,130
+"R1 probit NN, support=False, caliper=None, replacement=False, order=descending",666,666,314,270
+"R1 probit NN, support=False, caliper=None, replacement=False, order=file",666,666,314,270
+"R1 probit NN, support=False, caliper=None, replacement=True, order=descending",666,219,314,130
+"R1 probit NN, support=False, caliper=None, replacement=True, order=file",666,219,314,130

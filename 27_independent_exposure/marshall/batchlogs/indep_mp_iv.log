@@ -1,0 +1,1404 @@
+
+  ___  ____  ____  ____  ____ ©
+ /__    /   ____/   /   ____/      17.0
+___/   /   /___/   /   /___/       MP—Parallel Edition
+
+ Statistics and Data Science       Copyright 1985-2021 StataCorp LLC
+                                   StataCorp
+                                   4905 Lakeway Drive
+                                   College Station, Texas 77845 USA
+                                   800-STATA-PC        https://www.stata.com
+                                   979-696-4600        stata@stata.com
+
+Stata license: Unlimited-user 64-core network perpetual
+Serial number: 18461036
+  Licensed to: TEAM BTCR
+               TEAM BTCR
+
+Notes:
+      1. Stata is running in batch mode.
+      2. Unicode is supported; see help unicode_advice.
+      3. More than 2 billion observations are allowed; see help obs_advice.
+      4. Maximum number of variables is set to 10,000; see help set_maxvar.
+
+. do D:\Giorcelli_Audit\code\indep_mp_iv.do 
+
+. * Round 3 Part B item 10: headline IVs with the package instrument replaced b
+> y the THOR-rebuilt instrument (Addendum Marshall).
+. * Instrument: THOR tons (paper's Table-1 definition, from 1944-03-01, ground 
+> + transport, 1951 provinces) x post.
+. * Side by side with the package instrument on the same sample. Crosswalk: 27_
+> independent_exposure/marshall/crosswalk_frozen.csv.
+. clear all
+
+. set more off
+
+. global D "D:/Giorcelli_Audit/downloads/pkg_marshall/x/ICPSR_167821-V1.1"
+
+. global M "D:/Giorcelli_Audit/27_independent_exposure/marshall"
+
+. log using "$M/indep_mp_iv_main.log", replace text
+-------------------------------------------------------------------------------
+      name:  <unnamed>
+       log:  D:/Giorcelli_Audit/27_independent_exposure/marshall/indep_mp_iv_ma
+> in.log
+  log type:  text
+ opened on:   6 Dec 2026, 19:12:27
+
+. #delim ;
+delimiter now ;
+. global trends densitaabPerkm2_trend* employment_rate_trend* potenza_cv_trend*
+> share_industria_trend* share_agricoltura_trend* tot_mf_dead_cap_trend*;
+
+. #delim cr
+delimiter now cr
+. import delimited using "$M/thor_by_prov_num.csv", clear
+(encoding automatically selected: ISO-8859-1)
+(5 vars, 91 obs)
+
+. keep prov_num thor_best thor_apr
+
+. tempfile th
+
+. save `th'
+file D:\temp\ST_6b90_000001.tmp saved as .dta format
+
+. * agricultural file has its own province codes (deviation 4): link table buil
+> t by code/indep_mp_agri_link.py (package coordinates + region)
+. import delimited using "$M/thor_by_agri_code.csv", clear
+(encoding automatically selected: ISO-8859-1)
+(6 vars, 94 obs)
+
+. keep agri_code thor_best thor_apr
+
+. drop if missing(thor_best)
+(2 observations deleted)
+
+. rename agri_code prov_num
+
+. tempfile tha
+
+. save `tha'
+file D:\temp\ST_6b90_000002.tmp saved as .dta format
+
+. tempname P
+
+. postfile `P' str20 outcome str40 instrument double(b se p N ncl F fs_b fs_se)
+>  using "$M/indep_mp_iv.dta", replace
+
+. 
+. program define runiv
+  1.     args P dv z lab s ab
+  2.     ivreghdfe `dv' ${trends} (rec_grants_mil_post = `z') if `s', absorb(`a
+> b') cluster(prov_num) first savefirst savefprefix(f_)
+  3.     local b = _b[rec_grants_mil_post]
+  4.     local se = _se[rec_grants_mil_post]
+  5.     local p = 2*ttail(e(df_r), abs(`b'/`se'))
+  6.     local N = e(N)
+  7.     local G = e(N_clust)
+  8.     local F = e(widstat)
+  9.     estimates restore f_rec_grants_mil_post
+ 10.     local fb = _b[`z']
+ 11.     local fse = _se[`z']
+ 12.     post `P' ("`dv'") ("`lab'") (`b') (`se') (`p') (`N') (`G') (`F') (`fb'
+> ) (`fse')
+ 13. end
+
+. 
+. * ---- agriculture: Table 6 C1
+. use "$D/data_plots.dta", clear
+
+. merge m:1 prov_num using `tha', keep(master match)
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             6
+        from master                         6  (_merge==1)
+        from using                          0  (_merge==2)
+
+    Matched                             3,764  (_merge==3)
+    -----------------------------------------
+
+. tab _merge
+
+   Matching result from |
+                  merge |      Freq.     Percent        Cum.
+------------------------+-----------------------------------
+        Master only (1) |          6        0.16        0.16
+            Matched (3) |      3,764       99.84      100.00
+------------------------+-----------------------------------
+                  Total |      3,770      100.00
+
+. drop _merge
+
+. gen thor_best_post = thor_best*post
+(6 missing values generated)
+
+. gen thor_apr_post = thor_apr*post
+(6 missing values generated)
+
+. assert abs(tonnage_prov_best_post - tonnage_prov_best*post) < 1e-6 if !missin
+> g(tonnage_prov_best_post)
+
+. local s "keep_regione_2==1 & year>=1937 & year<1970"
+
+. runiv `P' produzione_due tonnage_prov_best_post "package tonnage_prov_best" "
+> `s'" "prov_num reg_year year"
+(dropped 59 singleton observations)
+(MWFE estimator converged in 5 iterations)
+
+Stored estimation results
+-------------------------
+-------------------------------------------------------------------------------
+             |           Dependent  Number of        
+        Name | Command    variable     param.  Title 
+-------------+-----------------------------------------------------------------
+f_rec_gran~t | ivreg2    rec_grants~t      19  First-stage regression:
+             |                                 rec_grants_mil_post
+-------------------------------------------------------------------------------
+
+First-stage regressions
+-----------------------
+
+
+First-stage regression of rec_grants_mil_post:
+
+Statistics robust to heteroskedasticity and clustering on prov_num
+Number of obs =                   2244
+Number of clusters (prov_num) =     74
+------------------------------------------------------------------------------
+             |               Robust
+rec_grants~t | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+tonna~t_post |   .0075398   .0012565     6.00   0.000     .0050753    .0100043
+densitaabP~d |   .2402636   1.641488     0.15   0.884    -2.979229    3.459757
+densitaabP~2 |  -.0092852   .0609492    -0.15   0.879    -.1288264    .1102561
+densitaabP~3 |   .0001017   .0006584     0.15   0.877    -.0011895     .001393
+employment~d |  -175.3952   56.22097    -3.12   0.002    -285.6628   -65.12752
+employment~2 |   6.498102   2.092383     3.11   0.002     2.394257    10.60195
+employment~3 |   -.070512   .0227289    -3.10   0.002    -.1150907   -.0259332
+potenza_cv~d |  -6.92e-06   .0000217    -0.32   0.750    -.0000495    .0000357
+potenza_cv~2 |   2.63e-07   8.08e-07     0.33   0.745    -1.32e-06    1.85e-06
+potenza_cv~3 |  -2.84e-09   8.74e-09    -0.32   0.746    -2.00e-08    1.43e-08
+share_indu~d |   167.5623   78.32248     2.14   0.033      13.9464    321.1782
+share_indu~2 |  -6.201464   2.909167    -2.13   0.033    -11.90729   -.4956396
+share_indu~3 |   .0673664   .0314915     2.14   0.033     .0056014    .1291314
+share_agri~d |   155.4946   54.57558     2.85   0.004     48.45409    262.5351
+share_agri~2 |  -5.755756   2.026611    -2.84   0.005      -9.7306   -1.780911
+share_agri~3 |   .0624655   .0219582     2.84   0.004     .0193984    .1055327
+tot_mf_dea~d |   125.5361   797.8439     0.16   0.875    -1439.296    1690.368
+tot_mf_dea~2 |    -4.7056   29.57351    -0.16   0.874    -62.70888    53.29768
+tot_mf_dea~3 |   .0533367   .3209981     0.17   0.868    -.5762452    .6829186
+------------------------------------------------------------------------------
+F test of excluded instruments:
+  F(  1,    73) =    36.01
+  Prob > F      =   0.0000
+Sanderson-Windmeijer multivariate F test of excluded instruments:
+  F(  1,    73) =    36.01
+  Prob > F      =   0.0000
+
+
+
+Summary results for first-stage regressions
+-------------------------------------------
+
+                                           (Underid)            (Weak id)
+Variable     | F(  1,    73)  P-val | SW Chi-sq(  1) P-val | SW F(  1,    73)
+rec_grants_m |      36.01    0.0000 |       46.97   0.0000 |       36.01
+
+NB: first-stage test statistics cluster-robust
+
+Stock-Yogo weak ID F test critical values for single endogenous regressor:
+                                   10% maximal IV size             16.38
+                                   15% maximal IV size              8.96
+                                   20% maximal IV size              6.66
+                                   25% maximal IV size              5.53
+Source: Stock-Yogo (2005).  Reproduced by permission.
+NB: Critical values are for i.i.d. errors only.
+
+Underidentification test
+Ho: matrix of reduced form coefficients has rank=K1-1 (underidentified)
+Ha: matrix has rank=K1 (identified)
+Kleibergen-Paap rk LM statistic          Chi-sq(1)=5.08     P-val=0.0242
+
+Weak identification test
+Ho: equation is weakly identified
+Cragg-Donald Wald F statistic                                     538.15
+Kleibergen-Paap Wald rk F statistic                                36.01
+
+Stock-Yogo weak ID test critical values for K1=1 and L1=1:
+                                   10% maximal IV size             16.38
+                                   15% maximal IV size              8.96
+                                   20% maximal IV size              6.66
+                                   25% maximal IV size              5.53
+Source: Stock-Yogo (2005).  Reproduced by permission.
+NB: Critical values are for Cragg-Donald F statistic and i.i.d. errors.
+
+Weak-instrument-robust inference
+Tests of joint significance of endogenous regressors B1 in main equation
+Ho: B1=0 and orthogonality conditions are valid
+Anderson-Rubin Wald test           F(1,73)=        7.83     P-val=0.0066
+Anderson-Rubin Wald test           Chi-sq(1)=     10.21     P-val=0.0014
+Stock-Wright LM S statistic        Chi-sq(1)=      6.12     P-val=0.0133
+
+NB: Underidentification, weak identification and weak-identification-robust
+    test statistics cluster-robust
+
+Number of clusters             N_clust  =         74
+Number of observations               N  =       2244
+Number of regressors                 K  =         19
+Number of endogenous regressors      K1 =          1
+Number of instruments                L  =         19
+Number of excluded instruments       L1 =          1
+
+IV (2SLS) estimation
+--------------------
+
+Estimates efficient for homoskedasticity only
+Statistics robust to heteroskedasticity and clustering on prov_num
+
+Number of clusters (prov_num) =     74                Number of obs =     2244
+                                                      F( 19,    73) =     6.35
+                                                      Prob > F      =   0.0000
+Total (centered) SS     =  1.37705e+14                Centered R2   =   0.1919
+Total (uncentered) SS   =  1.37705e+14                Uncentered R2 =   0.1919
+Residual SS             =  1.11276e+14                Root MSE      =   252670
+
+------------------------------------------------------------------------------
+             |               Robust
+produzione~e | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+rec_grants~t |   9445.833   3673.788     2.57   0.012     2123.984    16767.68
+densitaabP~d |   27756.67   57717.28     0.48   0.632     -87273.7      142787
+densitaabP~2 |  -1197.875   1833.172    -0.65   0.516    -4851.382    2455.633
+densitaabP~3 |   12.57121   18.01538     0.70   0.488    -23.33338    48.47581
+employment~d |    4129180    2424926     1.70   0.093      -703690     8962049
+employment~2 |    -143810   84210.89    -1.71   0.092      -311642    24022.12
+employment~3 |   1513.893   889.0031     1.70   0.093    -257.8872    3285.674
+potenza_cv~d |  -1.928655   .4816131    -4.00   0.000    -2.888509   -.9688016
+potenza_cv~2 |   .0636155   .0161823     3.93   0.000     .0313643    .0958668
+potenza_cv~3 |  -.0006236   .0001681    -3.71   0.000    -.0009587   -.0002885
+share_indu~d |   30893.82    2408923     0.01   0.990     -4770084     4831871
+share_indu~2 |   16433.91   83560.78     0.20   0.845    -150102.5    182970.3
+share_indu~3 |  -340.3321   884.0664    -0.38   0.701    -2102.274     1421.61
+share_agri~d |   -1922215    2021358    -0.95   0.345     -5950776     2106345
+share_agri~2 |   73950.75   71414.69     1.04   0.304    -68378.53      216280
+share_agri~3 |  -838.0431   760.8422    -1.10   0.274    -2354.399    678.3132
+tot_mf_dea~d |   -5098075   1.58e+07    -0.32   0.747    -3.65e+07    2.63e+07
+tot_mf_dea~2 |   200918.4   529669.6     0.38   0.706    -854711.5     1256548
+tot_mf_dea~3 |  -2271.566   5587.221    -0.41   0.686    -13406.88     8863.75
+------------------------------------------------------------------------------
+Underidentification test (Kleibergen-Paap rk LM statistic):              5.082
+                                                   Chi-sq(1) P-val =    0.0242
+------------------------------------------------------------------------------
+Weak identification test (Cragg-Donald Wald F statistic):              538.147
+                         (Kleibergen-Paap rk Wald F statistic):         36.005
+Stock-Yogo weak ID test critical values: 10% maximal IV size             16.38
+                                         15% maximal IV size              8.96
+                                         20% maximal IV size              6.66
+                                         25% maximal IV size              5.53
+Source: Stock-Yogo (2005).  Reproduced by permission.
+NB: Critical values are for Cragg-Donald F statistic and i.i.d. errors.
+------------------------------------------------------------------------------
+Hansen J statistic (overidentification test of all instruments):         0.000
+                                                 (equation exactly identified)
+------------------------------------------------------------------------------
+Instrumented:         rec_grants_mil_post
+Included instruments: densitaabPerkm2_trend densitaabPerkm2_trend_2
+                      densitaabPerkm2_trend_3 employment_rate_trend
+                      employment_rate_trend_2 employment_rate_trend_3
+                      potenza_cv_trend potenza_cv_trend_2 potenza_cv_trend_3
+                      share_industria_trend share_industria_trend_2
+                      share_industria_trend_3 share_agricoltura_trend
+                      share_agricoltura_trend_2 share_agricoltura_trend_3
+                      tot_mf_dead_cap_trend tot_mf_dead_cap_trend_2
+                      tot_mf_dead_cap_trend_3
+Excluded instruments: tonnage_prov_best_post
+Partialled-out:       _cons
+                      nb: total SS, model F and R2s are after partialling-out;
+                          any small-sample adjustments include partialled-out
+                          variables in regressor count K
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+    prov_num |        74          74           0    *|
+    reg_year |       483           1         482     |
+        year |        32          32           0     |
+-----------------------------------------------------+
+* = FE nested within cluster; treated as redundant for DoF computation
+(results f_rec_grants_mil_post are active now)
+
+. runiv `P' produzione_due thor_best_post "THOR (from 1944-03-01)" "`s'" "prov_
+> num reg_year year"
+(dropped 59 singleton observations)
+(MWFE estimator converged in 5 iterations)
+
+Stored estimation results
+-------------------------
+-------------------------------------------------------------------------------
+             |           Dependent  Number of        
+        Name | Command    variable     param.  Title 
+-------------+-----------------------------------------------------------------
+f_rec_gran~t | ivreg2    rec_grants~t      19  First-stage regression:
+             |                                 rec_grants_mil_post
+-------------------------------------------------------------------------------
+
+First-stage regressions
+-----------------------
+
+
+First-stage regression of rec_grants_mil_post:
+
+Statistics robust to heteroskedasticity and clustering on prov_num
+Number of obs =                   2244
+Number of clusters (prov_num) =     74
+------------------------------------------------------------------------------
+             |               Robust
+rec_grants~t | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+thor_best_~t |   .0075623   .0012811     5.90   0.000     .0050496     .010075
+densitaabP~d |   .1780549   1.658006     0.11   0.914    -3.073835    3.429945
+densitaabP~2 |  -.0069867   .0615606    -0.11   0.910     -.127727    .1137537
+densitaabP~3 |   .0000771   .0006649     0.12   0.908    -.0012269    .0013812
+employment~d |  -175.0203   55.21497    -3.17   0.002    -283.3148    -66.7257
+employment~2 |   6.485438   2.054665     3.16   0.002     2.455571     10.5153
+employment~3 |  -.0704192   .0223267    -3.15   0.002    -.1142092   -.0266292
+potenza_cv~d |  -6.00e-06    .000022    -0.27   0.785    -.0000491    .0000371
+potenza_cv~2 |   2.29e-07   8.16e-07     0.28   0.779    -1.37e-06    1.83e-06
+potenza_cv~3 |  -2.46e-09   8.83e-09    -0.28   0.780    -1.98e-08    1.49e-08
+share_indu~d |    170.079   77.76116     2.19   0.029     17.56402     322.594
+share_indu~2 |  -6.295593   2.887937    -2.18   0.029    -11.95978   -.6314064
+share_indu~3 |   .0684243    .031263     2.19   0.029     .0071074    .1297412
+share_agri~d |   158.1817   53.75955     2.94   0.003     52.74167    263.6217
+share_agri~2 |  -5.856116   1.995624    -2.93   0.003    -9.770185   -1.942047
+share_agri~3 |   .0635899   .0216231     2.94   0.003       .02118    .1059998
+tot_mf_dea~d |   192.9244   813.2815     0.24   0.813    -1402.186    1788.034
+tot_mf_dea~2 |   -7.21043   30.14572    -0.24   0.811    -66.33602    51.91516
+tot_mf_dea~3 |   .0804022   .3271332     0.25   0.806    -.5612125     .722017
+------------------------------------------------------------------------------
+F test of excluded instruments:
+  F(  1,    73) =    34.84
+  Prob > F      =   0.0000
+Sanderson-Windmeijer multivariate F test of excluded instruments:
+  F(  1,    73) =    34.84
+  Prob > F      =   0.0000
+
+
+
+Summary results for first-stage regressions
+-------------------------------------------
+
+                                           (Underid)            (Weak id)
+Variable     | F(  1,    73)  P-val | SW Chi-sq(  1) P-val | SW F(  1,    73)
+rec_grants_m |      34.84    0.0000 |       45.45   0.0000 |       34.84
+
+NB: first-stage test statistics cluster-robust
+
+Stock-Yogo weak ID F test critical values for single endogenous regressor:
+                                   10% maximal IV size             16.38
+                                   15% maximal IV size              8.96
+                                   20% maximal IV size              6.66
+                                   25% maximal IV size              5.53
+Source: Stock-Yogo (2005).  Reproduced by permission.
+NB: Critical values are for i.i.d. errors only.
+
+Underidentification test
+Ho: matrix of reduced form coefficients has rank=K1-1 (underidentified)
+Ha: matrix has rank=K1 (identified)
+Kleibergen-Paap rk LM statistic          Chi-sq(1)=4.97     P-val=0.0257
+
+Weak identification test
+Ho: equation is weakly identified
+Cragg-Donald Wald F statistic                                     526.04
+Kleibergen-Paap Wald rk F statistic                                34.84
+
+Stock-Yogo weak ID test critical values for K1=1 and L1=1:
+                                   10% maximal IV size             16.38
+                                   15% maximal IV size              8.96
+                                   20% maximal IV size              6.66
+                                   25% maximal IV size              5.53
+Source: Stock-Yogo (2005).  Reproduced by permission.
+NB: Critical values are for Cragg-Donald F statistic and i.i.d. errors.
+
+Weak-instrument-robust inference
+Tests of joint significance of endogenous regressors B1 in main equation
+Ho: B1=0 and orthogonality conditions are valid
+Anderson-Rubin Wald test           F(1,73)=        7.50     P-val=0.0078
+Anderson-Rubin Wald test           Chi-sq(1)=      9.78     P-val=0.0018
+Stock-Wright LM S statistic        Chi-sq(1)=      5.80     P-val=0.0160
+
+NB: Underidentification, weak identification and weak-identification-robust
+    test statistics cluster-robust
+
+Number of clusters             N_clust  =         74
+Number of observations               N  =       2244
+Number of regressors                 K  =         19
+Number of endogenous regressors      K1 =          1
+Number of instruments                L  =         19
+Number of excluded instruments       L1 =          1
+
+IV (2SLS) estimation
+--------------------
+
+Estimates efficient for homoskedasticity only
+Statistics robust to heteroskedasticity and clustering on prov_num
+
+Number of clusters (prov_num) =     74                Number of obs =     2244
+                                                      F( 19,    73) =     6.32
+                                                      Prob > F      =   0.0000
+Total (centered) SS     =  1.37705e+14                Centered R2   =   0.1925
+Total (uncentered) SS   =  1.37705e+14                Uncentered R2 =   0.1925
+Residual SS             =  1.11198e+14                Root MSE      =   252581
+
+------------------------------------------------------------------------------
+             |               Robust
+produzione~e | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+rec_grants~t |    9363.69   3729.341     2.51   0.014     1931.124    16796.26
+densitaabP~d |   27830.13   57701.64     0.48   0.631    -87169.07    142829.3
+densitaabP~2 |  -1200.658    1832.68    -0.66   0.514    -4853.183    2451.868
+densitaabP~3 |   12.60181    18.0104     0.70   0.486    -23.29286    48.49648
+employment~d |    4103517    2440389     1.68   0.097    -760170.2     8967205
+employment~2 |  -142858.4   84811.33    -1.68   0.096    -311887.1    26170.37
+employment~3 |   1503.562   895.7161     1.68   0.098    -281.5972    3288.722
+potenza_cv~d |  -1.928437   .4813407    -4.01   0.000    -2.887748   -.9691266
+potenza_cv~2 |   .0636082   .0161718     3.93   0.000      .031378    .0958385
+potenza_cv~3 |  -.0006235    .000168    -3.71   0.000    -.0009584   -.0002886
+share_indu~d |   59270.51    2426970     0.02   0.981     -4777673     4896214
+share_indu~2 |   15382.82   84261.84     0.18   0.856    -152550.8    183316.4
+share_indu~3 |  -328.9277   891.9283    -0.37   0.713    -2106.538    1448.683
+share_agri~d |   -1894985    2035536    -0.93   0.355     -5951802     2161832
+share_agri~2 |   72941.98   71978.17     1.01   0.314     -70510.3    216394.3
+share_agri~3 |   -827.104   767.2478    -1.08   0.285    -2356.227    702.0187
+tot_mf_dea~d |   -5135472   1.57e+07    -0.33   0.745    -3.65e+07    2.62e+07
+tot_mf_dea~2 |   202296.5   528944.2     0.38   0.703    -851887.9     1256481
+tot_mf_dea~3 |  -2286.057   5577.433    -0.41   0.683    -13401.86     8829.75
+------------------------------------------------------------------------------
+Underidentification test (Kleibergen-Paap rk LM statistic):              4.974
+                                                   Chi-sq(1) P-val =    0.0257
+------------------------------------------------------------------------------
+Weak identification test (Cragg-Donald Wald F statistic):              526.039
+                         (Kleibergen-Paap rk Wald F statistic):         34.843
+Stock-Yogo weak ID test critical values: 10% maximal IV size             16.38
+                                         15% maximal IV size              8.96
+                                         20% maximal IV size              6.66
+                                         25% maximal IV size              5.53
+Source: Stock-Yogo (2005).  Reproduced by permission.
+NB: Critical values are for Cragg-Donald F statistic and i.i.d. errors.
+------------------------------------------------------------------------------
+Hansen J statistic (overidentification test of all instruments):         0.000
+                                                 (equation exactly identified)
+------------------------------------------------------------------------------
+Instrumented:         rec_grants_mil_post
+Included instruments: densitaabPerkm2_trend densitaabPerkm2_trend_2
+                      densitaabPerkm2_trend_3 employment_rate_trend
+                      employment_rate_trend_2 employment_rate_trend_3
+                      potenza_cv_trend potenza_cv_trend_2 potenza_cv_trend_3
+                      share_industria_trend share_industria_trend_2
+                      share_industria_trend_3 share_agricoltura_trend
+                      share_agricoltura_trend_2 share_agricoltura_trend_3
+                      tot_mf_dead_cap_trend tot_mf_dead_cap_trend_2
+                      tot_mf_dead_cap_trend_3
+Excluded instruments: thor_best_post
+Partialled-out:       _cons
+                      nb: total SS, model F and R2s are after partialling-out;
+                          any small-sample adjustments include partialled-out
+                          variables in regressor count K
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+    prov_num |        74          74           0    *|
+    reg_year |       483           1         482     |
+        year |        32          32           0     |
+-----------------------------------------------------+
+* = FE nested within cluster; treated as redundant for DoF computation
+(results f_rec_grants_mil_post are active now)
+
+. runiv `P' produzione_due thor_apr_post "THOR (from 1944-04-01)" "`s'" "prov_n
+> um reg_year year"
+(dropped 59 singleton observations)
+(MWFE estimator converged in 5 iterations)
+
+Stored estimation results
+-------------------------
+-------------------------------------------------------------------------------
+             |           Dependent  Number of        
+        Name | Command    variable     param.  Title 
+-------------+-----------------------------------------------------------------
+f_rec_gran~t | ivreg2    rec_grants~t      19  First-stage regression:
+             |                                 rec_grants_mil_post
+-------------------------------------------------------------------------------
+
+First-stage regressions
+-----------------------
+
+
+First-stage regression of rec_grants_mil_post:
+
+Statistics robust to heteroskedasticity and clustering on prov_num
+Number of obs =                   2244
+Number of clusters (prov_num) =     74
+------------------------------------------------------------------------------
+             |               Robust
+rec_grants~t | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+thor_apr_p~t |   .0078717   .0013519     5.82   0.000     .0052201    .0105232
+densitaabP~d |   .2420524   1.659507     0.15   0.884    -3.012782    3.496887
+densitaabP~2 |  -.0094103   .0616051    -0.15   0.879     -.130238    .1114174
+densitaabP~3 |   .0001039   .0006652     0.16   0.876    -.0012008    .0014085
+employment~d |  -217.2791   61.21758    -3.55   0.000    -337.3467   -97.21149
+employment~2 |   8.054106   2.275636     3.54   0.000     3.590841    12.51737
+employment~3 |  -.0874808   .0247485    -3.53   0.000    -.1360207   -.0389409
+potenza_cv~d |  -4.54e-06   .0000221    -0.21   0.837    -.0000478    .0000388
+potenza_cv~2 |   1.75e-07   8.20e-07     0.21   0.831    -1.43e-06    1.78e-06
+potenza_cv~3 |  -1.88e-09   8.88e-09    -0.21   0.833    -1.93e-08    1.55e-08
+share_indu~d |   214.1108   81.99699     2.61   0.009     53.28797    374.9336
+share_indu~2 |  -7.928354   3.042883    -2.61   0.009    -13.89644   -1.960269
+share_indu~3 |   .0861805   .0329614     2.61   0.009     .0215325    .1508285
+share_agri~d |   199.1248   58.55023     3.40   0.001     84.28874    313.9609
+share_agri~2 |  -7.374075   2.170172    -3.40   0.001    -11.63049    -3.11766
+share_agri~3 |   .0801022   .0235329     3.40   0.001     .0339464    .1262579
+tot_mf_dea~d |   274.9462   849.7659     0.32   0.746    -1391.722    1941.614
+tot_mf_dea~2 |  -10.28003   31.49384    -0.33   0.744    -72.04971    51.48966
+tot_mf_dea~3 |    .114021   .3418898     0.33   0.739    -.5565364    .7845783
+------------------------------------------------------------------------------
+F test of excluded instruments:
+  F(  1,    73) =    33.90
+  Prob > F      =   0.0000
+Sanderson-Windmeijer multivariate F test of excluded instruments:
+  F(  1,    73) =    33.90
+  Prob > F      =   0.0000
+
+
+
+Summary results for first-stage regressions
+-------------------------------------------
+
+                                           (Underid)            (Weak id)
+Variable     | F(  1,    73)  P-val | SW Chi-sq(  1) P-val | SW F(  1,    73)
+rec_grants_m |      33.90    0.0000 |       44.23   0.0000 |       33.90
+
+NB: first-stage test statistics cluster-robust
+
+Stock-Yogo weak ID F test critical values for single endogenous regressor:
+                                   10% maximal IV size             16.38
+                                   15% maximal IV size              8.96
+                                   20% maximal IV size              6.66
+                                   25% maximal IV size              5.53
+Source: Stock-Yogo (2005).  Reproduced by permission.
+NB: Critical values are for i.i.d. errors only.
+
+Underidentification test
+Ho: matrix of reduced form coefficients has rank=K1-1 (underidentified)
+Ha: matrix has rank=K1 (identified)
+Kleibergen-Paap rk LM statistic          Chi-sq(1)=3.98     P-val=0.0461
+
+Weak identification test
+Ho: equation is weakly identified
+Cragg-Donald Wald F statistic                                     463.83
+Kleibergen-Paap Wald rk F statistic                                33.90
+
+Stock-Yogo weak ID test critical values for K1=1 and L1=1:
+                                   10% maximal IV size             16.38
+                                   15% maximal IV size              8.96
+                                   20% maximal IV size              6.66
+                                   25% maximal IV size              5.53
+Source: Stock-Yogo (2005).  Reproduced by permission.
+NB: Critical values are for Cragg-Donald F statistic and i.i.d. errors.
+
+Weak-instrument-robust inference
+Tests of joint significance of endogenous regressors B1 in main equation
+Ho: B1=0 and orthogonality conditions are valid
+Anderson-Rubin Wald test           F(1,73)=        7.19     P-val=0.0091
+Anderson-Rubin Wald test           Chi-sq(1)=      9.38     P-val=0.0022
+Stock-Wright LM S statistic        Chi-sq(1)=      5.73     P-val=0.0167
+
+NB: Underidentification, weak identification and weak-identification-robust
+    test statistics cluster-robust
+
+Number of clusters             N_clust  =         74
+Number of observations               N  =       2244
+Number of regressors                 K  =         19
+Number of endogenous regressors      K1 =          1
+Number of instruments                L  =         19
+Number of excluded instruments       L1 =          1
+
+IV (2SLS) estimation
+--------------------
+
+Estimates efficient for homoskedasticity only
+Statistics robust to heteroskedasticity and clustering on prov_num
+
+Number of clusters (prov_num) =     74                Number of obs =     2244
+                                                      F( 19,    73) =     6.30
+                                                      Prob > F      =   0.0000
+Total (centered) SS     =  1.37705e+14                Centered R2   =   0.1909
+Total (uncentered) SS   =  1.37705e+14                Uncentered R2 =   0.1909
+Residual SS             =  1.11417e+14                Root MSE      =   252829
+
+------------------------------------------------------------------------------
+             |               Robust
+produzione~e | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+rec_grants~t |   9587.916   3778.327     2.54   0.013      2057.72    17118.11
+densitaabP~d |    27629.6   57678.63     0.48   0.633    -87323.75      142583
+densitaabP~2 |  -1193.061   1831.599    -0.65   0.517    -4843.433    2457.311
+densitaabP~3 |   12.51829   17.99907     0.70   0.489    -23.35381    48.39039
+employment~d |    4173568    2423687     1.72   0.089    -656833.8     9003969
+employment~2 |  -145455.9    84220.7    -1.73   0.088    -313307.5    22395.71
+employment~3 |   1531.763   889.3408     1.72   0.089    -240.6908    3304.217
+potenza_cv~d |  -1.929032   .4822903    -4.00   0.000    -2.890235   -.9678285
+potenza_cv~2 |   .0636281    .016206     3.93   0.000     .0313296    .0959266
+potenza_cv~3 |  -.0006237   .0001684    -3.70   0.000    -.0009593   -.0002882
+share_indu~d |  -18189.39    2411856    -0.01   0.994     -4825011     4788632
+share_indu~2 |      18252   83715.98     0.22   0.828    -148593.7    185097.7
+share_indu~3 |  -360.0583   885.7821    -0.41   0.686    -2125.419    1405.303
+share_agri~d |   -1969316    2015052    -0.98   0.332     -5985309     2046677
+share_agri~2 |   75695.63   71216.79     1.06   0.291    -66239.22    217630.5
+share_agri~3 |  -856.9645   758.5803    -1.13   0.262    -2368.813    654.8838
+tot_mf_dea~d |   -5033391   1.58e+07    -0.32   0.751    -3.66e+07    2.65e+07
+tot_mf_dea~2 |   198534.8   531746.9     0.37   0.710    -861235.2     1258305
+tot_mf_dea~3 |  -2246.501   5606.423    -0.40   0.690    -13420.09    8927.083
+------------------------------------------------------------------------------
+Underidentification test (Kleibergen-Paap rk LM statistic):              3.976
+                                                   Chi-sq(1) P-val =    0.0461
+------------------------------------------------------------------------------
+Weak identification test (Cragg-Donald Wald F statistic):              463.827
+                         (Kleibergen-Paap rk Wald F statistic):         33.903
+Stock-Yogo weak ID test critical values: 10% maximal IV size             16.38
+                                         15% maximal IV size              8.96
+                                         20% maximal IV size              6.66
+                                         25% maximal IV size              5.53
+Source: Stock-Yogo (2005).  Reproduced by permission.
+NB: Critical values are for Cragg-Donald F statistic and i.i.d. errors.
+------------------------------------------------------------------------------
+Hansen J statistic (overidentification test of all instruments):         0.000
+                                                 (equation exactly identified)
+------------------------------------------------------------------------------
+Instrumented:         rec_grants_mil_post
+Included instruments: densitaabPerkm2_trend densitaabPerkm2_trend_2
+                      densitaabPerkm2_trend_3 employment_rate_trend
+                      employment_rate_trend_2 employment_rate_trend_3
+                      potenza_cv_trend potenza_cv_trend_2 potenza_cv_trend_3
+                      share_industria_trend share_industria_trend_2
+                      share_industria_trend_3 share_agricoltura_trend
+                      share_agricoltura_trend_2 share_agricoltura_trend_3
+                      tot_mf_dead_cap_trend tot_mf_dead_cap_trend_2
+                      tot_mf_dead_cap_trend_3
+Excluded instruments: thor_apr_post
+Partialled-out:       _cons
+                      nb: total SS, model F and R2s are after partialling-out;
+                          any small-sample adjustments include partialled-out
+                          variables in regressor count K
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+    prov_num |        74          74           0    *|
+    reg_year |       483           1         482     |
+        year |        32          32           0     |
+-----------------------------------------------------+
+* = FE nested within cluster; treated as redundant for DoF computation
+(results f_rec_grants_mil_post are active now)
+
+. corr tonnage_prov_best thor_best if `s'
+(obs=2,640)
+
+             | tonn~est thor~est
+-------------+------------------
+tonnage_~est |   1.0000
+   thor_best |   0.9971   1.0000
+
+
+. * same estimation sample for both instruments
+. quietly ivreghdfe produzione_due ${trends} (rec_grants_mil_post = thor_best_p
+> ost) if `s', absorb(prov_num reg_year year) cluster(prov_num)
+
+. gen es_thor = e(sample)
+
+. quietly ivreghdfe produzione_due ${trends} (rec_grants_mil_post = tonnage_pro
+> v_best_post) if `s', absorb(prov_num reg_year year) cluster(prov_num)
+
+. gen es_pkg = e(sample)
+
+. count if es_thor != es_pkg
+  0
+
+. assert r(N)==0
+
+. 
+. * ---- industry: Table 7 C4
+. use "$D/data_ind_year.dta", clear
+
+. merge m:1 prov_num using `th', keep(master match)
+
+    Result                      Number of obs
+    -----------------------------------------
+    Not matched                             0
+    Matched                            32,071  (_merge==3)
+    -----------------------------------------
+
+. tab _merge
+
+   Matching result from |
+                  merge |      Freq.     Percent        Cum.
+------------------------+-----------------------------------
+            Matched (3) |     32,071      100.00      100.00
+------------------------+-----------------------------------
+                  Total |     32,071      100.00
+
+. drop _merge
+
+. gen post = .
+(32,071 missing values generated)
+
+. foreach c in 1951 1961 {
+  2.     capture drop tpost
+  3.     gen tpost = tonnage_prov_best*(year>=`c')
+  4.     count if abs(tpost - tonnage_prov_best_post) > 1e-6 & !missing(tonnage
+> _prov_best_post)
+  5.     if r(N)==0 & missing(post[1]) {
+  6.         replace post = year>=`c'
+  7.         di "post = year>=`c'"
+  8.     }
+  9. }
+  2,730
+  0
+(32,071 real changes made)
+post = year>=1961
+
+. assert !missing(post)
+
+. gen thor_best_post = thor_best*post
+
+. gen thor_apr_post = thor_apr*post
+
+. local si "keep_industry_3==1 & keep_regione_2==1"
+
+. local ai "prov_num reg_year year ind_num"
+
+. runiv `P' tot_ad tonnage_prov_best_post "package tonnage_prov_best" "`si'" "`
+> ai'"
+(MWFE estimator converged in 5 iterations)
+
+Stored estimation results
+-------------------------
+-------------------------------------------------------------------------------
+             |           Dependent  Number of        
+        Name | Command    variable     param.  Title 
+-------------+-----------------------------------------------------------------
+f_rec_gran~t | ivreg2    rec_grants~t      19  First-stage regression:
+             |                                 rec_grants_mil_post
+-------------------------------------------------------------------------------
+
+First-stage regressions
+-----------------------
+
+
+First-stage regression of rec_grants_mil_post:
+
+Statistics robust to heteroskedasticity and clustering on prov_num
+Number of obs =                   5443
+Number of clusters (prov_num) =     76
+------------------------------------------------------------------------------
+             |               Robust
+rec_grants~t | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+tonna~t_post |   .0076639   .0011173     6.86   0.000     .0054735    .0098542
+densitaabP~d |   .0005985   .0007901     0.76   0.449    -.0009504    .0021474
+densitaabP~2 |  -.0000275   .0000318    -0.86   0.388    -.0000898    .0000349
+densitaabP~3 |   2.31e-07   2.79e-07     0.83   0.408    -3.16e-07    7.78e-07
+employment~d |  -11.48298   5.746942    -2.00   0.046    -22.74936   -.2165928
+employment~2 |    .499623   .1870847     2.67   0.008     .1328595    .8663866
+employment~3 |  -.0041582   .0014818    -2.81   0.005     -.007063   -.0012533
+potenza_cv~d |  -5.16e-07   5.63e-07    -0.92   0.359    -1.62e-06    5.87e-07
+potenza_cv~2 |   3.57e-08   3.08e-08     1.16   0.246    -2.47e-08    9.61e-08
+potenza_cv~3 |  -3.20e-10   2.77e-10    -1.15   0.248    -8.64e-10    2.24e-10
+share_indu~d |   10.32601   5.358296     1.93   0.054    -.1784715    20.83049
+share_indu~2 |    -.46384   .2045968    -2.27   0.023    -.8649344   -.0627456
+share_indu~3 |   .0038855   .0017042     2.28   0.023     .0005445    .0072264
+share_agri~d |   9.370426   4.429635     2.12   0.034     .6865079    18.05434
+share_agri~2 |  -.4231979   .1514726    -2.79   0.005     -.720147   -.1262488
+share_agri~3 |   .0035493   .0012316     2.88   0.004     .0011349    .0059637
+tot_mf_dea~d |   70.75588    65.7777     1.08   0.282    -58.19564    199.7074
+tot_mf_dea~2 |   -1.67447   2.272384    -0.74   0.461    -6.129283    2.780344
+tot_mf_dea~3 |   .0114646   .0183009     0.63   0.531    -.0244127    .0473418
+------------------------------------------------------------------------------
+F test of excluded instruments:
+  F(  1,    75) =    47.05
+  Prob > F      =   0.0000
+Sanderson-Windmeijer multivariate F test of excluded instruments:
+  F(  1,    75) =    47.05
+  Prob > F      =   0.0000
+
+
+
+Summary results for first-stage regressions
+-------------------------------------------
+
+                                           (Underid)            (Weak id)
+Variable     | F(  1,    75)  P-val | SW Chi-sq(  1) P-val | SW F(  1,    75)
+rec_grants_m |      47.05    0.0000 |       49.21   0.0000 |       47.05
+
+NB: first-stage test statistics cluster-robust
+
+Stock-Yogo weak ID F test critical values for single endogenous regressor:
+                                   10% maximal IV size             16.38
+                                   15% maximal IV size              8.96
+                                   20% maximal IV size              6.66
+                                   25% maximal IV size              5.53
+Source: Stock-Yogo (2005).  Reproduced by permission.
+NB: Critical values are for i.i.d. errors only.
+
+Underidentification test
+Ho: matrix of reduced form coefficients has rank=K1-1 (underidentified)
+Ha: matrix has rank=K1 (identified)
+Kleibergen-Paap rk LM statistic          Chi-sq(1)=5.39     P-val=0.0202
+
+Weak identification test
+Ho: equation is weakly identified
+Cragg-Donald Wald F statistic                                    1743.53
+Kleibergen-Paap Wald rk F statistic                                47.05
+
+Stock-Yogo weak ID test critical values for K1=1 and L1=1:
+                                   10% maximal IV size             16.38
+                                   15% maximal IV size              8.96
+                                   20% maximal IV size              6.66
+                                   25% maximal IV size              5.53
+Source: Stock-Yogo (2005).  Reproduced by permission.
+NB: Critical values are for Cragg-Donald F statistic and i.i.d. errors.
+
+Weak-instrument-robust inference
+Tests of joint significance of endogenous regressors B1 in main equation
+Ho: B1=0 and orthogonality conditions are valid
+Anderson-Rubin Wald test           F(1,75)=       10.06     P-val=0.0022
+Anderson-Rubin Wald test           Chi-sq(1)=     10.52     P-val=0.0012
+Stock-Wright LM S statistic        Chi-sq(1)=     13.97     P-val=0.0002
+
+NB: Underidentification, weak identification and weak-identification-robust
+    test statistics cluster-robust
+
+Number of clusters             N_clust  =         76
+Number of observations               N  =       5443
+Number of regressors                 K  =         19
+Number of endogenous regressors      K1 =          1
+Number of instruments                L  =         19
+Number of excluded instruments       L1 =          1
+
+IV (2SLS) estimation
+--------------------
+
+Estimates efficient for homoskedasticity only
+Statistics robust to heteroskedasticity and clustering on prov_num
+
+Number of clusters (prov_num) =     76                Number of obs =     5443
+                                                      F( 19,    75) =    39.82
+                                                      Prob > F      =   0.0000
+Total (centered) SS     =  5.70945e+11                Centered R2   =   0.0515
+Total (uncentered) SS   =  5.70945e+11                Uncentered R2 =   0.0515
+Residual SS             =  5.41545e+11                Root MSE      =    10134
+
+------------------------------------------------------------------------------
+             |               Robust
+      tot_ad | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+rec_grants~t |     83.551   28.25997     2.96   0.004     27.25426    139.8477
+densitaabP~d |  -.3348169     .59521    -0.56   0.575    -1.520536    .8509022
+densitaabP~2 |   .0209626   .0126612     1.66   0.102    -.0042598     .046185
+densitaabP~3 |  -.0002194   .0000999    -2.20   0.031    -.0004184   -.0000204
+employment~d |   5287.895   2250.574     2.35   0.021     804.5214    9771.269
+employment~2 |  -152.0522   54.04054    -2.81   0.006    -259.7065   -44.39797
+employment~3 |   1.077864   .3684709     2.93   0.005     .3438328    1.811896
+potenza_cv~d |   .0037936    .000573     6.62   0.000     .0026522    .0049351
+potenza_cv~2 |  -.0000493    .000012    -4.09   0.000    -.0000732   -.0000253
+potenza_cv~3 |   5.85e-08   9.99e-08     0.59   0.560    -1.40e-07    2.58e-07
+share_indu~d |  -3349.499   2113.876    -1.58   0.117    -7560.556    861.5587
+share_indu~2 |   133.6665   51.25854     2.61   0.011     31.55422    235.7787
+share_indu~3 |  -1.156418   .3664876    -3.16   0.002    -1.886499   -.4263377
+share_agri~d |  -1630.389   1986.567    -0.82   0.414    -5587.835    2327.056
+share_agri~2 |   118.0453   45.72772     2.58   0.012     26.95097    209.1396
+share_agri~3 |  -1.218155   .3423554    -3.56   0.001    -1.900162   -.5361483
+tot_mf_dea~d |  -2975.235   13647.59    -0.22   0.828    -30162.62    24212.15
+tot_mf_dea~2 |   166.1077    377.593     0.44   0.661    -586.0962    918.3116
+tot_mf_dea~3 |  -1.623349   2.820159    -0.58   0.567    -7.241394    3.994696
+------------------------------------------------------------------------------
+Underidentification test (Kleibergen-Paap rk LM statistic):              5.391
+                                                   Chi-sq(1) P-val =    0.0202
+------------------------------------------------------------------------------
+Weak identification test (Cragg-Donald Wald F statistic):             1743.535
+                         (Kleibergen-Paap rk Wald F statistic):         47.051
+Stock-Yogo weak ID test critical values: 10% maximal IV size             16.38
+                                         15% maximal IV size              8.96
+                                         20% maximal IV size              6.66
+                                         25% maximal IV size              5.53
+Source: Stock-Yogo (2005).  Reproduced by permission.
+NB: Critical values are for Cragg-Donald F statistic and i.i.d. errors.
+------------------------------------------------------------------------------
+Hansen J statistic (overidentification test of all instruments):         0.000
+                                                 (equation exactly identified)
+------------------------------------------------------------------------------
+Instrumented:         rec_grants_mil_post
+Included instruments: densitaabPerkm2_trend densitaabPerkm2_trend_2
+                      densitaabPerkm2_trend_3 employment_rate_trend
+                      employment_rate_trend_2 employment_rate_trend_3
+                      potenza_cv_trend potenza_cv_trend_2 potenza_cv_trend_3
+                      share_industria_trend share_industria_trend_2
+                      share_industria_trend_3 share_agricoltura_trend
+                      share_agricoltura_trend_2 share_agricoltura_trend_3
+                      tot_mf_dead_cap_trend tot_mf_dead_cap_trend_2
+                      tot_mf_dead_cap_trend_3
+Excluded instruments: tonnage_prov_best_post
+Partialled-out:       _cons
+                      nb: total SS, model F and R2s are after partialling-out;
+                          any small-sample adjustments include partialled-out
+                          variables in regressor count K
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+    prov_num |        76          76           0    *|
+    reg_year |       144           1         143     |
+        year |         8           8           0     |
+     ind_num |         9           1           8    ?|
+-----------------------------------------------------+
+? = number of redundant parameters may be higher
+* = FE nested within cluster; treated as redundant for DoF computation
+(results f_rec_grants_mil_post are active now)
+
+. runiv `P' tot_ad thor_best_post "THOR (from 1944-03-01)" "`si'" "`ai'"
+(MWFE estimator converged in 5 iterations)
+
+Stored estimation results
+-------------------------
+-------------------------------------------------------------------------------
+             |           Dependent  Number of        
+        Name | Command    variable     param.  Title 
+-------------+-----------------------------------------------------------------
+f_rec_gran~t | ivreg2    rec_grants~t      19  First-stage regression:
+             |                                 rec_grants_mil_post
+-------------------------------------------------------------------------------
+
+First-stage regressions
+-----------------------
+
+
+First-stage regression of rec_grants_mil_post:
+
+Statistics robust to heteroskedasticity and clustering on prov_num
+Number of obs =                   5443
+Number of clusters (prov_num) =     76
+------------------------------------------------------------------------------
+             |               Robust
+rec_grants~t | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+thor_best_~t |   .0076902   .0011363     6.77   0.000     .0054626    .0099177
+densitaabP~d |   .0005875   .0007983     0.74   0.462    -.0009774    .0021525
+densitaabP~2 |  -.0000263   .0000322    -0.82   0.414    -.0000893    .0000368
+densitaabP~3 |   2.20e-07   2.82e-07     0.78   0.435    -3.33e-07    7.72e-07
+employment~d |  -11.46217   5.797759    -1.98   0.048    -22.82818   -.0961656
+employment~2 |   .4973309   .1874336     2.65   0.008     .1298835    .8647783
+employment~3 |  -.0041367   .0014789    -2.80   0.005    -.0070359   -.0012374
+potenza_cv~d |  -5.01e-07   5.71e-07    -0.88   0.380    -1.62e-06    6.19e-07
+potenza_cv~2 |   3.45e-08   3.12e-08     1.11   0.268    -2.66e-08    9.56e-08
+potenza_cv~3 |  -3.10e-10   2.81e-10    -1.10   0.270    -8.60e-10    2.41e-10
+share_indu~d |   10.39155   5.414702     1.92   0.055     -.223506    21.00661
+share_indu~2 |  -.4678646   .2052397    -2.28   0.023    -.8702194   -.0655099
+share_indu~3 |   .0039211   .0017049     2.30   0.021     .0005788    .0072634
+share_agri~d |   9.454598   4.484929     2.11   0.035     .6622799    18.24692
+share_agri~2 |  -.4278396   .1518217    -2.82   0.005     -.725473   -.1302062
+share_agri~3 |   .0035897   .0012285     2.92   0.003     .0011813    .0059981
+tot_mf_dea~d |   73.39022   66.06629     1.11   0.267    -56.12706    202.9075
+tot_mf_dea~2 |  -1.841221   2.296659    -0.80   0.423    -6.343624    2.661182
+tot_mf_dea~3 |   .0129441   .0185363     0.70   0.485    -.0233947    .0492829
+------------------------------------------------------------------------------
+F test of excluded instruments:
+  F(  1,    75) =    45.80
+  Prob > F      =   0.0000
+Sanderson-Windmeijer multivariate F test of excluded instruments:
+  F(  1,    75) =    45.80
+  Prob > F      =   0.0000
+
+
+
+Summary results for first-stage regressions
+-------------------------------------------
+
+                                           (Underid)            (Weak id)
+Variable     | F(  1,    75)  P-val | SW Chi-sq(  1) P-val | SW F(  1,    75)
+rec_grants_m |      45.80    0.0000 |       47.90   0.0000 |       45.80
+
+NB: first-stage test statistics cluster-robust
+
+Stock-Yogo weak ID F test critical values for single endogenous regressor:
+                                   10% maximal IV size             16.38
+                                   15% maximal IV size              8.96
+                                   20% maximal IV size              6.66
+                                   25% maximal IV size              5.53
+Source: Stock-Yogo (2005).  Reproduced by permission.
+NB: Critical values are for i.i.d. errors only.
+
+Underidentification test
+Ho: matrix of reduced form coefficients has rank=K1-1 (underidentified)
+Ha: matrix has rank=K1 (identified)
+Kleibergen-Paap rk LM statistic          Chi-sq(1)=5.29     P-val=0.0214
+
+Weak identification test
+Ho: equation is weakly identified
+Cragg-Donald Wald F statistic                                    1706.97
+Kleibergen-Paap Wald rk F statistic                                45.80
+
+Stock-Yogo weak ID test critical values for K1=1 and L1=1:
+                                   10% maximal IV size             16.38
+                                   15% maximal IV size              8.96
+                                   20% maximal IV size              6.66
+                                   25% maximal IV size              5.53
+Source: Stock-Yogo (2005).  Reproduced by permission.
+NB: Critical values are for Cragg-Donald F statistic and i.i.d. errors.
+
+Weak-instrument-robust inference
+Tests of joint significance of endogenous regressors B1 in main equation
+Ho: B1=0 and orthogonality conditions are valid
+Anderson-Rubin Wald test           F(1,75)=        9.76     P-val=0.0025
+Anderson-Rubin Wald test           Chi-sq(1)=     10.20     P-val=0.0014
+Stock-Wright LM S statistic        Chi-sq(1)=     14.22     P-val=0.0002
+
+NB: Underidentification, weak identification and weak-identification-robust
+    test statistics cluster-robust
+
+Number of clusters             N_clust  =         76
+Number of observations               N  =       5443
+Number of regressors                 K  =         19
+Number of endogenous regressors      K1 =          1
+Number of instruments                L  =         19
+Number of excluded instruments       L1 =          1
+
+IV (2SLS) estimation
+--------------------
+
+Estimates efficient for homoskedasticity only
+Statistics robust to heteroskedasticity and clustering on prov_num
+
+Number of clusters (prov_num) =     76                Number of obs =     5443
+                                                      F( 19,    75) =    39.93
+                                                      Prob > F      =   0.0000
+Total (centered) SS     =  5.70945e+11                Centered R2   =   0.0515
+Total (uncentered) SS   =  5.70945e+11                Uncentered R2 =   0.0515
+Residual SS             =  5.41546e+11                Root MSE      =    10134
+
+------------------------------------------------------------------------------
+             |               Robust
+      tot_ad | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+rec_grants~t |   83.58514   28.56075     2.93   0.005      26.6892    140.4811
+densitaabP~d |  -.3348429   .5951404    -0.56   0.575    -1.520423    .8507376
+densitaabP~2 |   .0209641   .0126659     1.66   0.102    -.0042677     .046196
+densitaabP~3 |  -.0002194      .0001    -2.19   0.031    -.0004186   -.0000202
+employment~d |   5288.501   2244.218     2.36   0.021     817.7895    9759.213
+employment~2 |  -152.0812   53.93791    -2.82   0.006     -259.531   -44.63133
+employment~3 |    1.07811   .3687324     2.92   0.005      .343557    1.812662
+potenza_cv~d |   .0037936    .000573     6.62   0.000     .0026521    .0049352
+potenza_cv~2 |  -.0000493    .000012    -4.09   0.000    -.0000733   -.0000253
+potenza_cv~3 |   5.85e-08   9.99e-08     0.59   0.560    -1.41e-07    2.58e-07
+share_indu~d |  -3350.122   2104.489    -1.59   0.116     -7542.48    842.2358
+share_indu~2 |   133.6979   51.01335     2.62   0.011     32.07407    235.3217
+share_indu~3 |  -1.156687   .3658567    -3.16   0.002    -1.885511   -.4278634
+share_agri~d |  -1630.962   1976.462    -0.83   0.412    -5568.277    2306.353
+share_agri~2 |   118.0748   45.41061     2.60   0.011     27.61227    208.5374
+share_agri~3 |   -1.21841   .3413546    -3.57   0.001    -1.898423   -.5383963
+tot_mf_dea~d |  -2977.469   13628.77    -0.22   0.828    -30127.38    24172.44
+tot_mf_dea~2 |   166.1266   377.4816     0.44   0.661    -585.8554    918.1086
+tot_mf_dea~3 |  -1.623369   2.820524    -0.58   0.567    -7.242142    3.995404
+------------------------------------------------------------------------------
+Underidentification test (Kleibergen-Paap rk LM statistic):              5.295
+                                                   Chi-sq(1) P-val =    0.0214
+------------------------------------------------------------------------------
+Weak identification test (Cragg-Donald Wald F statistic):             1706.972
+                         (Kleibergen-Paap rk Wald F statistic):         45.804
+Stock-Yogo weak ID test critical values: 10% maximal IV size             16.38
+                                         15% maximal IV size              8.96
+                                         20% maximal IV size              6.66
+                                         25% maximal IV size              5.53
+Source: Stock-Yogo (2005).  Reproduced by permission.
+NB: Critical values are for Cragg-Donald F statistic and i.i.d. errors.
+------------------------------------------------------------------------------
+Hansen J statistic (overidentification test of all instruments):         0.000
+                                                 (equation exactly identified)
+------------------------------------------------------------------------------
+Instrumented:         rec_grants_mil_post
+Included instruments: densitaabPerkm2_trend densitaabPerkm2_trend_2
+                      densitaabPerkm2_trend_3 employment_rate_trend
+                      employment_rate_trend_2 employment_rate_trend_3
+                      potenza_cv_trend potenza_cv_trend_2 potenza_cv_trend_3
+                      share_industria_trend share_industria_trend_2
+                      share_industria_trend_3 share_agricoltura_trend
+                      share_agricoltura_trend_2 share_agricoltura_trend_3
+                      tot_mf_dead_cap_trend tot_mf_dead_cap_trend_2
+                      tot_mf_dead_cap_trend_3
+Excluded instruments: thor_best_post
+Partialled-out:       _cons
+                      nb: total SS, model F and R2s are after partialling-out;
+                          any small-sample adjustments include partialled-out
+                          variables in regressor count K
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+    prov_num |        76          76           0    *|
+    reg_year |       144           1         143     |
+        year |         8           8           0     |
+     ind_num |         9           1           8    ?|
+-----------------------------------------------------+
+? = number of redundant parameters may be higher
+* = FE nested within cluster; treated as redundant for DoF computation
+(results f_rec_grants_mil_post are active now)
+
+. runiv `P' tot_ad thor_apr_post "THOR (from 1944-04-01)" "`si'" "`ai'"
+(MWFE estimator converged in 5 iterations)
+
+Stored estimation results
+-------------------------
+-------------------------------------------------------------------------------
+             |           Dependent  Number of        
+        Name | Command    variable     param.  Title 
+-------------+-----------------------------------------------------------------
+f_rec_gran~t | ivreg2    rec_grants~t      19  First-stage regression:
+             |                                 rec_grants_mil_post
+-------------------------------------------------------------------------------
+
+First-stage regressions
+-----------------------
+
+
+First-stage regression of rec_grants_mil_post:
+
+Statistics robust to heteroskedasticity and clustering on prov_num
+Number of obs =                   5443
+Number of clusters (prov_num) =     76
+------------------------------------------------------------------------------
+             |               Robust
+rec_grants~t | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+thor_apr_p~t |   .0080372   .0011955     6.72   0.000     .0056935    .0103808
+densitaabP~d |   .0005887   .0008068     0.73   0.466    -.0009929    .0021703
+densitaabP~2 |  -.0000275   .0000322    -0.86   0.392    -.0000906    .0000355
+densitaabP~3 |   2.33e-07   2.82e-07     0.83   0.409    -3.19e-07    7.84e-07
+employment~d |  -13.31903   6.312954    -2.11   0.035    -25.69503   -.9430238
+employment~2 |   .6028225   .2076869     2.90   0.004     .1956702    1.009975
+employment~3 |  -.0050582   .0016388    -3.09   0.002    -.0082709   -.0018455
+potenza_cv~d |  -4.46e-07   5.90e-07    -0.76   0.449    -1.60e-06    7.10e-07
+potenza_cv~2 |   3.21e-08   3.15e-08     1.02   0.308    -2.96e-08    9.39e-08
+potenza_cv~3 |  -2.90e-10   2.83e-10    -1.02   0.306    -8.44e-10    2.65e-10
+share_indu~d |   12.25493    5.91124     2.07   0.038     .6664563    23.84341
+share_indu~2 |  -.5746418   .2224886    -2.58   0.010    -1.010811    -.138472
+share_indu~3 |   .0048551   .0018351     2.65   0.008     .0012575    .0084526
+share_agri~d |   11.09804   4.999036     2.22   0.026     1.297858    20.89822
+share_agri~2 |  -.5246804   .1712253    -3.06   0.002    -.8603529   -.1890078
+share_agri~3 |   .0044404   .0013767     3.23   0.001     .0017414    .0071394
+tot_mf_dea~d |   81.21869   70.56854     1.15   0.250    -57.12486    219.5622
+tot_mf_dea~2 |  -2.136528   2.448745    -0.87   0.383    -6.937083    2.664027
+tot_mf_dea~3 |   .0153211   .0196957     0.78   0.437    -.0232905    .0539328
+------------------------------------------------------------------------------
+F test of excluded instruments:
+  F(  1,    75) =    45.20
+  Prob > F      =   0.0000
+Sanderson-Windmeijer multivariate F test of excluded instruments:
+  F(  1,    75) =    45.20
+  Prob > F      =   0.0000
+
+
+
+Summary results for first-stage regressions
+-------------------------------------------
+
+                                           (Underid)            (Weak id)
+Variable     | F(  1,    75)  P-val | SW Chi-sq(  1) P-val | SW F(  1,    75)
+rec_grants_m |      45.20    0.0000 |       47.27   0.0000 |       45.20
+
+NB: first-stage test statistics cluster-robust
+
+Stock-Yogo weak ID F test critical values for single endogenous regressor:
+                                   10% maximal IV size             16.38
+                                   15% maximal IV size              8.96
+                                   20% maximal IV size              6.66
+                                   25% maximal IV size              5.53
+Source: Stock-Yogo (2005).  Reproduced by permission.
+NB: Critical values are for i.i.d. errors only.
+
+Underidentification test
+Ho: matrix of reduced form coefficients has rank=K1-1 (underidentified)
+Ha: matrix has rank=K1 (identified)
+Kleibergen-Paap rk LM statistic          Chi-sq(1)=4.27     P-val=0.0387
+
+Weak identification test
+Ho: equation is weakly identified
+Cragg-Donald Wald F statistic                                    1511.31
+Kleibergen-Paap Wald rk F statistic                                45.20
+
+Stock-Yogo weak ID test critical values for K1=1 and L1=1:
+                                   10% maximal IV size             16.38
+                                   15% maximal IV size              8.96
+                                   20% maximal IV size              6.66
+                                   25% maximal IV size              5.53
+Source: Stock-Yogo (2005).  Reproduced by permission.
+NB: Critical values are for Cragg-Donald F statistic and i.i.d. errors.
+
+Weak-instrument-robust inference
+Tests of joint significance of endogenous regressors B1 in main equation
+Ho: B1=0 and orthogonality conditions are valid
+Anderson-Rubin Wald test           F(1,75)=        8.22     P-val=0.0054
+Anderson-Rubin Wald test           Chi-sq(1)=      8.60     P-val=0.0034
+Stock-Wright LM S statistic        Chi-sq(1)=      8.73     P-val=0.0031
+
+NB: Underidentification, weak identification and weak-identification-robust
+    test statistics cluster-robust
+
+Number of clusters             N_clust  =         76
+Number of observations               N  =       5443
+Number of regressors                 K  =         19
+Number of endogenous regressors      K1 =          1
+Number of instruments                L  =         19
+Number of excluded instruments       L1 =          1
+
+IV (2SLS) estimation
+--------------------
+
+Estimates efficient for homoskedasticity only
+Statistics robust to heteroskedasticity and clustering on prov_num
+
+Number of clusters (prov_num) =     76                Number of obs =     5443
+                                                      F( 19,    75) =    38.48
+                                                      Prob > F      =   0.0000
+Total (centered) SS     =  5.70945e+11                Centered R2   =   0.0519
+Total (uncentered) SS   =  5.70945e+11                Uncentered R2 =   0.0519
+Residual SS             =  5.41288e+11                Root MSE      =    10132
+
+------------------------------------------------------------------------------
+             |               Robust
+      tot_ad | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+rec_grants~t |   65.20212   22.77884     2.86   0.005     19.82434    110.5799
+densitaabP~d |  -.3208864   .5923358    -0.54   0.590     -1.50088    .8591069
+densitaabP~2 |    .020154   .0123161     1.64   0.106     -.004381     .044689
+densitaabP~3 |  -.0002123    .000097    -2.19   0.032    -.0004056   -.0000191
+employment~d |   4962.231   2140.698     2.32   0.023     697.7427    9226.719
+employment~2 |  -136.5104   49.23624    -2.77   0.007     -234.594   -38.42678
+employment~3 |   .9461246   .3283435     2.88   0.005     .2920308    1.600218
+potenza_cv~d |   .0037912   .0005682     6.67   0.000     .0026593     .004923
+potenza_cv~2 |   -.000049   .0000117    -4.19   0.000    -.0000722   -.0000257
+potenza_cv~3 |   5.57e-08   9.82e-08     0.57   0.572    -1.40e-07    2.51e-07
+share_indu~d |  -3014.467   2003.051    -1.50   0.137    -7004.749    975.8141
+share_indu~2 |   116.7897   45.55083     2.56   0.012     26.04774    207.5316
+share_indu~3 |  -1.011948   .3178606    -3.18   0.002    -1.645159   -.3787374
+share_agri~d |  -1322.653   1901.236    -0.70   0.489     -5110.11    2464.803
+share_agri~2 |   102.1507   40.93063     2.50   0.015     20.61266    183.6887
+share_agri~3 |  -1.081493   .2997091    -3.61   0.001    -1.678544   -.4844415
+tot_mf_dea~d |  -1774.454   12762.89    -0.14   0.890    -27199.44    23650.53
+tot_mf_dea~2 |   155.9426   342.1056     0.46   0.650    -525.5667    837.4519
+tot_mf_dea~3 |   -1.61242    2.54703    -0.63   0.529    -6.686364    3.461523
+------------------------------------------------------------------------------
+Underidentification test (Kleibergen-Paap rk LM statistic):              4.274
+                                                   Chi-sq(1) P-val =    0.0387
+------------------------------------------------------------------------------
+Weak identification test (Cragg-Donald Wald F statistic):             1511.312
+                         (Kleibergen-Paap rk Wald F statistic):         45.197
+Stock-Yogo weak ID test critical values: 10% maximal IV size             16.38
+                                         15% maximal IV size              8.96
+                                         20% maximal IV size              6.66
+                                         25% maximal IV size              5.53
+Source: Stock-Yogo (2005).  Reproduced by permission.
+NB: Critical values are for Cragg-Donald F statistic and i.i.d. errors.
+------------------------------------------------------------------------------
+Hansen J statistic (overidentification test of all instruments):         0.000
+                                                 (equation exactly identified)
+------------------------------------------------------------------------------
+Instrumented:         rec_grants_mil_post
+Included instruments: densitaabPerkm2_trend densitaabPerkm2_trend_2
+                      densitaabPerkm2_trend_3 employment_rate_trend
+                      employment_rate_trend_2 employment_rate_trend_3
+                      potenza_cv_trend potenza_cv_trend_2 potenza_cv_trend_3
+                      share_industria_trend share_industria_trend_2
+                      share_industria_trend_3 share_agricoltura_trend
+                      share_agricoltura_trend_2 share_agricoltura_trend_3
+                      tot_mf_dead_cap_trend tot_mf_dead_cap_trend_2
+                      tot_mf_dead_cap_trend_3
+Excluded instruments: thor_apr_post
+Partialled-out:       _cons
+                      nb: total SS, model F and R2s are after partialling-out;
+                          any small-sample adjustments include partialled-out
+                          variables in regressor count K
+------------------------------------------------------------------------------
+
+Absorbed degrees of freedom:
+-----------------------------------------------------+
+ Absorbed FE | Categories  - Redundant  = Num. Coefs |
+-------------+---------------------------------------|
+    prov_num |        76          76           0    *|
+    reg_year |       144           1         143     |
+        year |         8           8           0     |
+     ind_num |         9           1           8    ?|
+-----------------------------------------------------+
+? = number of redundant parameters may be higher
+* = FE nested within cluster; treated as redundant for DoF computation
+(results f_rec_grants_mil_post are active now)
+
+. quietly ivreghdfe tot_ad ${trends} (rec_grants_mil_post = thor_best_post) if 
+> `si', absorb(`ai') cluster(prov_num)
+
+. gen es_thor = e(sample)
+
+. quietly ivreghdfe tot_ad ${trends} (rec_grants_mil_post = tonnage_prov_best_p
+> ost) if `si', absorb(`ai') cluster(prov_num)
+
+. gen es_pkg = e(sample)
+
+. count if es_thor != es_pkg
+  0
+
+. assert r(N)==0
+
+. postclose `P'
+
+. use "$M/indep_mp_iv.dta", clear
+
+. export delimited using "$M/indep_mp_iv.csv", replace
+file D:/Giorcelli_Audit/27_independent_exposure/marshall/indep_mp_iv.csv saved
+
+. list, clean noobs
+
+           outcome                  instrument           b          se         
+>   p      N   ncl           F        fs_b       fs_se  
+    produzione_due   package tonnage_prov_best   9445.8331   3673.7882   .01217
+> 306   2244    74   36.005373   .00753981   .00125654  
+    produzione_due      THOR (from 1944-03-01)   9363.6903   3729.3412   .01425
+> 956   2244    74   34.843241   .00756229   .00128113  
+    produzione_due      THOR (from 1944-04-01)   9587.9156   3778.3272   .01329
+> 606   2244    74   33.902839   .00787168   .00135192  
+            tot_ad   package tonnage_prov_best   83.550997   28.259966   .00415
+> 777   5443    76   47.051105   .00766387   .00111728  
+            tot_ad      THOR (from 1944-03-01)   83.585137   28.560755   .00453
+> 357   5443    76   45.804125   .00769015   .00113627  
+            tot_ad      THOR (from 1944-04-01)   65.202118   22.778839   .00544
+> 702   5443    76   45.196711   .00803715    .0011955  
+
+. log close
+      name:  <unnamed>
+       log:  D:/Giorcelli_Audit/27_independent_exposure/marshall/indep_mp_iv_ma
+> in.log
+  log type:  text
+ closed on:   6 Dec 2026, 19:13:20
+-------------------------------------------------------------------------------
+
+. 
+end of do-file

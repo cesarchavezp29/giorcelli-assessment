@@ -1,0 +1,107 @@
+tons,pkg_pro_com,pkg_name,coord_pro_com,coord_name,thor_target_names,pkg_name_in_target,coord_name_in_target,same_province
+372.0,1093,Condove,1055,Caprie,CONDOVE,True,False,True
+28.0,1104,Fiano,1046,Cafasse,FIANO,True,False,True
+570.0,1307,Villar Perosa,1198,Pomaretto,VILLA PEROSA,False,False,True
+490.0,3068,Galliate,3131,Romentino,GALLIATE,True,False,True
+32.0,3112,Orta San Giulio,3076,Gozzano,ORTA,False,False,True
+190.0,4025,Borgo San Dalmazzo,4192,Roccavione,BORGO SAN DALMAZZO,True,False,True
+8.0,5077,Montemagno Monferrato,5020,Casorzo Monferrato,45 00 N 008 20 E,False,False,True
+4.0,6009,Arquata Scrivia,22035,Calliano,NOMI,False,False,False
+60.0,6017,Bistagno,6055,Cavatore,BISTAGNO,True,False,True
+6.0,6105,Montecastello,25050,Santo Stefano di Cadore,46 40 N 012 40 E,False,False,False
+160.0,6121,Ovada,6014,Belforte Monferrato,OVADA,True,False,True
+20.0,6177,Valenza,6128,Pecetto di Valenza,45 00 N 008 40 E,False,False,True
+96.0,9049,Pietra Ligure,66066,Pacentro,SULMONA,False,False,False
+457.0,9064,Vado Ligure,9010,Bergeggi,VADO LIGURE,True,False,True
+3.0,9065,Varazze,29001,Adria,45 00 N 012 00 E,False,False,False
+5.0,10004,Bogliasco,70006,Campobasso,PRATELLA,False,False,False
+482.0,12090,Lonate Pozzolo,15041,Busto Garolfo,LONATE POZZOLO,True,False,False
+774.0,12120,Sesto Calende,3043,Castelletto sopra Ticino,SESTO CALENDE,True,False,False
+54.0,13010,Appiano Gentile,13238,Veniano,APPIANO,False,False,True
+12.0,13145,Menaggio,13113,Griante,COMO,False,False,True
+354.0,14012,Campodolcino,14029,Forcola,CAMPO,False,False,True
+24.0,15118,Legnano,12098,Marnate,LEGNANO,True,False,False
+52.0,15201,San Vittore Olona,14032,Gordona,SAN VITTORE,False,False,False
+72.0,15226,Turbigo,15183,Robecchetto con Induno,TURBIGO,True,False,True
+104.0,16165,Piazzatorre,16134,Mezzoldo,46 00 N 009 40 E,False,False,True
+148.0,16170,Ponte San Pietro,16143,Mozzo,PONTE SAN PIETRO,True,False,True
+503.0,17078,Ghedi,17113,Montichiari,CHEDI,False,False,True
+10.0,17103,Manerbio,17013,Bassano Bresciano,MANERBIO,True,False,True
+72.0,17149,Pontevico,19085,Robecco d'Oglio,PONTEVICO,True,False,False
+102.0,17187,Toscolano-Maderno,17076,Gargnano,45 40 N 010 40 E,False,False,True
+24.0,18027,Candia Lomellina,18186,Zeme,CANDIA,False,False,True
+2.0,18039,Castello d'Agogna,4100,Grinzane Cavour,44 40 N 008 00 E,False,False,False
+316.0,18095,Montebello della Battaglia,18117,Ponte Nizza,MONTEBELLO,False,False,True
+436.0,18110,Pavia,18030,Carbonara al Ticino,PAVIA,True,False,True
+388.0,18156,Torre Beretti e Castellaro,18065,Frascarolo,TORRE BERETTI,False,False,True
+854.0,20005,?,20021,Curtatone,BORGOFORTE,False,False,True
+30.0,20049,?,30063,Moruzzo,PAGNACCO,False,False,False
+699.0,21012,Bronzolo,21040,Laives,BRONZOLO,True,False,True
+18.0,21061,Ortisei,21039,Laion,ORTISEI,True,False,True
+34.0,22098,Isera,77029,Tursi,COLOBARO,False,False,False
+4.0,22128,Nomi,25035,Ospitale di Cadore,46 20 N 012 20 E,False,False,False
+1774.0,22167,San Michele all'Adige,22080,?,SAN MICHELE ALL ADI,False,False,True
+397.0,23040,Isola della Scala,23016,Buttapietra,45 20 N 011 00 E,False,False,True
+90.0,23057,Pastrengo,23058,Pescantina,PASTRENGO,True,False,True
+432.0,23096,Villafranca di Verona,23060,Povegliano Veronese,VILLAFRANCA DI VERO,False,False,True
+70.0,24031,?,29008,Calto,45 00 N 011 20 E,False,False,False
+43.0,24111,Valdagno,24063,Monte di Malo,45 40 N 011 20 E,False,False,True
+12.0,25004,Arsiè,61091,Teano,FRANCOLISE,False,False,False
+80.0,25031,?,25009,?,LONGARONE,False,False,True
+4.0,25037,Perarolo di Cadore,66072,Pizzoli,ARQUATA SCRIVIA,False,False,False
+268.0,26049,Motta di Livenza,26041,Meduna di Livenza,MOTTA DI LIVENZA,True,False,True
+728.0,26058,Ponte di Piave,26028,Fontanelle,PONTE DI PIAVE,True,False,True
+64.0,27003,Campolongo Maggiore,28065,Piove di Sacco,CAMPOLUNGO,False,False,False
+7.0,27029,Portogruaro,27011,Concordia Sagittaria,PORTO GRUARO,False,False,True
+156.0,29017,Corbola,29034,Papozze,CORBOLA,True,False,True
+6.5,29023,Frassinelle Polesine,29036,Pincara,45 00 N 011 40 E,False,False,True
+100.0,29046,Taglio di Po,29044,San Martino di Venezze,TAGLIO,False,False,True
+3.0,29051,Villanova Marchesana,54056,Umbertide,SAN BIAGIO,False,False,False
+10.0,30042,Forni di Sotto,93045,Tramonti di Sopra,46 20 N 012 40 E,False,False,False
+715.0,30043,Gemona del Friuli,30131,Venzone,VENZONE,False,True,True
+339.0,30066,Osoppo,30013,Buja,OSOPPO,True,False,True
+30.0,30068,Pagnacco,60076,Supino,VILLA LATINA,False,False,False
+58.0,33046,Villanova sull'Arda,33003,Besenzone,45 00 N 010 00 E,False,False,True
+132.0,34018,Langhirano,34019,Lesignano de' Bagni,LANGHIRANO,True,False,True
+2.0,36012,Finale Emilia,13122,?,46 00 N 009 00 E,False,False,False
+108.0,37023,?,37042,Monte San Pietro,CRESPELLANO,False,False,True
+171.0,38017,Ostellato,38006,Comacchio,44 40 N 012 00 E,False,False,True
+2116.0,39012,Lugo,37045,Mordano,LUGO,True,False,False
+78.0,41001,Acqualagna,41007,Cagli,ACQUALAGNA,True,False,True
+128.0,42044,Sassoferrato,42020,Genga,SASSOFERRATO,True,False,True
+76.0,45006,Filattiera,45012,Mulazzo,FILATTIERA,True,False,True
+214.0,48015,Fiesole,48043,Sesto Fiorentino,COMPIOBBI,False,False,True
+761.0,48021,Greve in Chianti,51013,Cavriglia,SAN MICHELE,False,False,False
+954.0,49014,Portoferraio,49016,?,PORTO FERRAIO,False,False,True
+2.0,50019,Montecatini Val di Cecina,14036,Lanzada,46 20 N 010 00 E,False,False,False
+905.0,50029,Pontedera,50035,Santa Maria a Monte,PONTEDERA,True,False,True
+4.0,53003,Capalbio,98024,Corte Palasio,LODI,False,False,False
+637.0,54002,Bastia Umbra,54001,Assisi,BASTIA,False,False,True
+3.0,54013,Città di Castello,82053,Palermo,BELMONTE MEZZAGNO,False,False,False
+568.5,55006,Attigliano,56009,Bomarzo,ATTIGLIANO,True,False,False
+54.0,55007,Baschi,55018,Montecchio,LORENZO,False,False,True
+2.0,56008,Bolsena,50027,Pomarance,PONTEGINORI,False,False,False
+102.0,56010,Calcata,56025,Faleria,CALCATO,False,False,True
+771.5,56021,Civita Castellana,56017,Castel Sant'Elia,CIVITA CASTELLANA,True,False,True
+644.0,56024,Fabrica di Roma,56016,Carbognano,FABRICA DI ROMA,True,False,True
+25.0,57053,Poggio Mirteto,57044,Montopoli di Sabina,POGGIO MIRTETO,True,False,True
+6.0,58030,Ciciliano,58095,San Gregorio da Sassola,CICILIANO,True,False,True
+30.0,60042,Guarcino,60087,Vico nel Lazio,GUARCINO,True,False,True
+8.0,60065,Sant'Ambrogio sul Garigliano,75002,Alessano,GARIGLIANO,False,False,False
+69.0,61011,Camigliano,61055,Pastorano,CAMIGLIANO,True,False,True
+573.0,61075,San Felice a Cancello,63001,Acerra,CANCELLO,False,False,False
+2.0,61099,Villa Literno,56013,Capodimonte,BOLSENA,False,False,False
+264.0,62002,Amorosi,62055,Puglianello,AMOROSI,True,False,True
+21.5,63016,Cardito,61056,Piana di Monte Verna,CARDITO,True,False,False
+135.0,64101,Solofra,64062,?,SOLOFRA,True,False,True
+78.0,65013,Baronissi,65090,Pellezzano,BAROMISSI,False,False,True
+63.0,65045,Controne,65030,Castelcivita,CONTRONE,True,False,True
+86.0,65046,Contursi Terme,65101,Postiglione,CONTURSI,False,False,True
+409.5,65135,Sarno,65132,San Valentino Torio,SARNO,True,False,True
+203.0,66049,L'Aquila,57023,Concerviano,AQUILA,False,False,False
+39.0,69050,Miglianico,69090,Tollo,MIGLIANICO,True,False,True
+213.0,72033,Palo del Colle,72044,Toritto,41 00 N 016 40 E,False,False,True
+15.0,78091,Paola,59024,Sabaudia,41 20 N 013 00 E,False,False,False
+180.0,89015,Palazzolo Acreide,89004,Buscemi,PALAZZOLO ACREIDE,True,False,True
+58.0,98042,Orio Litta,98053,Senna Lodigiana,ORIO LITTA,True,False,True
+168.0,99002,Cattolica,41019,Gabicce Mare,CATTOLICA,True,False,False

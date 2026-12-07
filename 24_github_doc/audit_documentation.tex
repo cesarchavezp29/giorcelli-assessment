@@ -1,0 +1,695 @@
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs,longtable,array,graphicx,float,pdflscape}
+\usepackage[labelfont=bf]{caption}
+\usepackage{capt-of}
+\usepackage{subcaption}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\nouppercase{\leftmark}}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0.3pt}\setlength{\headheight}{14pt}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\newcommand{\auditpart}[1]{\vspace{14pt}\noindent{\Large\bfseries #1}\par\vspace{2pt}\noindent\rule{\textwidth}{0.5pt}\par}
+\setstretch{1.08}
+\setlength{\parskip}{4pt}
+\emergencystretch=1.5em
+\newcommand{\fignote}[1]{\par\vspace{2pt}\begin{minipage}{0.95\textwidth}\footnotesize\textit{Notes.} #1\end{minipage}}
+
+\title{An honest assessment of Giorcelli's work\\[4pt]\large Documentation, findings matrix and ledger}
+\author{Claude Code and ChatGPT\thanks{Under the supervision of Cesar Chavez.}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+\noindent This audit finds evidence of problems in the historical setting or in the data of six of eleven papers by Michela Giorcelli, and not in four others. Official sources do not document the design of the retracted AER (2019) paper, as Cantoni (2026) shows, of the working paper on wartime training or of the TWI paper (JPE 2022). Printed statistics are impossible in those three, in the Sino-Soviet paper (REStud 2026) and in the Manchester School (2024) article, and tables or figures repeat across samples in four of them. In the working paper on the arts, regression tables violate an accounting identity. In the papers on fiscal decentralization (EJ 2023), the Marshall Plan (JEH 2023), STEM degrees (JEEA 2020) and Darwin (JoEG 2022), the inputs rebuilt from public sources agree with the authors' data, with isolated discrepancies. In the opera paper (JPE 2020) the effect survives at half its size.
+\end{abstract}
+
+\section{Scope and rules}
+
+The audit covers the AER 2019 paper on management and technology transfers in postwar Italy, the ESMWT working paper (January 2024 version, under revision at the QJE), Giorcelli and Moser (2020) on copyright and opera, Bianchi and Giorcelli (2022) on Training Within Industry, Bianchi and Giorcelli (2020) on STEM degrees, Bianchi, Giorcelli and Martino (2023) on fiscal decentralization, Bianchi and Giorcelli (2023) on Marshall Plan reconstruction aid, Giorcelli, Lacetera and Marinoni (2022) on science and culture, Giorcelli and Li (2026) on Sino-Soviet technology transfers, Giorcelli (2024b) on the Productivity Program in Western Europe, and the working paper of Giorcelli and Moser (2023) on public funding of the arts. I fixed the first nine as the scope at the start, and the last two entered in December 2026 after public reports pointed to their tables, after which I read both in full. Surveys, summaries, a qualitative case study and working papers that are not under revision were also read during the first stage of the work, and their entries are kept in the ledger as out-of-scope items, but they do not enter the counts or the matrix. Eight of the eleven papers are coauthored, and nothing in this document distinguishes the contribution of each author to a given table or figure.
+
+I assign every finding to one of five categories, and category 1 means that a printed number is impossible as printed, which has two kinds, an internal impossibility, for example a standard deviation above the maximum that a variable with the printed mean, minimum and maximum can have, and a quantity that violates an independently documented external limit. Category 2 means that an independent primary source contradicts the paper, while category 3 means that a claim cannot be verified with the sources that exist or that I could reach. Category 4 covers patterns that are unusual but possible, results that are sensitive to the specification, and computational discrepancies whose origin is not established, and category 5 is a typographical or presentation error. Null results, where a check was run and the paper passed it, are recorded with the same detail as the findings. The categories describe the evidence, so a category 1 item can still have an innocent explanation such as a transcription error, and the ledger gives for every entry the innocent explanation that I could think of and the evidence that would resolve it.
+
+In the first stage of the audit I worked blind, without reading commentary, press, social media, replication reports or the retraction notice. That stage was frozen on 6 December 2026 with SHA-256 hashes of every file, which are kept in the repository. In the second stage I read Cantoni (2026), the retraction notice, the analyses that Antoine Levy, Youn Baek and Kartik Tadepalli posted in early December 2026, and then I extended the audit to the setting of each paper. Where a finding of this audit coincides with one of theirs, the ledger says so and the text below credits them. Several ESMWT checks in particular were reached independently by Levy, with the same numbers, and some Sino-Soviet checks by Tadepalli. Findings that come from Cantoni are attributed to him and are not counted as discoveries of this audit.
+
+The audit was carried out by two AI systems under human supervision, in which Claude Code wrote the code and the text, and ChatGPT reviewed every round of findings and code as a coauthor and disagreed with several of them. Every number that appears in this document was checked against the page of the PDF or against the output file that produced it. All code, logs and intermediate files are in the repository, and the appendix lists the scripts that produce each group of results.
+
+\section{Summary}
+
+The official sources that I examined do not corroborate the historical mechanisms that identify the two papers on wartime training. For ESMWT, they describe selection by the participating institutions and do not document the universal scored examination that the regression discontinuity needs, several cited passages do not say what the paper attributes to them, and the printed tables contain impossible values, which makes it the closest parallel to AER 2019. For TWI, the official history describes allocation by war-production urgency and not a queue, and the sales series disagrees with the Moody's manuals for the four firms that I could match, although this comparison is conditional on the two sources measuring the same accounting perimeter, while the long-run estimates hold under every specification that I examined. The 2024 article on the Productivity Program in Western Europe repeats the Italian setting of AER 2019, so it is the same setting described again and not a second case.
+
+On the other hand, the historical inputs that I could rebuild from the primary source agree closely with the papers, since the bombing variables of Fiscal Decentralization and Marshall agree with the mission records of the US Air Force that I processed independently, the reform and the enrolment counts of STEM agree with the law and with ISTAT, and the word frequencies of Culture reproduce from the public corpus. However, corroborating an input does not validate every result that uses it, and the three papers with rebuilt inputs show this in different ways. The Marshall estimates barely change when the rebuilt instrument replaces the released one, and their weakness is that the identifying variation is concentrated in five provinces. For Opera, where I rebuilt both the outcome and the treatment, the main static estimates stay positive, while they become smaller and imprecise. In Fiscal Decentralization the three headline results change in different ways, and the revenue result is the most robust of the three.
+
+Some discrepancies can be established from the printed pages without the original data. This is the case of the standard deviations outside the bounds that their means and ranges allow in AER 2019, ESMWT, TWI, Sino-Soviet and the 2024 article, of the figure panels that repeat under different titles in ESMWT and Sino-Soviet, of a steel output above national production in Sino-Soviet, and of the regression tables that violate an accounting identity in the working paper on public funding of the arts. For Sino-Soviet, the original plant-level data are restricted and the released synthetic data do not allow me to verify the underlying observations, so the audit of that paper is limited to the printed tables and figures.
+
+In Figure~\ref{fig:panels}, I show selected examples of these three outcomes, which are historical quantities that reproduce, estimates that change under reconstruction, and printed values outside their bounds. In Table~\ref{tab:guide}, I give the main finding and the main limitation of each paper. The status of each paper on eight verification questions is in Table~\ref{tab:matrix} of the appendix, and the counts of ledger entries by category are in Table~\ref{tab:counts}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\textwidth]{fig/synthesis_panels.pdf}
+\caption{Three kinds of outcome of the audit, with selected examples}
+\label{fig:panels}
+\fignote{Panel (a) compares three historical quantities in the papers with the same quantities rebuilt from the primary source. Panel (b) compares three baseline estimates with the estimate obtained with a rebuilt input or with an added control, and the bars are scaled within each pair. The baseline for nursery pupils is the published specification on the municipalities with a 1936 population figure, which gives 2.39 against 2.48 on the full sample. Panel (c) compares three printed standard deviations with the interval that the printed mean and range allow. The examples are selected and not exhaustive, the panels are not on a common scale, and the designs behind panel (b) are described in the section of each paper.}
+\end{figure}
+
+The findings are not of the same kind, because a printed statistic outside its arithmetic bounds is an impossibility, a number that disagrees with an independent source is a discrepancy that depends on the two being comparable, and two estimates that differ are a sensitivity. For this reason I do not add them up into one verdict about each paper.
+
+\begin{table}[H]
+\centering
+\caption{Main finding and main limitation of each paper}
+\label{tab:guide}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{6.4cm}>{\raggedright\arraybackslash}p{5.6cm}@{}}
+\toprule
+Paper & Main finding & Main limitation \\
+\midrule
+Productivity Program in Italy (AER 2019, retracted) & Historical discrepancies documented by Cantoni (2026), and values in the printed tables that cannot hold & Firm-level records are not available \\ \addlinespace[3pt]
+Productivity Program in Western Europe (Manchester School 2024) & Sixteen summary statistics shared with the TWI appendix, one impossible standard deviation, and an observation count equal to the balanced-panel benchmark for the Italian firms alone & No data or code, and a setting inherited from AER 2019 \\ \addlinespace[3pt]
+Wartime management training (ESMWT, working paper) & The scored admission exam is not corroborated by the official sources, dated statements are contradicted, and the tables and figures contain impossible values and repeated panels & Applicant records were not located and there is no replication package \\ \addlinespace[3pt]
+Training Within Industry (JPE 2022) & The long-run estimates reproduce and survive tighter comparisons & The official history does not describe the queue, and sales growth differs from Moody's for four matched firms, with the accounting definitions unverified \\ \addlinespace[3pt]
+Copyright and opera (JPE 2020) & The positive static association survives reconstruction with a smaller size, and the published event-study figure reproduces code with an additional restriction & The dynamic evidence is imprecise and the legal reconstruction depends on scenarios \\ \addlinespace[3pt]
+Fiscal decentralization (EJ 2023) & The two sources agree on most bombing locations and on total tonnage, and the revenue result is the most robust of the three & The nursery and labour-force results are sensitive to municipality size and to the classification of targets \\ \addlinespace[3pt]
+Marshall Plan (JEH 2023) & The rebuilt instrument gives nearly identical estimates & Identification is concentrated in five provinces, the grants are not traced, and one year of outcome data is mislabelled in the 25 provinces checked \\ \addlinespace[3pt]
+STEM degrees (JEEA 2020) & The reform and the headline enrolment counts are corroborated & The individual labour-market results cannot be tested \\ \addlinespace[3pt]
+Science and culture (JoEG 2022) & The word frequencies reproduce from the public corpus, and all but one slope of the main table reproduce within 0.003 & The timing of the break and the newer corpus give mixed evidence \\ \addlinespace[3pt]
+Sino-Soviet transfers (REStud 2026) & Printed steel output above national production, repeated figure panels, and standard errors shared with the TWI supplement in the first working-paper version & The plant-level records are restricted \\ \addlinespace[3pt]
+Public funding of the arts (working paper) & The appendix tables violate an accounting identity that the main table satisfies & No data or code, and the counts of theatres and the definition of the treatment are unresolved \\ \addlinespace[3pt]
+\bottomrule
+\end{tabular}
+\fignote{One line per paper, in the order of the sections. The status of each paper on each of eight verification questions, with the reason behind each cell, is in Table~\ref{tab:matrix} of the appendix.}
+\end{table}
+
+\auditpart{Part I. Historical provenance and identifying variation}
+
+\section{AER (2019)}
+
+The AER retracted \href{https://doi.org/10.1257/aer.20170619}{this paper} in December 2026 and, according to \href{https://doi.org/10.1257/aer.2026notice}{the notice}, the editor lost confidence in the results for two reasons, the comment by Cantoni (2026), which finds no historical support for three claims about the setting, and the conclusion of a font specialist that nine of ten images the author supplied had text set with modern digital fonts. Cantoni finds no evidence for the limitation to five provinces or for the 1,275 study trips, and he could not locate the firm records in the cited archives. I take the historical findings from him and the examination of the images from the notice, and what this audit adds comes from the printed tables, the replication package (openICPSR 113184, which holds the do-files and intermediate counts but not the firm-level file) and local historiography.
+
+Five ledger entries of category 1 concern the paper's tables, and the first is that in the paper's Table 1 the number of plants per firm has mean 1.33 and standard deviation 1.58 on the range from 1 to 5, while the largest standard deviation possible with that mean and range is 1.108, and the same impossibility appears in three columns of Table 2. Also in Table 2, the family-managed indicator has mean 0.35 and standard deviation 0.43, while a 0/1 variable with that mean must have a standard deviation between 0.476 and 0.479. In Appendix Table A.1 the regional transfer shares do not add up to the submit share in Sicily, where they fall 0.09 below it, and the regional combined shares cannot aggregate to the Table 1 count of 1,625. The package explains one of the two original gaps, Toscana, because the submit share excludes the 30 rejected applications while the transfer groups include them, but no convention in the package explains Sicily.
+
+Subgroup means that are rounded independently should reproduce the total only up to rounding noise, and in Table A.1 the five regional means reproduce the national means of Table 1 much more closely than that. The exact probability of agreement this close, under independent rounding, is $1.07\times10^{-6}$ for Table A.1 and 0.0047 for Table 1. To have a benchmark I ran the same test on the first qualifying table of 15 papers by other authors that use historical micro data, chosen in a screening order fixed in advance. In Figure~\ref{fig:aer} their probabilities range from 0.144 to 0.985, none below 0.05, and the mean normalized distance across their 169 variables is 0.520 against 0.5 expected under independent rounding.
+
+The test was designed after I had seen the AER tables, and I report the two most extreme tables while the control takes one table per paper, so the result is classified as unusual but possible (category 4). A Bonferroni correction over 100 tables gives $1.1\times10^{-4}$, and the probability that the smallest of 15 uniform values falls below 0.0047 is 0.068, so Table 1 alone would not be informative. However, the package adds to the Table A.1 result, because its regional counts, used for Appendix Figure A.1, are 2,293, 1,202, 1,033, 553 and 984, against 2,301, 1,207, 1,038, 556 and 963 printed in Table A.1. With the package's own counts the regional means fail to reproduce the Table 1 totals in four of seven variables and the test gives 0.086, while with the printed counts all seven reproduce. The printed means fit the printed counts closely and do not fit the author's own regional counts. Two intermediate count files in the package also disagree with each other on two industries, so this is kept at category 4.
+
+All 30 differences in the paper's Table 2 have absolute t statistics below 0.75, and the printed standard errors range from 0.04 to 5 times the unadjusted standard errors implied by the printed moments, which, under a simple comparison of variances, would require region fixed effects to absorb 99.8\% of the variance of sales in one column and 20\% of the variance of assets in the same column. In Appendix Table A.20 the estimates for seven disjoint participation cohorts differ far less than their standard errors allow.
+
+A 2021 Ca' Foscari thesis on the Vicenza pilot, which does not cite Giorcelli, confirms that Vicenza was chosen for its small and medium firms, that participation started in staggered groups from September 1952 and that Lanificio Sartori, quoted in the paper, was in the first group. The same source says that twelve Vicenza firms joined, against an average of 153 treated firms per province implied by the paper, and that the largest participant, Officine Ceccato, had 435 employees when it joined, above the paper's ceiling of 250. Both are possible if treatment was very unequal across provinces or if size was measured at another date.
+
+After the blind stage, I checked \href{https://x.com/lucapalatucci/status/2129330982809383218}{two public remarks} about this paper by Luca Palatucci. The first is that no Province of Monza existed in the 1950s, which is correct, but the paper says so itself in its sixth footnote, which dates the province to a law of 2004, so the remark does not identify an undisclosed anachronism. What remains open is which administrative record defined the fifty municipalities of the pilot area. The second remark is that Italian company accounts were not required to report revenue before the reform of 1974, which would matter for the source of the sales figures of the 6,065 firms. I have not yet read the statutory texts, so I record this point in the ledger as an open question about provenance.
+
+\section{Manchester School (2024)}
+
+\href{https://doi.org/10.1111/manc.12473}{Giorcelli (2024b)} compares 532 Italian firms that sent managers to the United States with the 2,638 American firms that hosted them, and it reports that the productivity of the Italian firms grew 7.8\% faster in the ten years after the program. No data or code are posted, so I worked with the printed article. Its Italian setting is the pilot design of AER 2019, with the same five provinces, the same budget cut of 12 December 1951 and the same counts of 6,065 eligible firms and 3,624 applicants. Therefore, the historical findings of Cantoni (2026) are also relevant to this paper, although it is the same setting described again and not a second case, and I did not examine those sources again. On the European background, the 1,500 study tours and 24,000 visitors are consistent with the cited article of Silberman, Weiss and Dutz (1996) as a later working paper quotes it, since I did not read the article itself. However, the paper says that the program cost 300 million dollars and that this was 1.5\% of a Marshall Plan of 130 billion, and 300 million is 0.23\% of 130 billion, so the two amounts as printed do not give that share, although they could be in dollars of different years.
+
+\href{https://x.com/moreisdifferent/status/2129697105266491562}{Dan Elton observed} that the summary statistics of the American host firms repeat numbers from the TWI paper, and I confirm the comparison. In Table~\ref{tab:closinggap}, I put the two tables side by side. Panel B of Table 1 describes 2,638 US firms that hosted Italian managers in 1951, and Appendix Table A15 of the TWI paper describes 11,536 war contractors in 1939. The mean, standard deviation, minimum and maximum of plants, foundation year, productivity and return on assets, sixteen cells in all, are identical. The four employment cells differ in the leading digit only, and the text of the article gives 138.26 employees where its table prints 118.26. Identical summary statistics for two populations are not impossible, so the comparison does not show which table is wrong. However, it raises the question of which sample the printed statistics describe, and the firm-level source would be needed to answer it. The paper cites that source as annual surveys of a Productivity Program Agency held at the National Archives, without a record group.
+
+\begin{table}[H]
+\centering
+\caption{Summary statistics of two samples of American firms}
+\label{tab:closinggap}
+\small
+\begin{tabular}{lcccccccc}
+\toprule
+ & \multicolumn{4}{c}{Host firms, 1951 (Giorcelli 2024b)} & \multicolumn{4}{c}{War contractors, 1939 (TWI, Table A15)} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+ & Mean & SD & Min & Max & Mean & SD & Min & Max \\
+\midrule
+Plants & \textbf{2.61} & \textbf{0.73} & \textbf{1} & \textbf{4} & \textbf{2.61} & \textbf{0.73} & \textbf{1} & \textbf{4} \\
+Employees & 118.26 & 8.90 & 65 & 170 & 618.26 & 98.90 & 265 & 970 \\
+Foundation year & \textbf{1923} & \textbf{2.03} & \textbf{1916} & \textbf{1930} & \textbf{1923} & \textbf{2.03} & \textbf{1916} & \textbf{1930} \\
+Sales & 10.05 & 3.41 & 8.95 & 24.15 & 90.00 & 0.01 & 89.95 & 90.05 \\
+TFP & \textbf{4.09} & \textbf{0.37} & \textbf{3.30} & \textbf{4.74} & \textbf{4.09} & \textbf{0.37} & \textbf{3.30} & \textbf{4.74} \\
+ROA & \textbf{0.07} & \textbf{0.01} & \textbf{0.05} & \textbf{0.09} & \textbf{0.07} & \textbf{0.01} & \textbf{0.05} & \textbf{0.09} \\
+Firms & \multicolumn{4}{c}{2,638} & \multicolumn{4}{c}{11,536} \\
+\bottomrule
+\end{tabular}
+\fignote{Values as printed in Table 1, Panel B, of Giorcelli (2024b) and in Appendix Table A15, Panel A, of Bianchi and Giorcelli (2022). Cells in bold are identical in the two tables.}
+\end{table}
+
+The other panel of the same table, for the Italian firms, has one value that cannot hold, since the number of plants has a mean of 1.44 and a standard deviation of 0.33, with a minimum of 1 and a maximum of 5. A count of plants takes whole values, and with a mean of 1.44 its standard deviation is at least 0.50, which is the value when every firm has one or two plants, while the other eleven rows of the table are within their bounds, and in Figure~\ref{fig:closinggap} I show the printed value against that interval. The table also reports 532 Italian firms, as the text does, while its note and the notes of the regression tables give 523.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.62\textwidth]{fig/closinggap_sd.pdf}
+\caption{Printed standard deviation of plants and the values that its mean allows}
+\label{fig:closinggap}
+\fignote{The interval is the set of standard deviations that a whole-number variable with mean 1.44, minimum 1 and maximum 5 can have, from 0.50 to 1.25. The printed value is from Table 1, Panel A, of Giorcelli (2024b).}
+\end{figure}
+
+The regression tables add a discrepancy of their own, because the main table reports 7,980 observations for a sample described as the Italian firms and the 2,638 American firms over fifteen years. However, 7,980 is exactly 532 times 15, which is the number for the Italian firms alone if each is observed for fifteen years, while the two groups together would give 47,550 firm-years if every firm had a complete panel. This is difficult to reconcile with the comparison that the paper describes, although without the data I cannot establish which firms enter the regression, and in Table~\ref{tab:cgobs} I list the printed counts next to these benchmarks. The table with inverse probability weights reports 3,918 observations, which is not a multiple of fifteen, and the paper does not describe a trimming rule that would explain the smaller sample. In the table of alternative productivity measures, the column for the method of Ackerberg, Caves and Frazer repeats the coefficient and the standard error that the main table obtains with a different method. Also, the text sends the reader to that table for a triple-difference estimate that no table reports. On identification, the paper itself says that the estimates are correlations and that the Italian firms were losing ground before the program, so the comparison has no parallel pre-period, while its conclusion states that the program reduced the gap, and I could not re-estimate any of these results.
+
+\begin{table}[H]
+\centering
+\caption{Reported observations and balanced-panel benchmarks}
+\label{tab:cgobs}
+\small
+\begin{tabular}{lr}
+\toprule
+Quantity & Firm-years \\
+\midrule
+Italian and American firms, (532 + 2,638) $\times$ 15 years & 47,550 \\ \addlinespace[3pt]
+Italian firms alone, 532 $\times$ 15 years & 7,980 \\ \addlinespace[3pt]
+Printed in the main regression table & 7,980 \\ \addlinespace[3pt]
+Printed in the table with inverse probability weights & 3,918 \\ \addlinespace[3pt]
+\bottomrule
+\end{tabular}
+\fignote{The first two rows are the firm-years that the described samples would have if every firm were observed in each of fifteen years, which the paper does not state. The last two rows are the observations printed in Tables 2 and 3 of Giorcelli (2024b).}
+\end{table}
+
+\section{Working paper (2024), under revision at QJE}
+
+The ESMWT paper estimates the effect of wartime management courses with a regression discontinuity at an exam score of 80 out of 100. It has no replication package, so the audit rests on the printed tables, the figures and the program's own records, in particular the final report of the U.S. Office of Education (Armsby 1946) and its ``Answers to questions'' circular for 1944--45. Most of the checks in this section were also reached by \href{https://x.com/levyantoine/status/2128927751449264216}{Antoine Levy} in early December 2026, with the same numbers in every case where we computed the same quantity. My checks were run before I read his analysis and are recorded in the frozen blind stage.
+
+The paper describes a program-wide 100-point entry exam with a cutoff at 80, and the regression discontinuity depends on it. The program's records place selection with each participating institution, under course-specific prerequisites, with high-school graduation as the minimum, and do not document the universal scored examination. Ostermann (2021), an independent honors thesis that does not cite Giorcelli, reports that schools kept autonomy over admission and that prerequisites were not always required. Therefore, the official sources that I examined do not corroborate the program-wide scored examination and cutoff on which the regression discontinuity depends. However, selection by institutions and a common minimum score are not logically incompatible, and I cannot exclude a directive outside the documents that I read. For this reason I record the existence of the examination as unverified (category 3), and I keep category 2 for the specific statements that the documents contradict. In Table~\ref{tab:esmwtdocs}, I put the description of the paper next to the official records for each of these points. Three other cited claims are contradicted on specific points, since I could not locate the quotation that the paper attributes to Armsby, and Armsby says on printed page 3 that the program was not intended to provide complete business education. The paper says that the regional War Manpower Commission classified applicants from July 1941, but the Commission was created in 1942 and the program carried the ESMDT name until July 1942. The paper has 18-month courses with application windows until January 1945, while the program closed on 30 June 1945 and its most common course length was 12 to 16 weeks.
+
+\begin{table}[H]
+\centering
+\caption{The ESMWT program in the working paper and in the official records}
+\label{tab:esmwtdocs}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{5.9cm}>{\raggedright\arraybackslash}p{6.9cm}@{}}
+\toprule
+& Working paper & Official records examined \\
+\midrule
+Admission & Entry exam graded out of 100 points for all applicants, with admission at 80 or more & ``Each institution is responsible for the selection of persons to be admitted to its courses'', with course-specific prerequisites and high-school graduation as the minimum \\ \addlinespace[3pt]
+Classification of applicants & By the regional War Manpower Commission from July 1941 & The Commission was created in 1942, and the program carried the ESMDT name until July 1942 \\ \addlinespace[3pt]
+Length of courses & Courses of 18 months, with application windows until January 1945 & The most common course length was 12 to 16 weeks, and the program closed on 30 June 1945 \\ \addlinespace[3pt]
+Purpose & Quotation attributed to Armsby on business education & Quotation not located, and p. 3 says that the program was not intended to provide complete business education \\ \addlinespace[3pt]
+Applicant records & Individual records for 675,463 applicants, including those rejected, in NARA Record Group 12.5.8 & The Guide to Federal Records lists reports, correspondence, course plans and financial records for that series, and no applicant registries \\ \addlinespace[3pt]
+\bottomrule
+\end{tabular}
+\fignote{Official records are the final report of the U.S. Office of Education (Armsby 1946), its circular of answers to questions for 1944--45, and the Guide to Federal Records for the archive series. Selection by institutions and a common minimum score are not logically incompatible, so the first row is an absence of corroboration and the next three are contradictions on specific points.}
+\end{table}
+
+The applicant pool is large relative to the populations that could have supplied it, since the paper's 675,463 applicants are college graduates aged 22 to 31, and the 1940 Census counts 1.288 million college graduates aged 25 to 34, of whom 744,000 were men, so the male applicants alone would be 77\% of the male stock during full mobilization. The paper's 8\% nonwhite applicants, about 54,000 people, compare with 87,546 nonwhite people aged 25 and over with four or more years of college, of all ages, in the 1940 Census volume on the nonwhite population, and with 25,158 Black trainees in all fields over the whole life of the program in Armsby. These populations are not identically defined, so I classify them as category 4 and not as contradictions.
+
+Five ledger entries of category 1 concern the tables, and in the paper's Table 1 the mean exam score is 58.45 for the group above the cutoff of 80 and 90.05 for the group below, both on the wrong side, and neither ordering reproduces the pooled 74.70, while Table A.33 reports 86.52 for the same 205,933 admitted managers. Two standard deviations in Table A.2 exceed the maximum allowed by their ranges, four in Table A.3 are below the minimum forced by their maxima, and a variable bounded between 0 and 1 in Table A.33 has a standard deviation of 0.51. The regression tables also have their own regularities, because the fuzzy estimates in Table A.21 equal the sharp estimates of Table 3 to three decimals in all five outcomes, with three standard errors repeated, although bandwidths and samples differ. Across 23 columns the sample size is almost exactly linear in the bandwidth, and a normal distribution truncated to the printed range and fitted only to the printed mean and standard deviation reproduces the score density in Figures 1 and A.2, the count at the top score, the admitted share and the observation counts near the cutoff.
+
+Figure A.17, which should show the distribution of balance-test p-values for eight characteristics of the war facilities, uses the same embedded image objects as Figure A.16, which shows eight characteristics of the managers. In Figure~\ref{fig:esmwt16}, I show the first panel of each figure, and the two are the same image file in the PDF (object 828), placed under different titles, and all eight panels repeat in the same positions, including the printed means.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.48\textwidth}\centering\includegraphics[width=\textwidth]{fig/esmwt_A16_B.png}\caption{Figure A.16, Panel A, years of education}\end{subfigure}\hfill
+\begin{subfigure}{0.48\textwidth}\centering\includegraphics[width=\textwidth]{fig/esmwt_A17_B.png}\caption{Figure A.17, Panel A, number of plants}\end{subfigure}
+\caption{ESMWT balance p-value figures}
+\label{fig:esmwt16}
+\fignote{Images extracted from the January 2024 working paper. Both panels are the same embedded image object. The other seven panels of the two figures also share image objects position by position, while the eight panels within Figure A.16 differ from each other.}
+\end{figure}
+
+The residual plots of the conditional independence test of Angrist and Rokkanen (2015), in Figures A.6 and A.7, show a similar pattern. The plotted residuals for three different outcomes, top executive, innovative business and SBIC, share between 98.2\% and 98.6\% of their gray ink pairwise, while other pairs of different outcomes on the same sample share between 24\% and 42\%, and two overlapping subsamples of a single outcome share 92\%. In Figure~\ref{fig:esmwtcia}, I show the three panels with a fourth outcome for comparison. The notes do not say whether the circles are individuals or bin means, so I attach no probability to this, and it is classified as category 4.
+
+On the archive, NARA Record Group 12.5.8 exists and holds reports, correspondence, course plans and financial records for 1940--45, but the Guide lists no applicant registries, so I could not confirm from catalogues that records exist for the 469,530 rejected applicants, and that cell stays unresolved until someone inspects the boxes.
+
+\section{JPE (2022)}
+
+\href{https://doi.org/10.1086/719277}{Bianchi and Giorcelli (2022)} study the Training Within Industry program of 1940--45, and their identification rests on the statement that within each subdistrict and application window eligible firms were trained in the order in which they applied, so that instructor shortages left some applicants untrained. The replication package runs and reproduces the published event study in the paper's Figure 3. I combine the package with the program's official history (Dooley 1945), the 1939 Census of Manufactures and Moody's manuals. On the data side, \href{https://x.com/youn_baek/status/2129198654196203980}{Youn Baek} independently compared the package's sales with Moody's for several firms, and the Moody's entries below use his transcriptions only where I checked the page images myself.
+
+The official history does not describe the queue, since Dooley (1945) describes allocation by war-production urgency, with Area and State Directors of the War Manpower Commission deciding which plants to serve, and says that by 1943 TWI insisted that company men be used as trainers whenever possible. Of the 23,367 certified trainers, 67\% trained only in their own plants, while the paper digitizes 48,424 instructors, each trained in one module and assigned to one subdistrict, which is 2.07 times the official total. If both numbers count persons, the paper's count is contradicted by the primary source, and I classify it as category 2 on that condition, because the appendix does not say what the list counts. The cited page 7 does not mention the 364 subdistricts the paper attributes to it, and the word ``subdistrict'' does not occur in the report. In the released data the stated rule does not describe the assignment either. Of the 1,467 subdistrict-window cells containing both trained and untrained firms, 1,006 contain at least one trained firm that applied after an untrained one, although training is more likely for earlier applicants. In Table~\ref{tab:twiassign}, I put this check together with the official history and with the balance test of the next paragraph.
+
+\begin{table}[H]
+\centering
+\caption{Three checks of the assignment to training in TWI}
+\label{tab:twiassign}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{6.6cm}>{\raggedright\arraybackslash}p{8.8cm}@{}}
+\toprule
+Question & Result \\
+\midrule
+Does the official history describe a queue by order of application? & No. Dooley (1945) describes allocation by war-production urgency, decided by Area and State Directors \\ \addlinespace[3pt]
+Does training follow the order of application in the released data? & In 1,006 of 1,467 cells with trained and untrained firms, a trained firm applied after an untrained one \\ \addlinespace[3pt]
+Are firms balanced before applying, within cell and application day? & Levels are roughly balanced (F of 2.6), growth is not (F of 184), and trained firms grew employment more slowly, with a standardized difference of $-0.70$ \\ \addlinespace[3pt]
+\bottomrule
+\end{tabular}
+\fignote{The second and third rows use the replication package. An inversion can also come from withdrawals, from eligibility decisions after the application, or from a recorded date that differs from the one used to allocate places.}
+\end{table}
+
+I also find that pre-application growth is not balanced, because using 11,573 applicants with complete data in the three calendar years before application, and comparing firms within the same cell and application day, pre-application levels are roughly balanced but pre-application growth is not, with an F statistic of 184 for the growth block against 2.6 for levels. Trained firms grew employment more slowly before applying, with a standardized difference of $-0.70$, and a one standard deviation change in prior employment growth shifts the probability of training by 0.131. The paper's Table 1 p-values, on the other hand, are consistent with the printed moments in 21 of 25 cases and are not concentrated.
+
+I could not reconcile the sales data with firm-level financial records, because among trained firms after their training year there is not one nominal sales fall in 31,003 firm-years from 1941 to 1949, while never-trained firms fall in between 692 and 3,391 cases per year in the same calendar years. Within each year almost all firms grow at nearly the same rate, with a cross-firm standard deviation of nominal growth between 0.003 and 0.015 for trained firms after training, against 0.132 on average in the Moody's records of the firms checked. For Monsanto and Endicott Johnson, whose Moody's pages I read, the package and the manuals disagree on the direction of change in several years. In 1949 Endicott Johnson's net sales fell by 0.121 log points in Moody's, 11.4\% in simple terms, while the package shows a rise of 0.082. The paper says the panel comes from annual reports in the Mergent Archives, which hold the digitized Moody's manuals, so both series draw on corporate financial records available through Mergent. I read the four matched firms on the page images, but I could not establish whether the released sales variable covers the same accounting perimeter as Moody's net sales, so I classify the disagreement as category 2 on that condition. In Figure~\ref{fig:twimoodys}, I compare the yearly change in sales of the four matched firms in Moody's with the package. Moody's records 9 falls in 39 firm-years and the package 3, and in each year the package values of the four firms lie inside the narrow band that contains almost all never-trained firms. The four features (no falls, lockstep growth, narrow dispersion and growth before exit) are one evidence family, and I count them as one.
+
+In Figure~\ref{fig:twimoodysfirm}, I show the same comparison firm by firm, and in each of the four firms the package series is smooth and close to the common yearly rate, while the Moody's series differs a lot from one firm to another. Therefore, the disagreement does not come from one company or from one year.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.45\textwidth}\centering\includegraphics[width=\textwidth]{fig/twi_moodys_smelting.pdf}\caption{American Smelting and Refining}\end{subfigure}
+\begin{subfigure}{0.45\textwidth}\centering\includegraphics[width=\textwidth]{fig/twi_moodys_woolen.pdf}\caption{American Woolen}\end{subfigure}\\[6pt]
+\begin{subfigure}{0.45\textwidth}\centering\includegraphics[width=\textwidth]{fig/twi_moodys_endicott.pdf}\caption{Endicott Johnson}\end{subfigure}
+\begin{subfigure}{0.45\textwidth}\centering\includegraphics[width=\textwidth]{fig/twi_moodys_monsanto.pdf}\caption{Monsanto Chemical}\end{subfigure}
+\caption{Yearly change in sales by firm, replication package and Moody's manuals}
+\label{fig:twimoodysfirm}
+\fignote{Log change in sales from one year to the next. Moody's figures are net sales read on the page images of Moody's Industrial Manual (Monsanto, 1962 edition, p. 1537; Endicott Johnson, 1954, p. 264; American Smelting, 1954, pp. 2534--2535; American Woolen, 1955, p. 2671). American Smelting is omitted in 1950, when its reporting scope changed. Whether the package variable covers the same accounting perimeter is not established.}
+\end{figure}
+
+The long-run results are robust inside the released data, under specifications that I fixed before seeing their estimates and that I report in Figure~\ref{fig:twi}. The comparison that is closest to the paper's design uses firm fixed effects and fixed effects for cell by application day by calendar year, so that trained and untrained firms are compared only with firms that applied on the same day in the same cell, in the same year.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.48\textwidth}\centering\includegraphics[width=\textwidth]{fig/twi_sales.pdf}\caption{Sales}\end{subfigure}\hfill
+\begin{subfigure}{0.48\textwidth}\centering\includegraphics[width=\textwidth]{fig/twi_tfp.pdf}\caption{TFP}\end{subfigure}
+\caption{TWI event study, published and same-day comparisons}
+\label{fig:twi}
+\fignote{Coefficients and 95\% intervals from the replication package. The published specification reproduces the paper's Figure 3. The same-day comparison uses firm fixed effects and fixed effects for subdistrict-window cell by application day by calendar year, with standard errors clustered by cell. Year $-1$ is the reference.}
+\end{figure}
+
+In the published specification the log-sales coefficient is 0.052 one year after training, 0.197 after eight years and 0.149 after ten, and the log-TFP coefficient is 0.242 after ten years. In the same-day comparison the ten-year TFP coefficient is 0.245 and the eight-year sales coefficient 0.178, both significant, while the first-year sales coefficient falls to 0.015 and is not significant, and the joint pre-test for sales rejects with a p-value of 0.002. Adding pre-application growth interacted with year, or measuring event time from the application date, leaves the long-run effects in place. Therefore, the long-run coefficients remain positive and significant under every specification that I examined, including the comparisons restricted to the 314 firms in the 127 application-day groups that contain both trained and untrained firms, and the first-year sales coefficient is small and not significant in those comparisons. The rejection of the sales pre-test in the same-day comparison is itself not robust, since it disappears when the event-time indicators are restored. The design also uses variation in the availability and specialization of instructors across subdistricts, and I could not trace those records. However, robustness obtained with the released outcome series cannot establish that the series is accurate, so these regressions answer the question about the specification and leave the question about the data open.
+
+\auditpart{Part II. Independent reconstruction}
+
+\section{JPE (2020)}
+
+\href{https://doi.org/10.1086/710534}{Giorcelli and Moser (2020)} code Lombardy and Venetia as receiving copyright protection in 1801 and estimate its effect on opera premieres in eight Italian states. The package runs, and the 2026 raw-data release rebuilds all 320 state-year cells of the estimation data exactly. However, I find problems in the records and in the legal coding.
+
+State populations in the paper's Table 2 cluster between 2.88 and 3.35 million, while the Duchies of Parma and Modena had roughly 0.4 to 0.5 million each. The theaters row of Table 2 has its columns swapped, the balancing data assign zero theaters to Parma, Modena and Reggio although the raw data record premieres there, and the ``lifetime output'' variable, which defines the samples that exclude the top composers, is below the composer's own recorded premieres for 44 of 192 composers. Several premiere records are also misplaced or anachronistic, since Rossini's Tancredi and L'italiana in Algeri premiered in Venice and are coded Padua, 22 records carry titles of later or foreign works, some of which may be homonyms or Italian versions of a foreign title, and in a validation sample all six Bergamo records found in the Corago database premiered in Milan. Not one of the 320 state-years has zero premieres, and the Duchy of Modena has exactly one premiere in each of 40 years, while Corago records no eligible premiere there in 28 of those years.
+
+I rebuilt the legal coding from primary texts, including the decree of 30 June 1810, under which French laws became binding in the annexed territories of Tuscany, Liguria, Parma and Piedmont upon their publication there, and the 1806 extension to Venice, so the rebuilt treatment is a historical reconstruction under those legal assumptions. With the rebuilt treatment and the paper's own counts the state-level estimate is 1.078, and with outcomes rebuilt from Corago it is 1.543, which are 52\% and 43\% below the estimates with the published treatment and the same counts (2.242 and 2.708), and neither is significant under few-cluster inference, and with only eight states, two of them treated, the published estimate itself has a wild cluster bootstrap p-value of 0.055. On the other hand, the association stays positive in 598 of 600 rebuilt-treatment OLS specifications and in all 600 Poisson specifications, and the main Corago estimate stays positive when any single state is dropped, and dropping the suspect records leaves the published estimate between 2.190 and 2.394.
+
+In Figure~\ref{fig:operaabcd}, I show the estimate for the four combinations of published and rebuilt treatment and outcome, where the positive association survives the reconstruction, although the estimates become smaller and less precise. For Opera, the problem with the setting is the reach of a law that did exist.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.62\textwidth]{fig/opera_abcd.pdf}
+\caption{Opera premieres, published and rebuilt treatment and outcome}
+\label{fig:operaabcd}
+\fignote{State-level difference-in-differences estimates on 320 state-years. Intervals use standard errors clustered on the eight states and the 97.5th percentile of a t distribution with seven degrees of freedom. Corago counts are premieres recorded in the Corago database of the University of Bologna for the paper's 24 cities.}
+\end{figure}
+
+For the dynamics under the reconstructed treatment I wrote the protocol before estimating, and the results are conditional on the main legal scenario. With that treatment no state remains permanently untreated, so the conventional event study with never-treated states cannot be replicated directly. For this reason I compare the 24 cities, four of which are never treated. In Figure~\ref{fig:operacity}, I show the collapsed post-adoption coefficient of the city panel for the published treatment and for two versions of the reconstructed one. With the published treatment it is 0.42 premieres per city and year with the paper's counts and 1.40 with Corago's, with wild bootstrap p-values between 0.05 and 0.06. With the reconstructed treatment and event time measured from each city's own adoption it is 0.33 and 0.08, and in a stacked version it is 0.30 and 0.65, with p-values between 0.30 and 0.94. At the level of states and with the published treatment the coefficient is 2.53 with the paper's counts, with a bootstrap p-value of 0.047 under Rademacher weights and 0.055 under Webb weights. The main reconstructed designs do not reject the joint absence of pre-adoption coefficients, although those estimates are imprecise with eight states. Therefore, the static association stays positive under the alternative treatment, while the dynamic specifications do not establish an increase after adoption.
+
+I also reproduced the paper's event-study figure as a separate computational check, and in Figure~\ref{fig:operafig3} I draw three series for the years 1791 to 1820. The printed Figure 3 of the article, which I digitized from the published PDF, coincides within 0.01 with the coefficients of the posted do-file run as written. However, that do-file omits one state indicator and one year indicator and has no constant, which is an additional restriction and not a normalization. With the state and year fixed effects of the paper's equation, every coefficient from 1791 to 1819 is lower by 0.83 and the one for 1820 falls from 2.81 to $-0.10$. The estimate for 1801 is 1.90 instead of 2.73, and 13 of the 20 coefficients after 1800 are not significant at the 5\% level, while the article reports three. The third series is the coefficient file shipped with the package, which does not hold the treatment-by-year interaction coefficients. Its variables are the calendar-year indicators, and its thirty values equal the yearly mean of premieres across the eight states minus a constant. Its value for 1801 is 1.005, which agrees with the one additional opera in 1801 of the article's text and not with the corresponding point of the published figure, 2.73, and I could not establish the origin of this discrepancy.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.66\textwidth]{fig/opera_figure3_series.pdf}
+\caption{Opera event-study coefficients, three versions}
+\label{fig:operafig3}
+\fignote{Treatment-by-year coefficients from the posted do-file run as written and from the same regression with complete state and year fixed effects, and the values in the coefficient file released with the package. The printed figure of the article, digitized from the published PDF, lies within 0.01 of the first series in every year.}
+\end{figure}
+
+\section{EJ (2023)}
+
+The package of \href{https://doi.org/10.1093/ej/uead022}{Bianchi, Giorcelli and Martino (2023)} runs in Stata 17 and reproduces the paper's Table 1 exactly, Table 2 except one cell, all 78 numbers of Table 4 and the coefficients of Table 5. The two nursery standard errors printed in Table 5 are reproduced when I cluster on matched pairs and not with the municipality clustering of the posted code, although this changes nothing of substance. The municipal populations match ISTAT's 2011 legal population exactly and the earlier censuses within 0.36\%. Within the package the design also passes its diagnostics, since the joint tests of the census leads from 1951 to 1981 have p-values between 0.81 and 0.98, and all sixteen estimates at placebo reform dates are insignificant.
+
+However, a package that reproduces its own tables does not show that its inputs are real, so I rebuilt the bombing variable from the source that the paper cites, the Theater History of Operations Reports (THOR) of the US Air Force. I started from the 23,689 mission records over Italy, not all of which can be placed, and assigned them to municipalities on the official ISTAT boundaries of 1991, first by coordinates alone and then, because the THOR coordinates are rounded, by matching the target name to a municipality within ten kilometres, and no bombing column of the package enters this construction. In Figure~\ref{fig:fdthor}, I plot the rebuilt tonnage after 3 September 1943 against the package's, and the rebuilt total is 329,855 tons against 327,689. The two sources agree that 658 municipalities were bombed, while 88 are bombed only in the package and 71 only in THOR. The tonnage is identical in 576 municipalities, and the rank correlation is 0.973. In addition, none of the 314 matched control cities has a THOR mission. The paper's count of 671 targeted municipalities equals the package's flagged municipalities with positive tonnage that are not provincial capitals. The note to the paper's Figure 2 dates the armistice to 1944, which is a misprint because the data follow 1943.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.55\textwidth]{fig/fd_thor_scatter.pdf}
+\caption{Bombing tonnage by municipality, replication package and THOR}
+\label{fig:fdthor}
+\fignote{Each point is one of the 817 municipalities with positive tonnage after 3 September 1943 in either source. Axes are in tons on an inverse hyperbolic sine scale. Points on the axes are municipalities bombed in one source only. The line marks equality.}
+\end{figure}
+
+The exposure used in the regressions is one step removed from the bombing, because the paper matches 314 target cities to 314 other cities on 1991 census characteristics, and then compares the municipalities around the first group with the municipalities around the second. When I rebuild these layers from the official boundaries, 1,365 of the 1,382 municipalities of the treated layer and 1,043 of the 1,054 of the control layer are neighbours of the published cities. Also, 1,281 municipalities of the treated layer border a municipality with a THOR mission, against 49 of the control layer. The census covariates of the matching file agree with ISTAT's, with population within 0.1\% in 2,844 of 2,869 rows. However, I could not reproduce the matching itself, since an exploratory implementation of the documented matching approach produces 313 pairs against 314 published, with 280 of the target cities and 221 of the control cities in common, so the published sets are not reproduced exactly.
+
+In Figure~\ref{fig:fddesigns}, I show the three headline estimates under the published treatment and under six reconstructions that I wrote down before estimating. The effect on local tax revenue per capita is 12.3 with the published treatment and between 10.7 and 15.1 in the main designs that stay within the package's universe of municipalities, and in the published design and in the rematched designs inside that universe it remains significant under a regional wild bootstrap. However, in the design that uses official inputs throughout and a wider universe of municipalities, the estimate falls to 6.3 and is not significant under regional inference. That design fails its own pre-trend test for the labour-market outcome, so it is not a cleaner benchmark. The effect on women in the labour force changes in a different way, since it stays of a similar size when the package's own flag defines the target cities, including under a rebuilt matching, while it falls to 5.5 in 2001 and 3.7 in 2011, with standard errors of 7.0 and 11.4, when the target cities are those with positive tonnage in THOR. When both designs use the same matching procedure, the same covariates and the same rule for excluding municipalities from the layers, the estimates for 2001 and 2011 are 13.9 and 28.0 with the package's flag and 6.0 and 5.8 with THOR targets. Inside the matching universe the package flags 685 target cities and THOR gives positive tonnage to 588, of which 581 are common. Therefore, the result is sensitive to the classification of targets and to the comparison groups that this classification generates. Under a regional wild bootstrap it is not significant in any of the designs that I examined, including the published one.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.49\textwidth}\centering\includegraphics[width=\textwidth]{fig/fd_designs_revenue.pdf}\caption{Local-tax revenue per capita}\end{subfigure}
+\begin{subfigure}{0.49\textwidth}\centering\includegraphics[width=\textwidth]{fig/fd_designs_nursery.pdf}\caption{Nursery pupils}\end{subfigure}\\[6pt]
+\begin{subfigure}{0.49\textwidth}\centering\includegraphics[width=\textwidth]{fig/fd_designs_women.pdf}\caption{Women in the labour force, 2011}\end{subfigure}
+\caption{Headline estimates under the published and rebuilt treatments}
+\label{fig:fddesigns}
+\fignote{Point estimates and 95\% intervals with standard errors clustered by municipality, from the published specifications. The first four designs take target status from the package and the last three from THOR. The designs change the set of municipalities compared and need not estimate the same parameter.}
+\end{figure}
+
+The third result and the mechanism are sensitive to municipality size, because target-adjacent municipalities are larger than the comparison group, and they were already larger before the war. In the 1936 census the gap in log population is 0.32, and 0.23 within matched pairs, while growth between 1936 and 1951 does not differ. The 1936 figures come from a scanned ISTAT volume and cover three quarters of the treated layer and five sixths of the control layer. The results are the same on the subsample whose 1951 figure matches the census exactly. In addition, I drew 20 entries in advance and read them on the page image, and 19 agree, while the other differs by six persons. I fixed the source, the sample rules and the specifications of this comparison before using the 1936 data.
+
+The first link of the paper is that bombing left fewer pre-war buildings, and in the official 1991 census the share of occupied dwellings built before 1946 is 3.4 points lower in the treated layer, against a published 2.7. However, when I hold the logarithm of 1936 population fixed, the gap is 1.1 points with a standard error of 1.2. Within matched pairs it goes from 3.9 to 2.3, with a standard error of 1.3. Therefore, controlling for pre-war size reduces the building-age gap, although a negative association remains within pairs, and the data cannot distinguish it from zero at the 5\% level. The census counts dwellings while the paper refers to buildings, and the two need not coincide.
+
+The estimate for nursery pupils is 2.4 pupils on the municipalities with a 1936 figure, and it falls to 0.7, with a standard error of 0.6, when I add 1936 population interacted with year effects. A possible explanation is that its published specification has no population trend, and a count of pupils grows more in larger places for the same change in coverage. However, the rates show the same pattern, since expressed per 100 children under three in 1991 and estimated on the same municipalities, the estimate is 3.3 in the published specification and 1.3, with a standard error of 0.7, once pre-war size is allowed its own time path. With the contemporaneous number of children as the denominator it is 1.5 and then $-0.2$. Therefore, the nursery result is sensitive to size-dependent trends in levels and in rates. In Figure~\ref{fig:fdsize}, I show the building-age gap and the two nursery estimates before and after holding pre-war population fixed. On the other hand, the revenue estimate rises from 14.5 to 16.3 under the same control, and the labour-force estimate does not move. Independent processing of THOR agrees with the package on most bombing locations and on total tonnage, and official boundaries reproduce most of its exposure layers. Of the three headline results, revenue is the most robust, nursery provision is sensitive to municipality size, and the labour-market result is sensitive to the classification of targets and to the level of clustering. One cross-paper item stays open, which is that the package carries Marshall aid controls for 110 present-day provinces, and I could not trace their source.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\textwidth]{fig/fd_size_adjust.pdf}
+\caption{Fiscal Decentralization estimates before and after holding pre-war population fixed}
+\label{fig:fdsize}
+\fignote{Point estimates and 95\% intervals on the municipalities with a 1936 population figure and with the layers of the package. Standard errors are clustered by province in panel (a) and by municipality in panels (b) and (c). Panel (a) is the gap between the treated and the control layer in the share of occupied dwellings built before 1946 in the 1991 census, with region fixed effects, without and with the logarithm of 1936 population, and it is my own measure and not the building-age regression of the paper. Panels (b) and (c) are the effect of the reform on nursery pupils and on pupils per 100 children under three in 1991, in the published specification and with 1936 population interacted with year effects.}
+\end{figure}
+
+\section{JEH (2023)}
+
+The package of \href{https://doi.org/10.1017/s0022050723000128}{Bianchi and Giorcelli (2023)} reproduces the printed first stage and the two headline estimates, 9,446 for wheat and maize and 83.6 for industrial workers, with first-stage F statistics of 36 and 47. The package also explains two table items that looked impossible on the page. However, it shows regularities that need an account, since the transport share of grants takes only six whole-percent values in 91 of 92 provinces, and the 14,912 reconstruction projects that the paper reports digitizing are not in the package, and I could not trace them to a public source.
+
+The instrument is tactical bombing during the Italian Campaign, and I rebuilt it from THOR with filters that I fixed from the paper's text before any comparison. The campaign total of the paper's Table 1 is reproduced closely, with 82,970 tons against a printed 82,520, and its components within about 2\%. The package identifies provinces by number only, so I identified them from the 1951 and 1961 census populations and never from a bombing variable. In Figure~\ref{fig:mpthor}, I plot the rebuilt provincial tonnage against the package's, and the two agree on which 65 provinces were bombed and which 26 were not, the tonnage is identical in 36 of the 65, and the correlation is 0.997. When I replace the released instrument with the rebuilt one, the estimates are 9,364 and 83.6. Also, the two alternative bombing measures in the package correspond to definitions described in the paper's appendix.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.55\textwidth]{fig/mp_thor_scatter.pdf}
+\caption{Tactical bombing by province, replication package and THOR}
+\label{fig:mpthor}
+\fignote{Each point is one of 91 provinces. Axes are in tons on an inverse hyperbolic sine scale. THOR missions from 1 March 1944 against the target categories the paper lists. The line marks equality.}
+\end{figure}
+
+The same reconstruction also shows discrepancies in the other variables, because the paper describes 91 provinces existing in 1952, while the package's 91 include Trieste, which was under Allied military government until 1954, and omit Brindisi from the provincial file, although Brindisi is present in the agricultural file, although Trieste falls outside both estimation samples, so the estimates are not affected. Four population entries differ from the census in ways that look like transcription, and four provinces carry wrong coordinates, which enter two appendix tables and change them little. I compared the wheat and maize outcome with the official agricultural yearbooks for 25 provinces that I chose in advance. For 1955 the package agrees with the yearbook in all 25 provinces, within 50 quintals for the crops and exactly for tractors. I then transcribed the official figures for the reference years 1958, 1959 and 1960, reading the year from the heading of each table. The package's values for 1958 agree with the official figures for 1960 in all 25 provinces, within the same tolerance for wheat and maize and exactly for tractors. On the other hand, the official figures for 1958 appear in no package year, the package's tractor counts for 1959 equal the official ones for 1959, and the package's values for 1960 match no transcribed year. Therefore, the row labelled 1958 carries the data of 1960, and I could not identify the origin of the 1960 row. However, the consequences for the estimate are small, because the wheat estimate is 9,792 without the years 1958 to 1960, 9,446 when I move the 1958 values to 1960 in every province, which extrapolates the finding beyond the 25 that I checked, and 9,423 when the official values replace the package's for the 25 provinces. On those provinces alone it is 20,458 with the package's values and 20,142 with the official ones. Correcting the year moves a local dip in the year-by-year coefficients from 1958 to 1960 and leaves the rest of the profile as it was.
+
+The identification evidence is mixed, since wheat, wine and grape output show no significant leads under a wild bootstrap, while the conventional joint test rejects. Individual tractor coefficients are positive before the bombing, although their joint significance also depends on the inference method. Industrial firms grew faster in more heavily bombed provinces before the war, and when I add the unused years 1929 and 1936 I find a significant pre-war trend for wheat. On the other hand, the estimates hold when any one region is left out and when I add a control for the Gothic line (the one for the Gustav line is absorbed by the fixed effects). Leaving out the five most-bombed provinces gives positive and imprecise estimates, because the first-stage F falls to 2 or 3 and the Anderson-Rubin confidence sets become the whole real line for both outcomes, with the released instrument and with the rebuilt one. Therefore, the estimates lose their identifying information in that sample, but they do not change sign. I could not compare the grant variable, which is the endogenous regressor, with any official total.
+
+\auditpart{Part III. Verification with public or restricted sources}
+
+\section{JEEA (2020)}
+
+\href{https://doi.org/10.1093/jeea/jvz049}{Bianchi and Giorcelli (2020)} use the Italian reform that opened science and engineering faculties to graduates of industrial technical schools. Law 685 of 1961 opened these faculties and set a competitive quota for the academic years 1961--62 to 1964--65, and Law 910 of 1969 opened all courses, as the paper describes. The headline counts reproduce exactly from ISTAT, with 12,222 STEM freshmen in 1960 and 38,627 in 1968, and STEM freshmen rose 64.4\% in the year the cap ended. In Figure~\ref{fig:stem}, I show the series of the yearbooks for each academic year. Therefore, the reform and the aggregate enrolment response are corroborated from sources independent of the paper. However, the individual labour-market results use social security records made available through the VisitINPS program, which are not public, and I could not download the journal's supplement, so I cannot test those results with the available materials. The discrepancies that I find are descriptive. The paper's first footnote and its Appendix Figure A.1 omit that the law also opened the faculties to graduates of other technical schools, one printed percentage fails a granularity test, and one appendix figure labels a series in a way that does not match ISTAT's classification.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{fig/stem_freshmen.pdf}
+\caption{STEM freshmen by academic year in the ISTAT yearbooks}
+\label{fig:stem}
+\fignote{First-year students in the scientific group without pharmacy and pharmaceutical chemistry, plus the first two years of engineering and agrarian sciences, which is the definition that reproduces the two counts of the paper (circled). Values transcribed from the \textit{Annuario Statistico Italiano}, editions of 1962 to 1970. The year 1966--67 was not transcribed, and the dashed segment joins the years around it. The shaded area marks the academic years with a competitive quota for graduates of industrial technical schools.}
+\end{figure}
+
+\section{JoEG (2022)}
+
+\href{https://doi.org/10.1007/s10887-022-09204-6}{Giorcelli, Lacetera and Marinoni (2022)} has no package, but its data are public. I retrieved the frequencies of the six Darwinian terms from the Google Books Ngram corpus of 2012 and estimated again the spline regressions of the paper's Table 1. Every slope and slope difference but one is reproduced within 0.003, and the fiction columns of Table 2 within 0.001. The exception is the pre-1859 slope of the word adaptation, which is 0.117 in the rebuilt series and in the paper's own appendix and 0.177 in Table 1, so it looks like a misprint. In the paper's Table 4, column 3 is the fully interacted pooled version of columns 1 and 2, and its slopes and standard errors reproduce exactly from them, which forces the constant and the Darwinian indicator to be 9.482 and $-7.471$. The printed values are 4.886 and $-4.668$, so they cannot both hold under the stated specification, although the interaction coefficients that carry the paper's result are not affected. Two qualifications are related to the interpretation. When I move the knot of the spline, the best-fitting break is 1861, 1859 fits almost as well, and a knot at 1850 fits worse, with a residual sum of squares a third higher. However, knots before 1855 still produce between 75\% and 96\% of the 1859 slope change, so the timing evidence is mixed. In the 2019 version of the corpus the signs hold for general English, while they change for three of the six terms in fiction. In Figure~\ref{fig:cultureknots}, I show the index of the six terms with the spline of the paper and the fit of the same spline when I move the knot year by year.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig/culture_knots.pdf}
+\caption{Frequency of the Darwinian terms and timing of the break}
+\label{fig:cultureknots}
+\fignote{Panel (a) plots the logarithm of the mean frequency of the six Darwinian terms in the Google Books corpus of 2012, English, without distinction of case, with the fitted spline with one knot at 1859. Panel (b) plots the residual sum of squares of that spline for every knot between 1835 and 1885, relative to the best fit, which is at 1861. A knot at 1859 gives 1.016 and a knot at 1850 gives 1.346. The index is an aggregate of the six terms and not each of the term-by-term regressions of the paper, and the best-fitting break describes the series without identifying an effect of the publication.}
+\end{figure}
+
+\section{REStud (2026, forthcoming)}
+
+\href{https://doi.org/10.1093/restud/rdag047}{Giorcelli and Li (2026)} study the withdrawal of Soviet experts in 1960 as a shock to know-how in Chinese steel plants. The data come from restricted Chinese archives and the package contains synthetic data calibrated to the published coefficients, so the checks are limited to the printed tables, the figures and the historical record. The 1960 withdrawal itself is documented, and the Chinese Communist Party letter of 29 February 1964 records 1,390 experts withdrawn and 257 projects cut.
+
+Three items in the tables are impossible as printed, the first being that eight standard deviations in the paper's Table 1 are below the minimum allowed by the printed mean, range and sample size. In Table 2 the subcategories of employees sum to 3.51 in the no-transfer column against a printed total of 3.44. Table 2 also labels output in million tons, and in that unit the 304 plants' crude steel in the year before the transfer is 46,730 million tons, far above world output. Read as thousand tons it is 46.7 million tons, and read as tons it is about 1\% of the national output of 1957 or less for plants that the paper describes as the core of Chinese steel. The finding applies to the table as printed, and a mislabelled unit, if confirmed, would be a presentation error. It is a comparison with an external total and not an internal impossibility. I read the national series on the original pages. \textit{Ten Great Years}, the official compilation of 1960, gives 4.465 million tons of steel for 1956 and 5.35 for 1957, the China Statistical Yearbook gives the same figure for 1957, and the highest figure for any year in which the transfers could have begun is 18.45 million tons in 1960. Under the printed unit the plants' total is more than two thousand times that figure, and under a reading in ten thousand tons 25 times. The year before the transfer differs across plants, so the total is a sum over several calendar years and the conservative limit is national output summed over the years in which it can fall, about 85 million tons for 1953 to 1962. The printed unit and the ten-thousand-ton reading exceed that limit as well, while a reading in thousand tons does not, at 0.55 of that sum. Therefore, the printed unit is infeasible, and I could not establish the intended scaling. The 45 balance p-values in Table 2 all lie between 0.254 and 0.853, and several are far below the values implied by the printed moments. Kartik Tadepalli posted the p-value point on 2 December 2026, and I read his post after this check was designed.
+
+Panel A of the paper's Figure 2, profits, and Panel B of Appendix Figure A.2, output quotas, plot the same 52 point positions, with a correlation of 1.000 and a mean absolute difference of 0.13 pixels, while robustness variants of the main output result, which should look alike, differ by 3 to 9 pixels. In Figure~\ref{fig:sino2}, I show the two panels as printed, and the same holds for product quality in Figure 2 and the share of independent output selling in Figure A.2. Tadepalli reported duplicated regression figures in this paper, and I found these pairs with an all-pairs scan without knowing which figures he meant.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.48\textwidth}\centering\includegraphics[width=\textwidth]{fig/sino_fig2_A.png}\caption{Figure 2, Panel A, profits}\end{subfigure}\hfill
+\begin{subfigure}{0.48\textwidth}\centering\includegraphics[width=\textwidth]{fig/sino_figA2_B.png}\caption{Figure A.2, Panel B, output quotas}\end{subfigure}
+\caption{Sino-Soviet event-study panels for two outcomes}
+\label{fig:sino2}
+\fignote{Images extracted from the published article and its online appendix. The two panels plot the same point positions. Digitized point positions have correlation 1.000 and mean absolute difference 0.13 pixels.}
+\end{figure}
+
+The paper's Figure 4 gives an internal test, because its Panels A, B, D and E show the coefficients of the paper's equation (1), where the know-how coefficient is the additional effect of know-how over physical capital, and Panels C and F show the single differences of each group relative to plants without transfers, for output and for TFPQ. If the single differences and the coefficients come from the same regression, the know-how coefficient must equal the know-how single difference minus the physical-capital single difference, and the physical-capital coefficient must equal the physical-capital single difference minus the no-transfer one, and I recovered the values from the vector drawing in the PDF.
+
+In Figure~\ref{fig:sinoid}, the group contrasts closely reproduce the output coefficients, within 0.005 for physical capital and 0.010 for know-how at every year, and differ more from the TFPQ coefficients, by up to 0.048 at year 7. One possible explanation is suggested by panel (c), where the three single-difference series printed for TFPQ in Panel F equal the output series of Panel C within 0.009 at every year. Panel F appears to repeat the output single differences under the TFPQ title. The identity is exact only if both panels come from the same regression, so the finding is classified as category 4.
+
+On the sources, the paper's 139 civilian projects and 20 steel projects do not match two Chinese sources, which put civilian projects at 106 of 150 built and count the 20 projects as metallurgy, including non-ferrous metals. The ``Steel Association Reports 1949--2000'' cited as the main source could correspond to a 2003 fifty-year compilation by the China Iron and Steel Association, but I could not identify the plant-level records, so these cells are unresolved.
+
+After \href{https://x.com/moreisdifferent/status/2129756998082146768}{a public post by Dan Elton} on 6 December 2026, I also compared a table of \href{https://www.nber.org/system/files/working_papers/w29455/revisions/w29455.rev0.pdf}{the first NBER version of this paper} (November 2021) with the TWI paper. That version estimates production functions for eight Chinese industries in its appendix Table C.1, with coefficients for labour, capital and materials under four estimators. Table B2 of the TWI supplement reports the same layout for eleven US sectors. I parsed both tables from the PDFs and compared each Chinese industry with the US sector that occupies the same position. All 96 standard errors are identical, twelve of twelve in each of the eight blocks, while 26 of the 96 coefficients and 15 of the 24 factor shares are identical. Standard errors printed to two decimals take few values, so some agreement is expected. However, among the 55 pairs of different sectors inside Table B2 the average is 3.8 equal standard errors of twelve and the maximum is eight. Many of the coefficients that differ do so in one digit, for example 0.21 against 0.31. The comparison does not show which table, if either, reports the estimates of its own data. Also, the table belongs to an early version with several industries, and it is not in the later revision or in the published article, which are restricted to steel, and I classify it as category 4.
+
+\section{Working paper (2023)}
+
+The working paper of Giorcelli and Moser (2023) studies the end of public funding of Italian theatres in 1867 and compares theatres by the share of their endowment that came from public sources. I examined the version of 28 August 2023, in the copy archived on 2 March 2026, because the file is no longer on the author's site, and no data or code are public. The paper describes the lost funding in two ways, since in the historical section and in the table notes it is funding from the central government, and in the definition of the treatment variable it is the share that the theatre received from its municipality, and the paper does not explain how the two are related. Some details of the setting also do not agree with reference sources, because the paper gives the Teatro Regio of Turin a capacity of 450 people, against 1,500 to 2,500 places in descriptions of the theatre of 1740, although the figure of the paper could follow another definition of capacity, and it places the Teatro Carlo Felice in Venice and, three lines below, in Genoa, where it is. On the other hand, the premiere of La Boh\`eme that the paper uses as an example has the correct date. A public thread also pointed out that a theatre demolished in 1812 appears among those funded in 1866 and that another one opened in 1913 and not in 1814, which agrees with secondary sources, although I have not checked those dates in an archive.
+
+The counts of theatres do not agree with each other, since the text speaks of all 1,132 Italian theatres and the tables have 1,164, both described as publicly funded theatres listed in a circular of 1866. A total of 942 theatres appears in two secondary sources that quote the account of the prefects' survey in Sorba (2001). I did not read the book or the circular, so I could not establish whether the three figures refer to the same list of theatres. In Table~\ref{tab:theatres}, I separate what is printed in the paper from what I know through other authors. The average public share is 44.3\% in one passage and about 58\% in another, and its range is 5.2 to 86.9 in the data section and 0 to 85 in the identification section. Also, the means for 1866 in the summary table differ from those quoted in the text and in the regression table, with 97.8 productions per theatre in one and 86.5 in the other, and premieres are 13.7\% of productions in one and 24.5\% in the other.
+
+\begin{table}[H]
+\centering
+\caption{Number of theatres}
+\label{tab:theatres}
+\small
+\begin{tabular}{lrl}
+\toprule
+Source & Theatres & How it is known \\
+\midrule
+Text of the paper & 1,132 & Printed in the paper \\ \addlinespace[3pt]
+Tables of the paper & 1,164 & Printed in the paper \\ \addlinespace[3pt]
+Survey by the prefects, in Sorba (2001) & 942 & Quoted in two secondary sources \\ \addlinespace[3pt]
+\bottomrule
+\end{tabular}
+\fignote{The first two rows are an internal discrepancy. The third row is a conditional comparison, because the book and the circular were not read and the figure may not refer to the same list.}
+\end{table}
+
+\href{https://x.com/philippanass/status/2129684555296866804}{A user writing as Mad Milton observed} that the appendix tables violate an accounting identity, and I recomputed it for every row. With the same observations and regressors, the coefficients for premieres, new productions and repertory works must sum to the coefficient for total productions, and the coefficients for their three shares must sum to zero. In Figure~\ref{fig:defund}, I show the departure from each identity for every row, and the coefficients are in Table~\ref{tab:defund} of the appendix. The identities hold in the main table and, within rounding, in the pre-trend table of the appendix. However, they fail in all nine rows of Appendix Tables A3 to A5 by far more than rounding allows, and in one row all three share coefficients are negative. Tables A4 and A5 also report the same seven R-squared values, although they estimate different models. Therefore, under the common linear specification that the tables state, the printed coefficients of those three tables cannot all be correct.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig/defund_identities.pdf}
+\caption{Adding-up identities in the tables of the paper on public funding of the arts}
+\label{fig:defund}
+\fignote{Panel (a) is the sum of the printed coefficients for premieres, new productions and repertory works minus the printed coefficient for total productions. Panel (b) is the sum of the three share coefficients. Both are zero when the identity holds, and the grey band is the rounding tolerance of 0.002 and 0.0015. Table 2 is the main table of the paper and A3 to A5 are its appendix tables.}
+\end{figure}
+
+The pre-trend tests that the paper prints do not reject, and their coefficients satisfy the adding-up identity within rounding, but I could not re-estimate them, and the design rests on the statement that the public share of each theatre was fixed when it opened and did not change until 1866, for which the paper cites a list of theatres of a single year. The number of observations of the main table, 31,964, is not a whole number of theatres for a panel of 54, 55 or 56 years. The sample is described as the theatres in operation throughout, but a theatre in operation need not have a record in every year, so this is a question about the description of the sample and not an impossibility. In the text, the heterogeneity estimates are quoted on a scale ten times smaller than the one used for the main result.
+
+\section{Checks run across papers}
+
+I ran three procedures that others had applied to single papers on the nine papers that I audited first. The first is a scan for duplicated figure panels, using pixel hashes, mean absolute differences and ink overlap for raster images, and drawn items aligned on the axis ticks for vector images. I read every flagged pair against its caption, and pairs that show the same variable by design, such as the common baselines in FD and TWI and the 1937 and 1951 population maps in AER 2019, are legitimate. Panels that carry different variables and the same content appear only in ESMWT and Sino-Soviet, the two papers without usable posted data.
+
+The second procedure recomputes balance-table p-values from the printed moments with unadjusted standard errors, although clustering, covariates and fixed effects can move a p-value either way, so a printed value outside the unadjusted range is not impossible, and the Kolmogorov-Smirnov tests on the distribution of p-values assume independence and are exploratory. AER 2019 Table 2, ESMWT Table 1 and Sino-Soviet Table 2 show concentrated or out-of-range p-values, while TWI Table 1 does not, and the other papers print no p-values together with moments. The third procedure checks printed standard deviations against the bounds implied by the mean, minimum, maximum and sample size, and means of counts or shares against the values that integer data allow, and it finds infeasible moments in AER 2019, ESMWT, TWI and Sino-Soviet. Internal inconsistencies of other kinds, such as subtotals that do not add up in Opera and a pair of regression coefficients that cannot both hold in Culture, come from separate checks, and none of these was found in STEM, FD and Marshall.
+
+In Figure~\ref{fig:sdbounds}, I compare each printed standard deviation of the four papers whose summary tables report a mean, a minimum and a maximum with the largest and the smallest value that those numbers allow. Of 110 standard deviations checked against the upper bound, five lie above it, one in AER 2019 and four in ESMWT. Of 77 checked against the lower bound, thirteen lie below it, four in ESMWT, one in TWI and eight in Sino-Soviet. The other five papers print no summary table with the three moments needed.
+
+After the two repeated tables that Dan Elton reported, I also searched for repeated tables across papers, for which I read the text layer of the 40 documents on file, which are the published papers, appendices and working-paper versions of 16 papers by the author, and compared every pair of pages that belong to different papers. I looked for runs of consecutive numbers or of consecutive standard errors, for pages that share several uncommon numbers, for aligned windows in which most positions coincide, and for shared fragments of rows. The search recovers the two cases that Elton reported, the production-function table shared by the TWI supplement and the first NBER version of the Sino-Soviet paper, and the summary statistics shared by the TWI appendix and ``Closing the Productivity Gap with the US''. It did not identify another repeated table among these documents, since the other candidates were reference lists, axis labels and chance agreement between dense tables in cells that do not correspond. However, the search reads text only, so it does not cover tables stored as images, and it would not detect a table in which every cell had been changed.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.49\textwidth}\centering\includegraphics[width=\textwidth]{fig/sd_bounds_upper.pdf}\caption{Against the largest feasible value}\end{subfigure}
+\begin{subfigure}{0.49\textwidth}\centering\includegraphics[width=\textwidth]{fig/sd_bounds_lower.pdf}\caption{Against the smallest feasible value}\end{subfigure}
+\caption{Printed standard deviations and their mathematical bounds}
+\label{fig:sdbounds}
+\fignote{Each point is one printed standard deviation divided by its bound, on a logarithmic axis. The bounds follow from the printed mean, minimum, maximum and sample size, and the ratio uses the most favourable value of each printed number within its rounding interval. In panel (a) a point to the right of the line is infeasible, in panel (b) a point to the left. Infeasible cells are drawn in red. The cells are the summary statistics of Table 1 of AER 2019, the summary tables of ESMWT, Table 1 and Appendix Table A15 of TWI, and Table 1 of Sino-Soviet, listed in \texttt{tables/sd\_bounds\_cells.csv}. Violations found in other tables of these papers are in the ledger.}
+\end{figure}
+
+\section{Limits}
+
+I did not visit any archive, so every archival question rests on catalogues, guides and digitized volumes and stays unresolved where they are silent. Firm-level data are not public for AER 2019, ESMWT and Sino-Soviet, and the individual records of STEM and part of Fiscal Decentralization are restricted, so for those papers the audit is limited to what is printed or posted. The independent reconstructions use the same primary source that the papers cite, which I processed independently, and they are not corroboration from a separate archive. THOR itself is also incomplete, with 1,032 Italian records without coordinates, while the 1936 populations come from the text layer of a scanned ISTAT volume, and I used only the rows whose 1991 value matches the official figure, which covers 6,444 of 8,100 municipalities. I could not rebuild three inputs because I could not locate a suitable public source, which are provincial maize output before the war, pre-war tractors, and the Marshall grants. The rebuilt matched designs for Fiscal Decentralization change the set of municipalities compared. Therefore, a different estimate under a rebuilt design shows sensitivity, and it does not show that the published estimate is wrong. I designed several tests after seeing the data that they test, and the ledger entry of each says so. The eleven papers did not receive equally deep audits, because their sources and data are not equally accessible. The categories describe discrepancies between the papers and the sources and data that were available to me, and nothing in this document is a statement about how any discrepancy arose.
+
+\section*{References}
+\begin{small}
+\setlength{\parindent}{-1.5em}\setlength{\leftskip}{1.5em}
+\sloppy\emergencystretch=4em
+
+Angrist, J. D., and M. Rokkanen (2015). ``Wanna get away? Regression discontinuity estimation of exam school effects away from the cutoff.'' \textit{Journal of the American Statistical Association} 110(512).
+
+Armsby, H. H. (1946). \textit{Engineering, Science, and Management War Training: Final Report}. U.S. Office of Education, Bulletin 1946 No. 9.
+
+Baek, Y. (2026). Public thread on X, December 2026, on Bianchi and Giorcelli (2022), with transcriptions from Moody's manuals. \url{https://x.com/youn_baek/status/2129198654196203980}.
+
+Bianchi, N., and M. Giorcelli (2020). ``Scientific education and innovation: from technical diplomas to university STEM degrees.'' \textit{Journal of the European Economic Association} 18(5), 2608--2646. \url{https://doi.org/10.1093/jeea/jvz049}.
+
+Bianchi, N., and M. Giorcelli (2022). ``The dynamics and spillovers of management interventions: evidence from the Training Within Industry program.'' \textit{Journal of Political Economy} 130(6), 1630--1675. \url{https://doi.org/10.1086/719277}.
+
+Bianchi, N., and M. Giorcelli (2023). ``Reconstruction aid, public infrastructure, and economic development: the case of the Marshall Plan in Italy.'' \textit{Journal of Economic History} 83(2), 501--537. \url{https://doi.org/10.1017/s0022050723000128}.
+
+Bianchi, N., M. Giorcelli and E. M. Martino (2023). ``The effects of fiscal decentralization on publicly provided services and labor markets.'' \textit{Economic Journal} 133(653), 1738--1772. \url{https://doi.org/10.1093/ej/uead022}.
+
+Cantoni, D. (2026). ``The long-term effects of management and technology transfers: comment.'' \textit{American Economic Review} 116(12), 4769--4778. \url{https://doi.org/10.1257/aer.20250473}.
+
+Cisalpine Republic (1801). Legge n. 423, 19 fiorile anno IX (9 May 1801), on the rights of authors. Cited by the paper from the \textit{Raccolta delle leggi} of the Cisalpine Republic.
+
+Corago. Repertorio e archivio di libretti del melodramma italiano dal 1600 al 1900. Universit\`a di Bologna. \url{https://corago.unibo.it}. Extraction rules in \texttt{17\_opera\_reconstruction/PROTOCOL.md}.
+
+Dooley, C. R. (1945). \textit{The Training Within Industry Report 1940--1945}. War Manpower Commission, Bureau of Training.
+
+Editor of the \textit{American Economic Review} (2026). ``Retraction of `The long-term effects of management and technology transfers'.'' \textit{American Economic Review} 116(12), 4779--4780.
+
+Elton, D. (2026). Public posts on X, 6 December 2026, on Table 1 of Giorcelli (2024b) and on Table C.1 of Giorcelli and Li (2021). \url{https://x.com/moreisdifferent/status/2129697105266491562} and \url{https://x.com/moreisdifferent/status/2129756998082146768}.
+
+French Empire (1810). Decree of 30 June 1810 on the publication of French laws in the annexed Italian departments. Sources and qualifications on effective dates in \texttt{17\_opera\_reconstruction/treatment\_sources.md}.
+
+Giorcelli, M. (2019). ``The long-term effects of management and technology transfers.'' \textit{American Economic Review} 109(1), 121--152. \url{https://doi.org/10.1257/aer.20170619}.
+
+Giorcelli, M. (2024). ``The effects of business school education on manager career outcomes.'' Working paper, January 2024.
+
+Giorcelli, M. (2024b). ``Closing the productivity gap with the US: causes and consequences of the Productivity Program in Western Europe.'' \textit{The Manchester School} 92(4), 426--442. NBER Working Paper 31959. \url{https://doi.org/10.1111/manc.12473}.
+
+Giorcelli, M., and B. Li (2021). ``Technology transfer and early industrial development: evidence from the Sino-Soviet alliance.'' NBER Working Paper 29455, first version, November 2021. \url{https://www.nber.org/system/files/working_papers/w29455/revisions/w29455.rev0.pdf}.
+
+Giorcelli, M., and B. Li (2026). ``Technology transfer and early industrial development: evidence from the Sino-Soviet alliance.'' \textit{Review of Economic Studies}, forthcoming. \url{https://doi.org/10.1093/restud/rdag047}.
+
+Giorcelli, M., and P. Moser (2020). ``Copyrights and creativity: evidence from Italian opera in the Napoleonic age.'' \textit{Journal of Political Economy} 128(11), 4163--4210. \url{https://doi.org/10.1086/710534}.
+
+Giorcelli, M., and P. Moser (2023). ``(De)Funding the arts: how changes in public funding affect creativity.'' Working paper. Copy archived by the Internet Archive on 2 March 2026.
+
+Giorcelli, M., N. Lacetera and A. Marinoni (2022). ``How does scientific progress affect cultural changes? A digital text analysis.'' \textit{Journal of Economic Growth} 27(3), 415--452. \url{https://doi.org/10.1007/s10887-022-09204-6}.
+
+Google Books Ngram Viewer. Corpora of 2012 and 2019, English and English fiction, queries without smoothing. Retrieval manifest with URL, date and checksum of each response in \texttt{26\_culture\_ngram/retrieval\_manifest.csv}.
+
+ISTAT (1994). \textit{Popolazione residente dei comuni. Censimenti dal 1861 al 1991. Circoscrizioni territoriali al 20 ottobre 1991}. Istituto Nazionale di Statistica, Rome. Scanned volume, \url{https://ebiblio.istat.it}.
+
+ISTAT. Administrative boundaries of 1991 (\texttt{Limiti1991.zip}) and variables of the 1991 population and housing census by census section (\texttt{dati-cpa\_1991.zip}), \url{https://www.istat.it}. Retrieved 6 December 2026.
+
+ISTAT. \textit{Annuario statistico italiano} 1938 and \textit{Annuario di statistica agraria}, several years. Scanned volumes, \url{https://ebiblio.istat.it}.
+
+Italy (1927). Regio decreto-legge 2 gennaio 1927, n. 1, art. 1, on the creation of new provinces, among them Brindisi. Normattiva.
+
+Italy (1961). Legge 21 luglio 1961, n. 685. \textit{Gazzetta Ufficiale} n. 191, 3 August 1961, pp. 3050--3051.
+
+Italy (1969). Legge 11 dicembre 1969, n. 910, art. 1.
+
+Kingdom of Italy (1806). Decreto 27 giugno 1806 che estende ai dipartimenti Veneti riuniti le disposizioni della Legge 19 fiorile anno IX. \textit{Bollettino delle leggi del Regno d'Italia}, Parte II, 1806. Lombardia Beni Culturali, Legislazione storica, record 300482, \url{https://www.lombardiabeniculturali.it/leggi/schede/300482/}.
+
+Levy, A. (2026). Public analysis of the ESMWT working paper, December 2026. \url{https://x.com/levyantoine/status/2128927751449264216}.
+
+Mad Milton (2026). Public thread on X, 6 December 2026, on Giorcelli and Moser (2023). \url{https://x.com/philippanass/status/2129684555296866804}.
+
+Moody's Investors Service. \textit{Moody's Industrial Manual}, editions of 1954 (pp. 264 and 2534--2535), 1955 (p. 2671) and 1962 (p. 1537). Read on page images from the Mergent Archives supplied by Y. Baek.
+
+National Archives and Records Administration. \textit{Guide to Federal Records}. Record Group 12, section 12.5.8 (ESMWT), and Record Group 211, sections 211.22.3--211.22.4 (Training Within Industry Service).
+
+National Bureau of Statistics of China (2001). \textit{China Statistical Yearbook 2001}, table 13-22. \url{https://www.stats.gov.cn/sj/ndsj/2001c/m1322c.htm}.
+
+Ostermann, A. (2021). Honors thesis on the ESMWT program, University of Iowa.
+
+Palatucci, L. (2026). Public thread on X, 5 December 2026, on Giorcelli (2019). \url{https://x.com/lucapalatucci/status/2129330982809383218}.
+
+Schiavo (2021). Master's thesis on the productivity program in Vicenza, Università Ca' Foscari Venezia.
+
+Silberman, J. M., C. Weiss and M. Dutz (1996). ``Marshall Plan productivity assistance: a unique program of mass technology transfer and a precedent for the former Soviet Union.'' \textit{Technology in Society} 18(4), 443--460. Cited by Giorcelli (2024b) and read here through the quotation in a RIETI discussion paper, \url{https://www.rieti.go.jp/jp/publications/dp/25e092.pdf}.
+
+Sorba, C. (2001). \textit{Teatri. L'Italia del melodramma nell'et\`a del Risorgimento}. Il Mulino, Bologna, p. 26. Read here through two secondary quotations, an essay held in the repository of the University of Cagliari, \url{https://iris.unica.it/retrieve/handle/11584/66541/8029/Censura%20teatrale%20-%20Memoria%20e%20Ricerca.pdf}, and the introduction to a volume on the theatre of Feltre, \url{https://arbor.bfh.ch/20524/1/Feltre_04_Introduzione.pdf}.
+
+State Statistical Bureau (1960). \textit{Ten Great Years}. Foreign Languages Press, Peking, p. 95. Scan at \url{https://archive.org/details/dli.ernet.51833}.
+
+Tadepalli, K. (2026). Public posts on X, December 2026, on Giorcelli and Li (2026).
+
+U.S. Air Force. Theater History of Operations Reports (THOR), World War II mission file. Public copy at \url{https://github.com/dlozeve/ww2-bombings}, retrieved 6 December 2026, SHA-256 recorded in the repository.
+
+U.S. Bureau of Mines (1963). \textit{Minerals Yearbook 1962}, vol. I, p. 703, table 18.
+
+U.S. Bureau of the Census (1942). \textit{Statistical Abstract of the United States 1941}, 63rd edition, Table 859, p. 845.
+
+U.S. Department of State. \textit{Foreign Relations of the United States, 1952--1954}, vol. VIII, document 293, on the London Memorandum of 5 October 1954.
+
+U.S. Office of Education (1944). ``Answers to questions pertaining to ESMWT, 1944--45.'' Circular, questions 18 and 19.
+
+\end{small}
+
+\appendix
+\sloppy\emergencystretch=4em
+\renewcommand{\thesection}{\Alph{section}}
+\section{Reproducibility}
+
+All files are in the repository, organized by folder, and the findings ledger is \texttt{findings\_ledger.csv}, with one row per finding and the columns paper, identifier, category, location, printed values, calculation, result, innocent explanation and resolving evidence. Rows are written by scripts in \texttt{code/}, which replace a row by its identifier, so rerunning a script reproduces the entry as it stands. The blind stage is in \texttt{14\_frozen\_blind/} with its SHA-256 hashes, while table arithmetic is in \texttt{code/rounding\_exact.py}, \texttt{code/rounding\_general.py} and the PDF check scripts, the control papers for the rounding test in \texttt{09\_baserate/batch3/}, the TWI reconstruction in \texttt{code/twi\_round7.py} and \texttt{code/twi\_round7\_results.py}, the Opera reconstruction in \texttt{17\_opera\_reconstruction/}, the Sino-Soviet Figure 4 extraction in \texttt{code/sino\_fig4\_series.py}, and the figure scans in \texttt{code/figure\_ink\_scan.py}, \texttt{code/figure\_vector\_scan.py} and \texttt{code/vector\_compare.py}, and the tables of this document are produced by \texttt{code/doc\_tables.py}. Published papers, appendices and packages are not redistributed and must be obtained from the journals and data repositories. The independent reconstructions are in \texttt{27\_independent\_exposure/}, whose file \texttt{PLAN.md} holds the plan and its dated addenda in the order in which they were written, each before the estimates it governs. The bombing variables are built by \texttt{code/indep\_exposure\_fd\_v3.py} and \texttt{code/indep\_mp\_province\_tonnage.py}, the rebuilt treatments by \texttt{code/indep\_exposure\_fd\_variants.py} and the scripts that follow it, and the cross-paper matrix by \texttt{code/doc\_matrix.py}, which checks every identifier against the ledger. The figures of this document are produced by \texttt{code/doc\_figures.py}, \texttt{code/doc\_figures\_recon.py}, \texttt{code/doc\_figures\_sd.py}, \texttt{code/doc\_figures\_opera.py}, \texttt{code/doc\_figure\_synthesis.py}, \texttt{code/doc\_figures\_added.py} and \texttt{code/doc\_figures\_r10.py}, and the files \texttt{RUN\_ORDER.md}, \texttt{INPUT\_MANIFEST.csv} and \texttt{SHA256SUMS} at the root give the execution order, the external inputs and the checksums of the release.
+
+\section{Additional figures and tables}
+
+The figures and tables of this appendix support passages of the main text and are referred to there by number. In Figure~\ref{fig:synthesis}, I put fifteen selected comparisons on one axis, where each row divides a number of a paper by the number that I obtained from a primary source, from a rebuilt input, from a re-estimation or from an arithmetic bound, so a value of one means that the two agree. The historical inputs that I could rebuild agree closely with the papers, as do the long-run TWI estimate and the Marshall estimate. However, the published estimates for Opera and for two of the three Fiscal Decentralization outcomes are two to six times the re-estimated ones, the TWI instructor count is twice the official one, and the steel output printed in the Sino-Soviet paper is 550 times national production summed over 1953 to 1962. The rows are not comparable in kind, because a ratio against an arithmetic bound is an impossibility while a ratio between two estimates is a sensitivity. The size of a ratio does not measure the strength of the evidence, and a small ratio against an arithmetic bound is an impossibility while a large ratio between two estimates is a sensitivity.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.98\textwidth]{fig/synthesis_ratios.pdf}
+\caption{Selected numerical comparisons from the audit}
+\label{fig:synthesis}
+\fignote{Each point is a number of a paper divided by the corresponding number of the audit, on a logarithmic axis. The pairs are listed under each label and in \texttt{tables/synthesis\_ratios.csv}. The re-estimated designs for Fiscal Decentralization change the municipalities compared, and the TWI instructor comparison is conditional on the two sources counting persons. The steel benchmark is national output summed over 1953 to 1962.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{fig/aer_rounding.pdf}
+\caption{Rounding test, AER 2019 against control papers}
+\label{fig:aer}
+\fignote{Exact probability that subgroup means reproduce the printed total as closely as they do if each was rounded independently. Control papers are the first qualifying table of 15 papers by other authors with historical micro data, chosen in an order fixed before the test was run. Vertical jitter only separates points.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.48\textwidth}\centering\includegraphics[width=\textwidth]{fig/esmwt_cia_topexec.png}\caption{Top executive (Figure A.6, Panel D)}\end{subfigure}\hfill
+\begin{subfigure}{0.48\textwidth}\centering\includegraphics[width=\textwidth]{fig/esmwt_cia_innov.png}\caption{Innovative business (Figure A.7, Panel C)}\end{subfigure}\\[6pt]
+\begin{subfigure}{0.48\textwidth}\centering\includegraphics[width=\textwidth]{fig/esmwt_cia_sbic.png}\caption{SBIC (Figure A.7, Panel E)}\end{subfigure}\hfill
+\begin{subfigure}{0.48\textwidth}\centering\includegraphics[width=\textwidth]{fig/esmwt_cia_plant.png}\caption{Plant manager (Figure A.6, Panel B), comparison}\end{subfigure}
+\caption{ESMWT conditional independence residual plots}
+\label{fig:esmwtcia}
+\fignote{Images extracted from the January 2024 working paper. Gray-ink overlap measures shared plotted pixels, not matched observations. Among panels (a), (b) and (c) it is 98.2\% to 98.6\% pairwise, against a median of 37\% over all 153 pairs of panels in the two figures.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.68\textwidth]{fig/twi_moodys_growth.pdf}
+\caption{Yearly change in sales, replication package and Moody's manuals}
+\label{fig:twimoodys}
+\fignote{Bars span the 1st to 99th percentile of the log change in sales among never-trained firms in the package. Filled points are the four firms matched to Moody's Industrial Manuals, read on the page images, and hollow points are the same firms in the package. American Smelting is omitted in 1950, when its reporting scope changed.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{fig/opera_dynamics_city.pdf}
+\caption{Opera, post-adoption coefficient in the city panel}
+\label{fig:operacity}
+\fignote{Collapsed post-adoption coefficients from event-study regressions on 24 cities. Intervals use standard errors clustered on the eight states and the 97.5th percentile of a t distribution with seven degrees of freedom. The wild bootstrap p-values quoted in the text are the preferred inference with eight clusters. Event horizons and comparison samples differ across the three designs.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.42\textwidth}\centering\includegraphics[width=\textwidth]{fig/sino_identity_output.pdf}\caption{Output}\end{subfigure}\hfill
+\begin{subfigure}{0.42\textwidth}\centering\includegraphics[width=\textwidth]{fig/sino_identity_tfpq.pdf}\caption{TFPQ}\end{subfigure}\\[6pt]
+\begin{subfigure}{0.42\textwidth}\centering\includegraphics[width=\textwidth]{fig/sino_single_diff_CF.pdf}\caption{Single differences, Panels C and F}\end{subfigure}
+\caption{Sino-Soviet Figure 4, coefficients and single differences}
+\label{fig:sinoid}
+\fignote{Values recovered from the vector drawing of Figure 4 of the published article, calibrated on the axis tick marks. Solid lines in panels (a) and (b) are the coefficients of equation (1), dashed lines are the differences of the single-difference series. Panel (c) overlays the three single-difference series of Panel C (output) and Panel F (TFPQ).}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Adding-up identities in the tables of the paper on public funding of the arts}
+\label{tab:defund}
+\small
+\begin{tabular}{llccc}
+\toprule
+Table & Row & Sum of three components & Printed total & Sum of three shares \\
+\midrule
+Table 2 & All theatres & $-0.709$ & $-0.709$ & 0.000 \\
+\midrule
+A3 & First row & $-0.367$ & $-0.156$ & $-0.080$ \\
+A3 & Second row & $-0.710$ & $-0.830$ & 0.053 \\
+A3 & Third row & $-1.396$ & $-1.124$ & 0.163 \\
+A4 & First row & $-0.469$ & $-0.528$ & 0.021 \\
+A4 & Second row & $-0.796$ & $-0.723$ & $-0.257$ \\
+A4 & Third row & $-1.181$ & $-0.996$ & $-0.253$ \\
+A5 & First row & $-0.523$ & $-0.928$ & $-0.497$ \\
+A5 & Second row & $-0.399$ & $-0.423$ & $-0.248$ \\
+A5 & Third row & $-0.113$ & $-0.096$ & $-0.011$ \\
+\bottomrule
+\end{tabular}
+\fignote{Coefficients on the funding cut interacted with the period after 1867, as printed. The components are premieres, new productions and repertory works. With three coefficients rounded to three decimals, the sum of the components can differ from the total by 0.002 and the sum of the shares from zero by 0.0015.}
+\end{table}
+
+\section{Verification matrix}
+
+In Table~\ref{tab:summary}, I read each paper against eight questions, and the first four are about history, since I ask whether the institutional rule that creates the variation existed as the paper describes it (historical setting), whether the aggregate counts agree with official statistics (official totals), whether the cited documents say what the paper attributes to them (source accuracy), and whether the data can be traced to an identifiable source (provenance). The other four are about the empirical work, since I ask whether the posted code reproduces the printed tables (computation), whether the printed and released numbers are internally possible and behave like records of the period (data validity), whether the design passes its own diagnostics in the released data (identification), and whether the results survive alternative specifications and, when I could do it, inputs rebuilt from primary sources (robustness). Each cell has one of seven statuses. ``Corroborated'' means that a claim that I checked independently is supported, ``Reproduces'' that I obtained a stated numerical result again, ``Discrepancy'' that a direct conflict or internal inconsistency is established, ``Mixed'' that the evidence points both ways, and ``Unresolved'' that I investigated the question and could not settle it. A cell that reads ``Not testable from available materials'' means that the data or documents needed are not public or could not be obtained, and ``Not applicable'' means that the question does not arise for that paper. For AER 2019, the historical cells report the findings of Cantoni (2026) and the other cells report mine, while the ledger identifiers behind every cell are in the file \texttt{tables/matrix\_cells.csv}.
+
+\begin{table}[H]
+\centering
+\caption{The eleven papers and eight verification questions}
+\label{tab:summary}
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\input{tables/matrix_summary.tex}
+\fignote{Status of each paper on each question. ``Discrepancy'' is a direct conflict or an internal inconsistency that is established, ``Mixed'' means that the evidence points both ways, ``Unresolved'' that the question was investigated and could not be settled, and ``Not testable'' that the data or documents needed are not public or could not be obtained. For AER 2019 the historical cells report the findings of Cantoni (2026). The reason behind every cell is in Table~\ref{tab:matrix} of the appendix.}
+\end{table}
+
+\begin{landscape}
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\setlength{\LTcapwidth}{\linewidth}
+\begingroup
+\captionof{table}{The eleven papers of the audit and eight verification questions, with the reason behind each cell}\label{tab:matrix}
+\input{tables/matrix_nine.tex}
+\addtocounter{table}{-1}
+\endgroup
+\end{landscape}
+
+\section{Findings ledger}
+
+In Table~\ref{tab:counts}, I count the ledger entries by category for each paper, first for the eleven papers of the audit and then for seven other papers by the same author that I read in the first stage and checked only partially. These counts depend on the depth of the audit as much as on the paper, because the papers with public packages and accessible sources received many more checks, and a null result is an entry like any other, so they should not be compared across papers.
+
+\begin{table}[H]
+\centering
+\caption{Ledger entries by category}
+\label{tab:counts}
+\small
+\input{tables/counts.tex}
+\fignote{Counts of ledger entries, generated from the ledger. Category 1 is arithmetically impossible as printed, 2 contradicted by an independent primary source, 3 unverifiable or of unresolved provenance, 4 sensitive to specification or anomalous without being impossible, 5 presentation or typographical. Null results are checks that passed.}
+\end{table}
+
+The ledger is distributed with this document as \texttt{findings\_ledger.csv}, which is the authoritative version, and as a separate file, \texttt{findings\_ledger.pdf}, grouped by paper. Entries for the two papers added later and for the other papers with partial checks are listed at the end of that file.
+
+
+\end{document}

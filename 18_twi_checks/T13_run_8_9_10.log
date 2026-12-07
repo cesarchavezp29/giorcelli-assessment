@@ -1,0 +1,12 @@
+S6c S6b, mixed cell-days only                 ln_annual_sales  N  12096 | k-5:  0.006 (0.002) k-2:  0.004 (0.001) k0:  0.003 (0.010) k1:  0.012 (0.012) k8:  0.178 (0.017) k10:  0.101 (0.031) | pre F 3.18 p 0.014
+S6c S6b, mixed cell-days only                 ln_tfpr          N  12096 | k-5:  0.001 (0.005) k-2: -0.002 (0.005) k0:  0.062 (0.009) k1:  0.065 (0.011) k8:  0.201 (0.016) k10:  0.243 (0.020) | pre F 1.90 p 0.111
+S6c S6b, mixed cell-days only                 ln_roa           N  12096 | k-5: -0.033 (0.023) k-2: -0.029 (0.020) k0: -0.009 (0.017) k1: -0.024 (0.019) k8:  0.076 (0.019) k10:  0.125 (0.028) | pre F 1.23 p 0.299
+   dropped as collinear: ['post_16']
+S6d S6b + event-time indicators               ln_annual_sales  N  77872 | k-5:  0.003 (0.002) k-2:  0.002 (0.001) k0:  0.007 (0.014) k1:  0.018 (0.016) k8:  0.184 (0.019) k10:  0.105 (0.033) | pre F 1.68 p 0.151
+   dropped as collinear: ['post_16']
+S6d S6b + event-time indicators               ln_tfpr          N  77872 | k-5: -0.004 (0.008) k-2: -0.007 (0.007) k0:  0.055 (0.009) k1:  0.068 (0.015) k8:  0.203 (0.019) k10:  0.242 (0.021) | pre F 2.31 p 0.056
+   dropped as collinear: ['post_16']
+S6d S6b + event-time indicators               ln_roa           N  77872 | k-5: -0.005 (0.027) k-2: -0.005 (0.026) k0:  0.014 (0.021) k1: -0.023 (0.025) k8:  0.070 (0.024) k10:  0.131 (0.030) | pre F 0.07 p 0.991
+S6e same-day-year FE, application clock       ln_annual_sales  N  77242 | k-5: -0.006 (0.006) k-2:  0.001 (0.001) k0:  0.000 (0.010) k1:  0.007 (0.012) k8:  0.168 (0.015) k10:  0.098 (0.028) | pre F 2.37 p 0.051
+S6e same-day-year FE, application clock       ln_tfpr          N  77242 | k-5: -0.011 (0.009) k-2: -0.005 (0.005) k0:  0.034 (0.006) k1:  0.063 (0.012) k8:  0.188 (0.015) k10:  0.230 (0.017) | pre F 2.06 p 0.083
+S6e same-day-year FE, application clock       ln_roa           N  77242 | k-5:  0.006 (0.025) k-2:  0.008 (0.020) k0:  0.032 (0.018) k1: -0.012 (0.020) k8:  0.091 (0.019) k10:  0.137 (0.026) | pre F 0.17 p 0.952

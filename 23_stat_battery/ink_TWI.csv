@@ -1,0 +1,16 @@
+a,b,same_object,dice
+bianchi_giorcelli_twi_appendix.pdf|1|1|867,bianchi_giorcelli_twi_appendix.pdf|1|2|868,False,1.0
+bianchi_giorcelli_twi_appendix.pdf|1|2|868,bianchi_giorcelli_twi_appendix.pdf|1|3|869,False,1.0
+bianchi_giorcelli_twi_appendix.pdf|1|1|867,bianchi_giorcelli_twi_appendix.pdf|1|3|869,False,1.0
+bianchi_giorcelli_twi_paper.pdf|8|1|22,bianchi_giorcelli_twi_appendix.pdf|1|3|869,False,0.6209392407865127
+bianchi_giorcelli_twi_paper.pdf|8|1|22,bianchi_giorcelli_twi_appendix.pdf|1|1|867,False,0.6209392407865127
+bianchi_giorcelli_twi_paper.pdf|8|1|22,bianchi_giorcelli_twi_appendix.pdf|1|2|868,False,0.6209392407865127
+bianchi_giorcelli_twi_paper.pdf|13|1|40,bianchi_giorcelli_twi_appendix.pdf|1|1|867,False,0.3280264382475613
+bianchi_giorcelli_twi_paper.pdf|13|1|40,bianchi_giorcelli_twi_appendix.pdf|1|3|869,False,0.3280264382475613
+bianchi_giorcelli_twi_paper.pdf|13|1|40,bianchi_giorcelli_twi_appendix.pdf|1|2|868,False,0.3280264382475613
+bianchi_giorcelli_twi_paper.pdf|8|1|22,bianchi_giorcelli_twi_paper.pdf|13|1|40,False,0.27140184145686286
+bianchi_giorcelli_twi_paper.pdf|25|1|87,bianchi_giorcelli_twi_appendix.pdf|1|1|867,False,0.2213580985480823
+bianchi_giorcelli_twi_paper.pdf|25|1|87,bianchi_giorcelli_twi_appendix.pdf|1|2|868,False,0.2213580985480823
+bianchi_giorcelli_twi_paper.pdf|25|1|87,bianchi_giorcelli_twi_appendix.pdf|1|3|869,False,0.2213580985480823
+bianchi_giorcelli_twi_paper.pdf|8|1|22,bianchi_giorcelli_twi_paper.pdf|25|1|87,False,0.1563107020627139
+bianchi_giorcelli_twi_paper.pdf|13|1|40,bianchi_giorcelli_twi_paper.pdf|25|1|87,False,0.13690902201827138

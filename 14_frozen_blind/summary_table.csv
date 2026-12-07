@@ -1,0 +1,17 @@
+paper_key,paper,coauthors,source_type,audit_scope,cat1,cat2,cat3,cat4,cat5,nulls_logged
+AER2019,"AER 2019, management & technology transfers",sole,"Archival, hand-collected (ACS, ASI-IMI, Confindustria)","Partial: PDF tables, cross-document; package (openICPSR 113184) opened 2026-12-05, firm-level file not posted, intermediate counts checked",5,0,1,8,4,2
+WP2024_ESMWT,"Business School Education (ESMWT), WP Jan 2024",sole,"Archival (NARA RG 12, RG 179), reunion books","Partial: PDF tables, figures digitized, historical sources, 1940 Census; no data released",5,6,2,11,4,0
+RES2026_SinoSoviet,"Sino-Soviet technology transfer, RES forthc. 2026",Bo Li,Restricted Chinese archives,Partial: PDF only; package is synthetic data,2,0,1,1,3,1
+JPE2022_TWI,"TWI, JPE 2022",N. Bianchi,"Archival (NARA RG 211), financial statements",Partial: PDF + 1939 census + 1945 TWI Report; package not downloadable (403),1,3,0,7,2,0
+JPE2020_Opera,"Copyright & Opera, JPE 2020",P. Moser,"Published annals (Loewenberg), Met, Amazon","Full: package rerun, raw data, historical references",2,6,0,1,2,1
+JEEA2020_STEM,"STEM degrees, JEEA 2020",N. Bianchi,"Administrative school/university records, patents",Partial: PDF only; package not downloadable (403),0,0,0,2,1,1
+JEH2023_Marshall,"Reconstruction aid / Marshall Plan, JEH 2023",N. Bianchi,"ECA reports, ISTAT, USAF THOR","Partial: PDF + cross-paper with FD; openICPSR 167821 opened 2026-12-05 (Table 1 log, projects, province aid)",0,0,1,0,4,1
+EJ2023_FD,"Fiscal decentralization, EJ 2023","N. Bianchi, E.M. Martino","Public administrative (ISTAT, balance sheets), INPS restricted","Full for public-data tables: Stata rerun, census anchor",0,0,1,0,2,2
+JoEG2022_Culture,"Scientific progress & culture, JoEG 2022","N. Lacetera, A. Marinoni",Digitized corpus (HathiTrust-type text),Partial: PDF tables,1,0,0,0,4,0
+RP2021_LPG,"Indian LPG industry, Research Policy 2021","R. Agarwal, N. Mittal, E. Patterson",Qualitative case study,Text-number checks only,0,0,0,0,2,0
+WP_POW_Australia,"Prisoner employment (POWs in Australia), WP Nov 2026","J. Ballabio, C. Labanca","Archival (NAA series), Victorian agricultural census",Partial: PDF tables,0,0,0,1,2,0
+WP_CivilianVictimization,"Civilian victimization, WP",M. Bertazzini,Archival and administrative,Partial: PDF tables,0,0,0,0,1,0
+WP_FaithInterrupted,"Faith, Interrupted, WP Dec 2026","E. Havari, S. Sinani","Albanian civil registry, surveys",Partial: PDF tables + UN Demographic Yearbooks,0,0,1,3,8,0
+WP_LeanProduction,"Origins of Lean Production, WP","Y. Higuchi, Y. Takayasu, M. Tanaka","JPC records, listed-firm financials","Not audited: VoxEU column only, no tables",0,0,0,0,0,1
+AERPP2024_AmericanWay,"Creating the American Way, AER P&P 2024",sole,Summary of TWI/ESMWT,Cross-check vs TWI and ESMWT papers,0,0,0,0,1,0
+JEH2018_Summary,"Dissertation summary, JEH 2018",sole,Summary of AER 2019 et al.,Cross-check vs AER 2019,0,0,0,0,1,0

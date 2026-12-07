@@ -1,0 +1,72 @@
+T1 group N sum: 675463 (printed 675,463; note text says 468,530 below)
+Age           SDub=4.4999   ok=True pooled=[26.534,26.544] printed=26.54 ok=True
+Education     SDub=1.7518   ok=True pooled=[17.025,17.035] printed=17.03 ok=True
+Tenure        SDub=1.6361   ok=True pooled=[2.604,2.614] printed=2.61 ok=True
+Employment    SDub=3.8495   ok=True pooled=[4.383,4.393] printed=4.39 ok=True
+Econ&Bus      SDub=0.4994   ok=True pooled=[0.468,0.478] printed=0.47 ok=True | binSD=[0.4988,0.4994] printed 0.50 ok=True | min|diff|=0.0000 SE=0.00132 max p=1.000 printed p=0.351; |diff| implied by printed p=0.00123
+STEM          SDub=0.498    ok=True pooled=[0.448,0.458] printed=0.45 ok=True | binSD=[0.4970,0.4980] printed 0.49 ok=False | min|diff|=0.0000 SE=0.00131 max p=1.000 printed p=0.298; |diff| implied by printed p=0.00137
+Other degree  SDub=0.2789   ok=True pooled=[0.069,0.079] printed=0.08 ok=True | binSD=[0.2634,0.2789] printed 0.27 ok=True | min|diff|=0.0100 SE=0.00072 max p=0.000 printed p=0.274; |diff| implied by printed p=0.00078
+Gender        SDub=0.3619   ok=True pooled=[0.848,0.858] printed=0.85 ok=True | binSD=[0.3521,0.3619] printed 0.36 ok=True | min|diff|=0.0000 SE=0.00094 max p=1.000 printed p=0.432; |diff| implied by printed p=0.00074
+White         SDub=0.2789   ok=True pooled=[0.910,0.920] printed=0.92 ok=True | binSD=[0.2634,0.2789] printed 0.27 ok=True | min|diff|=0.0400 SE=0.00072 max p=0.000 printed p=0.000; |diff| implied by printed p=inf
+Afro-American SDub=0.2465   ok=True pooled=[0.053,0.063] printed=0.06 ok=True | binSD=[0.2280,0.2465] printed 0.24 ok=True | min|diff|=0.0500 SE=0.00063 max p=0.000 printed p=0.000; |diff| implied by printed p=inf
+Other race    SDub=0.1561   ok=True pooled=[0.015,0.025] printed=0.02 ok=True | binSD=[0.1216,0.1561] printed 0.14 ok=True | min|diff|=0.0000 SE=0.00037 max p=1.000 printed p=0.453; |diff| implied by printed p=0.00028
+Marital       SDub=0.4988   ok=True pooled=[0.532,0.542] printed=0.54 ok=True | binSD=[0.4980,0.4988] printed 0.49 ok=False | min|diff|=0.0000 SE=0.00132 max p=1.000 printed p=0.509; |diff| implied by printed p=0.00087
+Entry exam    SDub=30.8848  ok=True pooled=[80.411,80.421] printed=74.70 ok=False
+Entry exam: weighted mean with printed group means = 80.41589302448838 ; with groups swapped = 68.08410697551162 ; printed 74.70
+Entry exam: above-80 group mean must be >=80, below-80 group mean <80; printed 58.45 (above) and 90.05 (below)
+Normal approx: share above 80 = 0.2965759219866837 ; E[above] = 86.2691487407942 ; E[below] = 69.82224408909534
+Implied below-80 mean if admitted mean = 86.52 (Table A.33): 69.51581994760718
+Above 80 share: 0.30487680302251935  binary SD: 0.46035523023127184
+Text 5.22% of 469,530 = 24509.466
+--- Table A.2 (N=53,674) ---
+Plants             {'sd_upper_bound': 2.3145, 'sd_printed_min': 0.665, 'possible': True} {'sd_lower_bound': 0.0163, 'sd_printed_max': 0.675, 'possible': True}
+Value Added        {'sd_upper_bound': 706.0798, 'sd_printed_min': 938.635, 'possible': False} {'sd_lower_bound': 4.3103, 'sd_printed_max': 938.645, 'possible': True}
+Sales              {'sd_upper_bound': 530.2785, 'sd_printed_min': 1134.5149999999999, 'possible': False} {'sd_lower_bound': 3.2389, 'sd_printed_max': 1134.525, 'possible': True}
+Employees          {'sd_upper_bound': 290.2048, 'sd_printed_min': 115.315, 'possible': True} {'sd_lower_bound': 1.8115, 'sd_printed_max': 115.32499999999999, 'possible': True}
+TFP                {'sd_upper_bound': 0.8943, 'sd_printed_min': 0.385, 'possible': True} {'sd_lower_bound': 0.0082, 'sd_printed_max': 0.395, 'possible': True}
+Applicant Managers {'sd_upper_bound': 11.9929, 'sd_printed_min': 1.435, 'possible': True} {'sd_lower_bound': 0.0733, 'sd_printed_max': 1.4449999999999998, 'possible': True}
+Machine repairs    {'sd_upper_bound': 14.4766, 'sd_printed_min': 1.975, 'possible': True} {'sd_lower_bound': 0.0887, 'sd_printed_max': 1.9849999999999999, 'possible': True}
+Worker injuries    {'sd_upper_bound': 29.8825, 'sd_printed_min': 3.475, 'possible': True} {'sd_lower_bound': 0.2017, 'sd_printed_max': 3.485, 'possible': True}
+Scraped output     {'sd_upper_bound': 0.0849, 'sd_printed_min': 0.055, 'possible': True} {'sd_lower_bound': 0.0005, 'sd_printed_max': 0.065, 'possible': True}
+Absenteeism        {'sd_upper_bound': 0.06, 'sd_printed_min': 0.015, 'possible': True} {'sd_lower_bound': 0.0003, 'sd_printed_max': 0.025, 'possible': True}
+Inventory/CA       {'sd_upper_bound': 0.0977, 'sd_printed_min': 0.055, 'possible': True} {'sd_lower_bound': 0.0006, 'sd_printed_max': 0.065, 'possible': True}
+Late orders        {'sd_upper_bound': 0.102, 'sd_printed_min': 0.08499999999999999, 'possible': True} {'sd_lower_bound': 0.0006, 'sd_printed_max': 0.095, 'possible': True}
+Agriculture        binSD=[0.2280,0.2465] printed 0.24 ok=True
+Manufacturing      binSD=[0.4301,0.4359] printed 0.43 ok=True
+Services           binSD=[0.3066,0.3190] printed 0.31 ok=True
+Transportation     binSD=[0.2634,0.2789] printed 0.27 ok=True
+Maintenance        binSD=[0.2073,0.2280] printed 0.22 ok=True
+Stat ctrl output   binSD=[0.1838,0.2073] printed 0.20 ok=True
+Stat ctrl inputs   binSD=[0.2073,0.2280] printed 0.22 ok=True
+Bonus workers      binSD=[0.2280,0.2465] printed 0.24 ok=True
+Bonus managers     binSD=[0.1838,0.2073] printed 0.20 ok=True
+Stock monitoring   binSD=[0.2465,0.2634] printed 0.26 ok=True
+Stat records       binSD=[0.2280,0.2465] printed 0.24 ok=True
+Prod planning      binSD=[0.2280,0.2465] printed 0.24 ok=True
+Order prior.       binSD=[0.2634,0.2789] printed 0.27 ok=True
+Facilities x applicant managers per facility: 53674*12.58 = 675218.92  range 674950.5499999999 675487.29
+--- Table A.3 (n=218) ---
+Students          total/218=944.647 printed mean 944.65 GRIM(total-consistent)=True {'sd_upper_bound': 2616.3939, 'sd_printed_min': 102.205, 'possible': True} {'sd_lower_bound': 626.1127, 'sd_printed_max': 102.21499999999999, 'possible': False}
+Students/yr       total/218=188.931 printed mean 188.93 GRIM(total-consistent)=True {'sd_upper_bound': 523.9894, 'sd_printed_min': 25.685000000000002, 'possible': True} {'sd_lower_bound': 125.2244, 'sd_printed_max': 25.695, 'possible': False}
+Students/section  total/218=0.183 printed mean 39.88 GRIM(total-consistent)=False {'sd_upper_bound': 2.4774, 'sd_printed_min': 2.325, 'possible': True} {'sd_lower_bound': 0.2427, 'sd_printed_max': 2.335, 'possible': True}
+Sections          total/218=23.615 printed mean 23.61 GRIM(total-consistent)=True {'sd_upper_bound': 65.4956, 'sd_printed_min': 12.444999999999999, 'possible': True} {'sd_lower_bound': 15.6532, 'sd_printed_max': 12.455, 'possible': False}
+Sections/yr       total/218=4.725 printed mean 4.72 GRIM(total-consistent)=True {'sd_upper_bound': 13.3008, 'sd_printed_min': 2.265, 'possible': True} {'sd_lower_bound': 3.2255, 'sd_printed_max': 2.275, 'possible': False}
+Faculty           total/218=7.872 printed mean 7.88 GRIM(total-consistent)=False {'sd_upper_bound': 28.6377, 'sd_printed_min': 16.705000000000002, 'possible': True} {'sd_lower_bound': 11.3741, 'sd_printed_max': 16.715, 'possible': True}
+Students/section check 205933/5148 = 40.00252525252525 ; 205933/5 = 41186.6 ; 5148/5 = 1029.6 ; 253/5 = 50.6
+--- Table A.33 vs Table 1 col 5 (both 205,933 admitted managers) ---
+Age         A.33=27.61 Table1 col5=27.29 diff=+0.32
+Education   A.33=18.34 Table1 col5=17.69 diff=+0.65
+Tenure      A.33=2.98 Table1 col5=3.36 diff=-0.38
+Employment  A.33=4.87 Table1 col5=5.18 diff=-0.31
+Econ        A.33=0.49 Table1 col5=0.48 diff=+0.01
+STEM        A.33=0.46 Table1 col5=0.46 diff=+0.00
+Other deg   A.33=0.07 Table1 col5=0.06 diff=+0.01
+Gender      A.33=0.86 Table1 col5=0.86 diff=+0.00
+White       A.33=0.91 Table1 col5=0.88 diff=+0.03
+Afro        A.33=0.07 Table1 col5=0.10 diff=-0.03
+Other race  A.33=0.02 Table1 col5=0.02 diff=+0.00
+Marital     A.33=0.53 Table1 col5=0.53 diff=+0.00
+Entry exam  A.33=86.52 Table1 col5=58.45 diff=+28.07
+A.33 Econ&Bus mean .49 SD .51: max SD for a [0,1] variable = 0.4999762133057624 -> impossible: True
+A.33 Value Added vs A.2 range {'sd_upper_bound': 682.1049, 'sd_printed_min': 1098.715, 'possible': False}
+A.33 Sales vs A.2 range {'sd_upper_bound': 459.2969, 'sd_printed_min': 1346.2849999999999, 'possible': False}

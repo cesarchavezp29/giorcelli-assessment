@@ -1,0 +1,104 @@
+paper,table,page,variable,check_type,mean,sd,min,max,n,scale,g1_mean,g2_mean,w2,note
+CCL2022,Table 1 (pop<=6000),42,Railroad access,binary,1.0,0.2,,,197,1,,,,share of towns
+CCL2022,Table 1 (pop>6000),42,Railroad access,binary,1.0,0.1,,,121,1,,,,share of towns
+CCL2022,Table 2 (pop<=6000),43,Turnover in bank cashier (1872-1881),binary,9.7,29.7,,,226,100,,,,percent of banks
+CCL2022,Table 2 (pop>6000),43,Turnover in bank cashier (1872-1881),binary,9.5,29.5,,,105,100,,,,percent of banks
+CCL2022,Table 2 (pop<=6000),43,Turnover in bank president (1872-1881),binary,8.5,27.9,,,224,100,,,,percent of banks
+CCL2022,Table 2 (pop>6000),43,Turnover in bank president (1872-1881),binary,4.7,21.3,,,106,100,,,,percent of banks
+CCL2022,Table 2 (pop<=6000),43,President and cashier are family (1872-1881),binary,9.1,28.8,,,232,100,,,,percent of banks
+CCL2022,Table 2 (pop>6000),43,President and cashier are family (1872-1881),binary,7.3,26.1,,,110,100,,,,percent of banks
+BleakleyFerrie2016,Table 1 (whole),43,Dummy for unique match to Smith (1838) list,binary,0.124,0.329,,,14375,1,,,,individual 0/1
+BleakleyFerrie2016,Table 1 (whole),43,Born in Georgia,binary,0.497,0.500,,,14375,1,,,,individual 0/1
+BleakleyFerrie2016,Table 1 (losers),43,Born in Georgia,binary,0.497,0.500,,,12592,1,,,,individual 0/1; n for subgroup approximated from whole N x winner share
+BleakleyFerrie2016,Table 1 (winners),43,Born in Georgia,binary,0.498,0.500,,,1783,1,,,,individual 0/1; n for subgroup approximated from whole N x winner share
+BleakleyFerrie2016,Table 1 (whole),43,Born in South Carolina,binary,0.212,0.408,,,14375,1,,,,individual 0/1
+BleakleyFerrie2016,Table 1 (losers),43,Born in South Carolina,binary,0.210,0.407,,,12592,1,,,,individual 0/1; n for subgroup approximated from whole N x winner share
+BleakleyFerrie2016,Table 1 (winners),43,Born in South Carolina,binary,0.222,0.416,,,1783,1,,,,individual 0/1; n for subgroup approximated from whole N x winner share
+BleakleyFerrie2016,Table 1 (whole),43,Born in North Carolina,binary,0.180,0.384,,,14375,1,,,,individual 0/1
+BleakleyFerrie2016,Table 1 (losers),43,Born in North Carolina,binary,0.180,0.384,,,12592,1,,,,individual 0/1; n for subgroup approximated from whole N x winner share
+BleakleyFerrie2016,Table 1 (winners),43,Born in North Carolina,binary,0.178,0.383,,,1783,1,,,,individual 0/1; n for subgroup approximated from whole N x winner share
+BleakleyFerrie2016,Table 1 (whole),43,Cannot read and write,binary,0.147,0.354,,,14340,1,,,,individual 0/1
+BleakleyFerrie2016,Table 1 (losers),43,Cannot read and write,binary,0.147,0.354,,,,1,,,,individual 0/1
+BleakleyFerrie2016,Table 1 (winners),43,Cannot read and write,binary,0.142,0.350,,,,1,,,,individual 0/1
+BleakleyFerrie2016,Table 1 (whole),43,Surname begins with M or O,binary,0.101,0.302,,,14375,1,,,,individual 0/1
+BleakleyFerrie2016,Table 1 (losers),43,Surname begins with M or O,binary,0.101,0.301,,,12592,1,,,,individual 0/1; n for subgroup approximated from whole N x winner share
+BleakleyFerrie2016,Table 1 (winners),43,Surname begins with M or O,binary,0.104,0.305,,,1783,1,,,,individual 0/1; n for subgroup approximated from whole N x winner share
+BleakleyFerrie2016,Table 1 (whole),44,School attendance among children aged 5-18,binary,0.342,0.474,,,47749,1,,,,individual 0/1
+BleakleyFerrie2016,Table 1 (losers),44,School attendance among children aged 5-18,binary,0.342,0.475,,,,1,,,,individual 0/1
+BleakleyFerrie2016,Table 1 (winners),44,School attendance among children aged 5-18,binary,0.341,0.474,,,,1,,,,individual 0/1
+BleakleyFerrie2016,Table 1 (whole),44,Spouse present in household,binary,0.806,0.395,,,14375,1,,,,individual 0/1
+BleakleyFerrie2016,Table 1 (losers),44,Spouse present in household,binary,0.804,0.397,,,12592,1,,,,individual 0/1; n for subgroup approximated from whole N x winner share
+BleakleyFerrie2016,Table 1 (winners),44,Spouse present in household,binary,0.820,0.384,,,1783,1,,,,individual 0/1; n for subgroup approximated from whole N x winner share
+BleakleyFerrie2016,Table 1 (whole),44,Spouse cannot read and write,binary,0.235,0.424,,,11563,1,,,,individual 0/1
+BleakleyFerrie2016,Table 1 (losers),44,Spouse cannot read and write,binary,0.236,0.424,,,,1,,,,individual 0/1
+BleakleyFerrie2016,Table 1 (winners),44,Spouse cannot read and write,binary,0.231,0.421,,,,1,,,,individual 0/1
+BleakleyFerrie2016,Table 1 (whole),44,Resides in Georgia,binary,0.723,0.447,,,14375,1,,,,individual 0/1
+BleakleyFerrie2016,Table 1 (losers),44,Resides in Georgia,binary,0.722,0.448,,,12592,1,,,,individual 0/1; n for subgroup approximated from whole N x winner share
+BleakleyFerrie2016,Table 1 (winners),44,Resides in Georgia,binary,0.729,0.445,,,1783,1,,,,individual 0/1; n for subgroup approximated from whole N x winner share
+BleakleyFerrie2016,Table 1 (whole),44,Resides in Alabama,binary,0.144,0.351,,,14375,1,,,,individual 0/1
+BleakleyFerrie2016,Table 1 (losers),44,Resides in Alabama,binary,0.144,0.351,,,12592,1,,,,individual 0/1; n for subgroup approximated from whole N x winner share
+BleakleyFerrie2016,Table 1 (winners),44,Resides in Alabama,binary,0.145,0.352,,,1783,1,,,,individual 0/1; n for subgroup approximated from whole N x winner share
+BleakleyFerrie2016,Table 1,43,"Age, in years",subgroup,51.2,,,,14375,1,51.3,50.9,0.124,"pooled vs losers/winners, winner share = printed mean of unique-match dummy, all N=14375"
+BleakleyFerrie2016,Table 1,43,Born in Georgia,subgroup,0.497,,,,14375,1,0.497,0.498,0.124,"pooled vs losers/winners, winner share = printed mean of unique-match dummy, all N=14375"
+BleakleyFerrie2016,Table 1,43,Born in South Carolina,subgroup,0.212,,,,14375,1,0.210,0.222,0.124,"pooled vs losers/winners, winner share = printed mean of unique-match dummy, all N=14375"
+BleakleyFerrie2016,Table 1,43,Born in North Carolina,subgroup,0.180,,,,14375,1,0.180,0.178,0.124,"pooled vs losers/winners, winner share = printed mean of unique-match dummy, all N=14375"
+BleakleyFerrie2016,Table 1,43,Number of Georgia-born children in three years prior,subgroup,1.333,,,,14375,1,1.333,1.332,0.124,"pooled vs losers/winners, winner share = printed mean of unique-match dummy, all N=14375"
+BleakleyFerrie2016,Table 1,43,Number of letters in surname,subgroup,6.19,,,,14375,1,6.20,6.13,0.124,"pooled vs losers/winners, winner share = printed mean of unique-match dummy, all N=14375"
+BleakleyFerrie2016,Table 1,43,Frequency with which surname appears in sample,subgroup,36.2,,,,14375,1,36.3,35.3,0.124,"pooled vs losers/winners, winner share = printed mean of unique-match dummy, all N=14375"
+BleakleyFerrie2016,Table 1,43,Surname begins with M or O,subgroup,0.101,,,,14375,1,0.101,0.104,0.124,"pooled vs losers/winners, winner share = printed mean of unique-match dummy, all N=14375"
+BleakleyFerrie2016,Table 1,44,Slave wealth,subgroup,1339.1,,,,14375,1,1297.3,1635.3,0.124,"pooled vs losers/winners, winner share = printed mean of unique-match dummy, all N=14375"
+BleakleyFerrie2016,Table 1,44,Number of children born after 1832 lottery,subgroup,3.955,,,,14375,1,3.930,4.135,0.124,"pooled vs losers/winners, winner share = printed mean of unique-match dummy, all N=14375"
+BleakleyFerrie2016,Table 1,44,Spouse present in household,subgroup,0.806,,,,14375,1,0.804,0.820,0.124,"pooled vs losers/winners, winner share = printed mean of unique-match dummy, all N=14375"
+BleakleyFerrie2016,Table 1,44,Resides in Georgia,subgroup,0.723,,,,14375,1,0.722,0.729,0.124,"pooled vs losers/winners, winner share = printed mean of unique-match dummy, all N=14375"
+BleakleyFerrie2016,Table 1,44,Resides in Alabama,subgroup,0.144,,,,14375,1,0.144,0.145,0.124,"pooled vs losers/winners, winner share = printed mean of unique-match dummy, all N=14375"
+AnejaXu2022,Table AX (non-black),69,College,binary,0.171,0.376,,,39219,1,,,,individual 0/1 (15+ years of schooling)
+AnejaXu2022,Table AX (non-black),69,High school,binary,0.419,0.429,,,39219,1,,,,individual 0/1 (11-14 years of schooling)
+AnejaXu2022,Table AX (non-black),69,Elementary,binary,0.142,0.349,,,39219,1,,,,individual 0/1 (3-7 years of schooling)
+Xu2018,Table 1 Panel A (pooled years),43,Peerage,binary,0.085,0.280,,,330,1,,,,governor 0/1 dummy; n = printed minimum 330 (most lenient)
+Xu2018,Table 1 Panel A (pooled years),43,Civil servant,binary,0.843,0.363,,,330,1,,,,governor 0/1 dummy; n = printed minimum 330 (most lenient)
+Xu2018,Table 1 Panel A (pooled years),43,Military,binary,0.439,0.496,,,330,1,,,,governor 0/1 dummy; n = printed minimum 330 (most lenient)
+Xu2018,Table 1 Panel A (pooled years),43,Politician,binary,0.087,0.283,,,330,1,,,,governor 0/1 dummy; n = printed minimum 330 (most lenient)
+Xu2018,Table 1 Panel A (pooled years),43,Eton,binary,0.109,0.312,,,330,1,,,,governor 0/1 dummy; n = printed minimum 330 (most lenient)
+Xu2018,Table 1 Panel A (pooled years),43,Oxford,binary,0.178,0.383,,,330,1,,,,governor 0/1 dummy; n = printed minimum 330 (most lenient)
+Xu2018,Table 1 Panel A (pooled years),43,Cambridge,binary,0.150,0.358,,,330,1,,,,governor 0/1 dummy; n = printed minimum 330 (most lenient)
+Xu2018,Table B7 (full governor sample),65,Peerage,binary,0.085,0.280,,,456,1,,,,governor 0/1 dummy
+Xu2018,Table B7 (full governor sample),65,Civil servant,binary,0.274,0.446,,,456,1,,,,governor 0/1 dummy
+Xu2018,Table B7 (full governor sample),65,Military,binary,0.360,0.480,,,456,1,,,,governor 0/1 dummy
+Xu2018,Table B7 (full governor sample),65,Politician,binary,0.087,0.283,,,456,1,,,,governor 0/1 dummy
+Xu2018,Table B7 (full governor sample),65,Eton,binary,0.109,0.312,,,456,1,,,,governor 0/1 dummy
+Xu2018,Table B7 (full governor sample),65,Oxford,binary,0.178,0.383,,,456,1,,,,governor 0/1 dummy
+Xu2018,Table B7 (full governor sample),65,Cambridge,binary,0.150,0.358,,,456,1,,,,governor 0/1 dummy
+Xu2018,Table B7 (full governor sample),65,Award received,binary_ambiguous,0.020,0.058,,,456,1,,,,"described as share of governors receiving GCMG/GCB; may be a per-governor fraction, so not treated as clearly binary"
+Xu2018,Table 1 Panel A (1860),43,Peerage,grim_ambiguous_n,0.047,,,,22-42,1,,,,share of 0/1 dummy; exact n not printed (only N and minimum N across variables)
+Xu2018,Table 1 Panel A (1900),43,Peerage,grim_ambiguous_n,0.157,,,,29-38,1,,,,share of 0/1 dummy; exact n not printed (only N and minimum N across variables)
+Xu2018,Table 1 Panel A (1930),43,Peerage,grim_ambiguous_n,0.027,,,,29-37,1,,,,share of 0/1 dummy; exact n not printed (only N and minimum N across variables)
+Xu2018,Table 1 Panel A (1960),43,Peerage,grim_ambiguous_n,0.000,,,,9-10,1,,,,share of 0/1 dummy; exact n not printed (only N and minimum N across variables)
+Xu2018,Table 1 Panel A (1860),43,Civil servant,grim_ambiguous_n,0.809,,,,22-42,1,,,,share of 0/1 dummy; exact n not printed (only N and minimum N across variables)
+Xu2018,Table 1 Panel A (1900),43,Civil servant,grim_ambiguous_n,0.921,,,,29-38,1,,,,share of 0/1 dummy; exact n not printed (only N and minimum N across variables)
+Xu2018,Table 1 Panel A (1930),43,Civil servant,grim_ambiguous_n,0.810,,,,29-37,1,,,,share of 0/1 dummy; exact n not printed (only N and minimum N across variables)
+Xu2018,Table 1 Panel A (1960),43,Civil servant,grim_ambiguous_n,1.000,,,,9-10,1,,,,share of 0/1 dummy; exact n not printed (only N and minimum N across variables)
+Xu2018,Table 1 Panel A (1860),43,Military,grim_ambiguous_n,0.416,,,,22-42,1,,,,share of 0/1 dummy; exact n not printed (only N and minimum N across variables)
+Xu2018,Table 1 Panel A (1900),43,Military,grim_ambiguous_n,0.424,,,,29-38,1,,,,share of 0/1 dummy; exact n not printed (only N and minimum N across variables)
+Xu2018,Table 1 Panel A (1930),43,Military,grim_ambiguous_n,0.333,,,,29-37,1,,,,share of 0/1 dummy; exact n not printed (only N and minimum N across variables)
+Xu2018,Table 1 Panel A (1960),43,Military,grim_ambiguous_n,0.200,,,,9-10,1,,,,share of 0/1 dummy; exact n not printed (only N and minimum N across variables)
+Xu2018,Table 1 Panel A (1860),43,Politician,grim_ambiguous_n,0.166,,,,22-42,1,,,,share of 0/1 dummy; exact n not printed (only N and minimum N across variables)
+Xu2018,Table 1 Panel A (1900),43,Politician,grim_ambiguous_n,0.131,,,,29-38,1,,,,share of 0/1 dummy; exact n not printed (only N and minimum N across variables)
+Xu2018,Table 1 Panel A (1930),43,Politician,grim_ambiguous_n,0.027,,,,29-37,1,,,,share of 0/1 dummy; exact n not printed (only N and minimum N across variables)
+Xu2018,Table 1 Panel A (1960),43,Politician,grim_ambiguous_n,0.000,,,,9-10,1,,,,share of 0/1 dummy; exact n not printed (only N and minimum N across variables)
+Xu2018,Table 1 Panel A (1860),43,Eton,grim_ambiguous_n,0.125,,,,22-42,1,,,,share of 0/1 dummy; exact n not printed (only N and minimum N across variables)
+Xu2018,Table 1 Panel A (1900),43,Eton,grim_ambiguous_n,0.068,,,,29-38,1,,,,share of 0/1 dummy; exact n not printed (only N and minimum N across variables)
+Xu2018,Table 1 Panel A (1930),43,Eton,grim_ambiguous_n,0.068,,,,29-37,1,,,,share of 0/1 dummy; exact n not printed (only N and minimum N across variables)
+Xu2018,Table 1 Panel A (1960),43,Eton,grim_ambiguous_n,0.111,,,,9-10,1,,,,share of 0/1 dummy; exact n not printed (only N and minimum N across variables)
+Xu2018,Table 1 Panel A (1860),43,Oxford,grim_ambiguous_n,0.136,,,,22-42,1,,,,share of 0/1 dummy; exact n not printed (only N and minimum N across variables)
+Xu2018,Table 1 Panel A (1900),43,Oxford,grim_ambiguous_n,0.151,,,,29-38,1,,,,share of 0/1 dummy; exact n not printed (only N and minimum N across variables)
+Xu2018,Table 1 Panel A (1930),43,Oxford,grim_ambiguous_n,0.303,,,,29-37,1,,,,share of 0/1 dummy; exact n not printed (only N and minimum N across variables)
+Xu2018,Table 1 Panel A (1960),43,Oxford,grim_ambiguous_n,0.100,,,,9-10,1,,,,share of 0/1 dummy; exact n not printed (only N and minimum N across variables)
+Xu2018,Table 1 Panel A (1860),43,Cambridge,grim_ambiguous_n,0.103,,,,22-42,1,,,,share of 0/1 dummy; exact n not printed (only N and minimum N across variables)
+Xu2018,Table 1 Panel A (1900),43,Cambridge,grim_ambiguous_n,0.171,,,,29-38,1,,,,share of 0/1 dummy; exact n not printed (only N and minimum N across variables)
+Xu2018,Table 1 Panel A (1930),43,Cambridge,grim_ambiguous_n,0.242,,,,29-37,1,,,,share of 0/1 dummy; exact n not printed (only N and minimum N across variables)
+Xu2018,Table 1 Panel A (1960),43,Cambridge,grim_ambiguous_n,0.600,,,,9-10,1,,,,share of 0/1 dummy; exact n not printed (only N and minimum N across variables)
+Xu2018,Table B9,67,Connected years 1854-1930,grim,12.979,,,,48,1,,,,"count of years per region, integer"
+Xu2018,Table B9,67,Connected years 1931-1966,grim,2.959,,,,49,1,,,,"count of years per region, integer"
+CantoniDittmarYuchtman2018,Table A3 (pre 1470-1517),56,Indicator: church size recorded,binary,0.18,0.38,,,125,1,,,,construction-event 0/1
+CantoniDittmarYuchtman2018,Table A3 (post 1518-1600),56,Indicator: church size recorded,binary,0.08,0.27,,,88,1,,,,construction-event 0/1
+CantoniDittmarYuchtman2018,Table A3 (post 1518-1600),56,Indicator: church size recorded,grim,0.08,,,,88,1,,,,share of 88 events; 7 recorded per next row

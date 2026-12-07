@@ -1,0 +1,38 @@
+TWI Table 1: N=11575, trained=6056 (text p.14), weight trained = 0.5232
+Plants                    SDub=4.9416     sdOK=True  pooled=6.080 range[6.075,6.085] printed=6.08 poolOK=True  p-range[0.396,0.777] printed=.588 pOK=True
+Employees                 SDub=2252.7499  sdOK=True  pooled=1038.316 range[1038.311,1038.321] printed=1038.32 poolOK=True  p-range[0.692,0.694] printed=.686 pOK=False
+Foundation year           SDub=10.0876    sdOK=True  pooled=1931.003 range[1930.998,1931.008] printed=1931 poolOK=True  p-range[0.150,0.249] printed=.229 pOK=True
+Agriculture               SDub=0.1838     sdOK=True  pooled=0.030 range[0.025,0.035] printed=.03 poolOK=True  p-range[0.001,1.000] printed=.678 pOK=True  binarySD[0.156,0.184] printed=.16 binOK=True
+Manufacturing             SDub=0.3521     sdOK=True  pooled=0.860 range[0.855,0.865] printed=.86 poolOK=True  p-range[0.114,1.000] printed=.746 pOK=True  binarySD[0.342,0.352] printed=.34 binOK=True
+Transportation            SDub=0.2932     sdOK=True  pooled=0.090 range[0.085,0.095] printed=.09 poolOK=True  p-range[0.064,1.000] printed=.400 pOK=True  binarySD[0.279,0.293] printed=.29 binOK=True
+Services                  SDub=0.1561     sdOK=True  pooled=0.020 range[0.015,0.025] printed=.02 poolOK=True  p-range[0.000,1.000] printed=.624 pOK=True  binarySD[0.122,0.156] printed=.14 binOK=True
+Sales                     SDub=518.3358   sdOK=True  pooled=191.780 range[191.775,191.785] printed=191.78 poolOK=True  p-range[0.452,0.460] printed=.444 pOK=False
+Current assets            SDub=44.6717    sdOK=True  pooled=18.403 range[18.398,18.408] printed=18.40 poolOK=True  p-range[0.315,0.384] printed=.341 pOK=True
+Total assets              SDub=186.1631   sdOK=True  pooled=64.452 range[64.447,64.457] printed=64.45 poolOK=True  p-range[0.803,0.835] printed=.808 pOK=True
+TFP                       SDub=1.175      sdOK=True  pooled=3.865 range[3.860,3.870] printed=3.87 poolOK=True  p-range[0.028,1.000] printed=.316 pOK=True
+ROA                       SDub=0.0424     sdOK=True  pooled=0.030 range[0.025,0.035] printed=.03 poolOK=True  p-range[0.000,1.000] printed=.010 pOK=True
+Inventory                 SDub=41.0464    sdOK=True  pooled=15.370 range[15.365,15.375] printed=15.37 poolOK=True  p-range[0.796,0.931] printed=.854 pOK=True
+Injuries                  SDub=32.1935    sdOK=True  pooled=10.397 range[10.392,10.402] printed=10.40 poolOK=True  p-range[0.113,0.170] printed=.141 pOK=True
+Repairs                   SDub=48.9236    sdOK=True  pooled=15.375 range[15.370,15.380] printed=15.37 poolOK=True  p-range[0.120,0.160] printed=.134 pOK=True
+Bonus payments            SDub=26.3649    sdOK=True  pooled=8.268 range[8.263,8.273] printed=8.27 poolOK=True  p-range[0.137,0.223] printed=.176 pOK=True
+Share African Americans   SDub=0.06       sdOK=True  pooled=0.060 range[0.055,0.065] printed=.06 poolOK=True  p-range[0.000,1.000] printed=.180 pOK=True
+Share women               SDub=0.045      sdOK=True  pooled=0.050 range[0.045,0.055] printed=.05 poolOK=True  p-range[0.000,1.000] printed=.703 pOK=True
+Years of education        SDub=3.5001     sdOK=True  pooled=8.510 range[8.505,8.515] printed=8.51 poolOK=True  p-range[0.236,0.693] printed=.457 pOK=True
+Age of workforce          SDub=8.1198     sdOK=True  pooled=28.979 range[28.974,28.984] printed=28.98 poolOK=True  p-range[0.447,0.648] printed=.611 pOK=True
+Share drafted             SDub=0.105      sdOK=True  pooled=0.230 range[0.225,0.235] printed=.23 poolOK=True  p-range[0.000,1.000] printed=.180 pOK=True
+Switched 2-digit          SDub=0.4958     sdOK=True  pooled=0.570 range[0.565,0.575] printed=.57 poolOK=True  p-range[0.283,1.000] printed=.556 pOK=True  binarySD[0.494,0.496] printed=.50 binOK=True
+Switched 1-digit          SDub=0.4841     sdOK=True  pooled=0.375 range[0.370,0.380] printed=.37 poolOK=True  p-range[0.025,1.000] printed=.257 pOK=True  binarySD[0.481,0.484] printed=.48 binOK=True
+No. contracts             SDub=10.1813    sdOK=True  pooled=0.680 range[0.675,0.685] printed=.68 poolOK=True  p-range[0.837,1.000] printed=.719 pOK=False
+Value contracts           SDub=825.3475   sdOK=True  pooled=25.114 range[25.109,25.119] printed=25.11 poolOK=True  p-range[0.631,0.633] printed=.507 pOK=False
+Table 1 p-values: n= 25  <.05: 1  <.10: 1  KS vs U(0,1): KstestResult(statistic=np.float64(0.17400000000000004), pvalue=np.float64(0.390378458297556), statistic_location=np.float64(0.746), statistic_sign=np.int8(1))
+Implied trained share from Value contracts: 0.5249042145593875  vs 6056/11575 = 0.5231965442764579
+Implied pooled value contracts with printed group means: 25.114457019438447
+Value contracts max z = 92.55940070304767  max possible z for n=11575: sqrt(n-1)= 107.58252646224665
+Single obs at max contributes SD: 252.0932617205022
+Text: 12,018,503 workers / 60,521 establishments = 198.58401216106805 ; 11575*1038.32 = 12018554.0 ; .86*11575*6.08 = 60523.36
+Text: 25,393 eligible - 11,575 applicants = 13818  (text p.15 says 13,857 nonapplicants; A15 note says 13,818)
+Table 2: n=40 <.05=0 (exp 2.0, binom P(<=k)=0.129, P(>=k)=1.000) <.10=2 >.90=2 KS=0.422
+Table A2 all: n=160 <.05=7 (exp 8.0, binom P(<=k)=0.449, P(>=k)=0.693) <.10=18 >.90=12 KS=0.244
+A2 panels A-B: n=64 <.05=0 (exp 3.2, binom P(<=k)=0.038, P(>=k)=1.000) <.10=0 >.90=7 KS=0.001
+A2 panels C-E: n=96 <.05=7 (exp 4.8, binom P(<=k)=0.892, P(>=k)=0.205) <.10=18 >.90=5 KS=0.182
+A2 count of rows with 8 values: 20.0

@@ -1,0 +1,257 @@
+D:\Giorcelli_Audit\code\opera_round6_treatment.py:134: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  s_w = w.groupby(["state", "year"]).apply(lambda z: np.average(z.d, weights=z.w)).rename("d_w")
+C:\Users\User\AppData\Local\Programs\Python\Python311\Lib\site-packages\statsmodels\regression\linear_model.py:1884: RuntimeWarning: invalid value encountered in sqrt
+  return np.sqrt(np.diag(self.cov_params()))
+C:\Users\User\AppData\Local\Programs\Python\Python311\Lib\site-packages\statsmodels\regression\linear_model.py:1884: RuntimeWarning: invalid value encountered in sqrt
+  return np.sqrt(np.diag(self.cov_params()))
+C:\Users\User\AppData\Local\Programs\Python\Python311\Lib\site-packages\statsmodels\regression\linear_model.py:1884: RuntimeWarning: invalid value encountered in sqrt
+  return np.sqrt(np.diag(self.cov_params()))
+C:\Users\User\AppData\Local\Programs\Python\Python311\Lib\site-packages\statsmodels\regression\linear_model.py:1884: RuntimeWarning: invalid value encountered in sqrt
+  return np.sqrt(np.diag(self.cov_params()))
+C:\Users\User\AppData\Local\Programs\Python\Python311\Lib\site-packages\statsmodels\regression\linear_model.py:1884: RuntimeWarning: invalid value encountered in sqrt
+  return np.sqrt(np.diag(self.cov_params()))
+C:\Users\User\AppData\Local\Programs\Python\Python311\Lib\site-packages\statsmodels\regression\linear_model.py:1884: RuntimeWarning: invalid value encountered in sqrt
+  return np.sqrt(np.diag(self.cov_params()))
+C:\Users\User\AppData\Local\Programs\Python\Python311\Lib\site-packages\statsmodels\regression\linear_model.py:1884: RuntimeWarning: invalid value encountered in sqrt
+  return np.sqrt(np.diag(self.cov_params()))
+C:\Users\User\AppData\Local\Programs\Python\Python311\Lib\site-packages\statsmodels\regression\linear_model.py:1884: RuntimeWarning: invalid value encountered in sqrt
+  return np.sqrt(np.diag(self.cov_params()))
+D:\Giorcelli_Audit\code\opera_round6_treatment.py:134: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  s_w = w.groupby(["state", "year"]).apply(lambda z: np.average(z.d, weights=z.w)).rename("d_w")
+C:\Users\User\AppData\Local\Programs\Python\Python311\Lib\site-packages\statsmodels\regression\linear_model.py:1884: RuntimeWarning: invalid value encountered in sqrt
+  return np.sqrt(np.diag(self.cov_params()))
+C:\Users\User\AppData\Local\Programs\Python\Python311\Lib\site-packages\statsmodels\regression\linear_model.py:1884: RuntimeWarning: invalid value encountered in sqrt
+  return np.sqrt(np.diag(self.cov_params()))
+C:\Users\User\AppData\Local\Programs\Python\Python311\Lib\site-packages\statsmodels\regression\linear_model.py:1884: RuntimeWarning: invalid value encountered in sqrt
+  return np.sqrt(np.diag(self.cov_params()))
+C:\Users\User\AppData\Local\Programs\Python\Python311\Lib\site-packages\statsmodels\regression\linear_model.py:1884: RuntimeWarning: invalid value encountered in sqrt
+  return np.sqrt(np.diag(self.cov_params()))
+C:\Users\User\AppData\Local\Programs\Python\Python311\Lib\site-packages\statsmodels\regression\linear_model.py:1884: RuntimeWarning: invalid value encountered in sqrt
+  return np.sqrt(np.diag(self.cov_params()))
+C:\Users\User\AppData\Local\Programs\Python\Python311\Lib\site-packages\statsmodels\regression\linear_model.py:1884: RuntimeWarning: invalid value encountered in sqrt
+  return np.sqrt(np.diag(self.cov_params()))
+C:\Users\User\AppData\Local\Programs\Python\Python311\Lib\site-packages\statsmodels\regression\linear_model.py:1884: RuntimeWarning: invalid value encountered in sqrt
+  return np.sqrt(np.diag(self.cov_params()))
+C:\Users\User\AppData\Local\Programs\Python\Python311\Lib\site-packages\statsmodels\regression\linear_model.py:1884: RuntimeWarning: invalid value encountered in sqrt
+  return np.sqrt(np.diag(self.cov_params()))
+D:\Giorcelli_Audit\code\opera_round6_treatment.py:134: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  s_w = w.groupby(["state", "year"]).apply(lambda z: np.average(z.d, weights=z.w)).rename("d_w")
+D:\Giorcelli_Audit\code\opera_round6_treatment.py:134: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  s_w = w.groupby(["state", "year"]).apply(lambda z: np.average(z.d, weights=z.w)).rename("d_w")
+D:\Giorcelli_Audit\code\opera_round6_treatment.py:134: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  s_w = w.groupby(["state", "year"]).apply(lambda z: np.average(z.d, weights=z.w)).rename("d_w")
+D:\Giorcelli_Audit\code\opera_round6_treatment.py:134: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  s_w = w.groupby(["state", "year"]).apply(lambda z: np.average(z.d, weights=z.w)).rename("d_w")
+D:\Giorcelli_Audit\code\opera_round6_treatment.py:134: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  s_w = w.groupby(["state", "year"]).apply(lambda z: np.average(z.d, weights=z.w)).rename("d_w")
+D:\Giorcelli_Audit\code\opera_round6_treatment.py:134: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  s_w = w.groupby(["state", "year"]).apply(lambda z: np.average(z.d, weights=z.w)).rename("d_w")
+D:\Giorcelli_Audit\code\opera_round6_treatment.py:134: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  s_w = w.groupby(["state", "year"]).apply(lambda z: np.average(z.d, weights=z.w)).rename("d_w")
+D:\Giorcelli_Audit\code\opera_round6_treatment.py:134: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  s_w = w.groupby(["state", "year"]).apply(lambda z: np.average(z.d, weights=z.w)).rename("d_w")
+D:\Giorcelli_Audit\code\opera_round6_treatment.py:134: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  s_w = w.groupby(["state", "year"]).apply(lambda z: np.average(z.d, weights=z.w)).rename("d_w")
+D:\Giorcelli_Audit\code\opera_round6_treatment.py:134: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  s_w = w.groupby(["state", "year"]).apply(lambda z: np.average(z.d, weights=z.w)).rename("d_w")
+D:\Giorcelli_Audit\code\opera_round6_treatment.py:134: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  s_w = w.groupby(["state", "year"]).apply(lambda z: np.average(z.d, weights=z.w)).rename("d_w")
+D:\Giorcelli_Audit\code\opera_round6_treatment.py:134: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  s_w = w.groupby(["state", "year"]).apply(lambda z: np.average(z.d, weights=z.w)).rename("d_w")
+D:\Giorcelli_Audit\code\opera_round6_treatment.py:134: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  s_w = w.groupby(["state", "year"]).apply(lambda z: np.average(z.d, weights=z.w)).rename("d_w")
+D:\Giorcelli_Audit\code\opera_round6_treatment.py:134: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  s_w = w.groupby(["state", "year"]).apply(lambda z: np.average(z.d, weights=z.w)).rename("d_w")
+D:\Giorcelli_Audit\code\opera_round6_treatment.py:134: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  s_w = w.groupby(["state", "year"]).apply(lambda z: np.average(z.d, weights=z.w)).rename("d_w")
+D:\Giorcelli_Audit\code\opera_round6_treatment.py:134: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  s_w = w.groupby(["state", "year"]).apply(lambda z: np.average(z.d, weights=z.w)).rename("d_w")
+D:\Giorcelli_Audit\code\opera_round6_treatment.py:134: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  s_w = w.groupby(["state", "year"]).apply(lambda z: np.average(z.d, weights=z.w)).rename("d_w")
+D:\Giorcelli_Audit\code\opera_round6_treatment.py:134: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  s_w = w.groupby(["state", "year"]).apply(lambda z: np.average(z.d, weights=z.w)).rename("d_w")
+D:\Giorcelli_Audit\code\opera_round6_treatment.py:134: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  s_w = w.groupby(["state", "year"]).apply(lambda z: np.average(z.d, weights=z.w)).rename("d_w")
+D:\Giorcelli_Audit\code\opera_round6_treatment.py:134: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  s_w = w.groupby(["state", "year"]).apply(lambda z: np.average(z.d, weights=z.w)).rename("d_w")
+D:\Giorcelli_Audit\code\opera_round6_treatment.py:134: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  s_w = w.groupby(["state", "year"]).apply(lambda z: np.average(z.d, weights=z.w)).rename("d_w")
+D:\Giorcelli_Audit\code\opera_round6_treatment.py:134: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  s_w = w.groupby(["state", "year"]).apply(lambda z: np.average(z.d, weights=z.w)).rename("d_w")
+D:\Giorcelli_Audit\code\opera_round6_treatment.py:134: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  s_w = w.groupby(["state", "year"]).apply(lambda z: np.average(z.d, weights=z.w)).rename("d_w")
+D:\Giorcelli_Audit\code\opera_round6_treatment.py:134: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  s_w = w.groupby(["state", "year"]).apply(lambda z: np.average(z.d, weights=z.w)).rename("d_w")
+D:\Giorcelli_Audit\code\opera_round6_treatment.py:134: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  s_w = w.groupby(["state", "year"]).apply(lambda z: np.average(z.d, weights=z.w)).rename("d_w")
+D:\Giorcelli_Audit\code\opera_round6_treatment.py:134: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  s_w = w.groupby(["state", "year"]).apply(lambda z: np.average(z.d, weights=z.w)).rename("d_w")
+D:\Giorcelli_Audit\code\opera_round6_treatment.py:134: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  s_w = w.groupby(["state", "year"]).apply(lambda z: np.average(z.d, weights=z.w)).rename("d_w")
+D:\Giorcelli_Audit\code\opera_round6_treatment.py:134: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  s_w = w.groupby(["state", "year"]).apply(lambda z: np.average(z.d, weights=z.w)).rename("d_w")
+D:\Giorcelli_Audit\code\opera_round6_treatment.py:134: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  s_w = w.groupby(["state", "year"]).apply(lambda z: np.average(z.d, weights=z.w)).rename("d_w")
+D:\Giorcelli_Audit\code\opera_round6_treatment.py:134: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  s_w = w.groupby(["state", "year"]).apply(lambda z: np.average(z.d, weights=z.w)).rename("d_w")
+D:\Giorcelli_Audit\code\opera_round6_treatment.py:134: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  s_w = w.groupby(["state", "year"]).apply(lambda z: np.average(z.d, weights=z.w)).rename("d_w")
+D:\Giorcelli_Audit\code\opera_round6_treatment.py:134: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  s_w = w.groupby(["state", "year"]).apply(lambda z: np.average(z.d, weights=z.w)).rename("d_w")
+D:\Giorcelli_Audit\code\opera_round6_treatment.py:134: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  s_w = w.groupby(["state", "year"]).apply(lambda z: np.average(z.d, weights=z.w)).rename("d_w")
+D:\Giorcelli_Audit\code\opera_round6_treatment.py:134: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  s_w = w.groupby(["state", "year"]).apply(lambda z: np.average(z.d, weights=z.w)).rename("d_w")
+D:\Giorcelli_Audit\code\opera_round6_treatment.py:134: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  s_w = w.groupby(["state", "year"]).apply(lambda z: np.average(z.d, weights=z.w)).rename("d_w")
+D:\Giorcelli_Audit\code\opera_round6_treatment.py:134: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  s_w = w.groupby(["state", "year"]).apply(lambda z: np.average(z.d, weights=z.w)).rename("d_w")
+D:\Giorcelli_Audit\code\opera_round6_treatment.py:134: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  s_w = w.groupby(["state", "year"]).apply(lambda z: np.average(z.d, weights=z.w)).rename("d_w")
+D:\Giorcelli_Audit\code\opera_round6_treatment.py:134: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  s_w = w.groupby(["state", "year"]).apply(lambda z: np.average(z.d, weights=z.w)).rename("d_w")
+D:\Giorcelli_Audit\code\opera_round6_treatment.py:134: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  s_w = w.groupby(["state", "year"]).apply(lambda z: np.average(z.d, weights=z.w)).rename("d_w")
+D:\Giorcelli_Audit\code\opera_round6_treatment.py:134: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  s_w = w.groupby(["state", "year"]).apply(lambda z: np.average(z.d, weights=z.w)).rename("d_w")
+D:\Giorcelli_Audit\code\opera_round6_treatment.py:134: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  s_w = w.groupby(["state", "year"]).apply(lambda z: np.average(z.d, weights=z.w)).rename("d_w")
+D:\Giorcelli_Audit\code\opera_round6_treatment.py:134: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  s_w = w.groupby(["state", "year"]).apply(lambda z: np.average(z.d, weights=z.w)).rename("d_w")
+D:\Giorcelli_Audit\code\opera_round6_treatment.py:134: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  s_w = w.groupby(["state", "year"]).apply(lambda z: np.average(z.d, weights=z.w)).rename("d_w")
+D:\Giorcelli_Audit\code\opera_round6_treatment.py:134: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  s_w = w.groupby(["state", "year"]).apply(lambda z: np.average(z.d, weights=z.w)).rename("d_w")
+D:\Giorcelli_Audit\code\opera_round6_treatment.py:134: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  s_w = w.groupby(["state", "year"]).apply(lambda z: np.average(z.d, weights=z.w)).rename("d_w")
+D:\Giorcelli_Audit\code\opera_round6_treatment.py:134: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  s_w = w.groupby(["state", "year"]).apply(lambda z: np.average(z.d, weights=z.w)).rename("d_w")
+D:\Giorcelli_Audit\code\opera_round6_treatment.py:134: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  s_w = w.groupby(["state", "year"]).apply(lambda z: np.average(z.d, weights=z.w)).rename("d_w")
+D:\Giorcelli_Audit\code\opera_round6_treatment.py:134: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  s_w = w.groupby(["state", "year"]).apply(lambda z: np.average(z.d, weights=z.w)).rename("d_w")
+D:\Giorcelli_Audit\code\opera_round6_treatment.py:134: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  s_w = w.groupby(["state", "year"]).apply(lambda z: np.average(z.d, weights=z.w)).rename("d_w")
+D:\Giorcelli_Audit\code\opera_round6_treatment.py:134: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  s_w = w.groupby(["state", "year"]).apply(lambda z: np.average(z.d, weights=z.w)).rename("d_w")
+D:\Giorcelli_Audit\code\opera_round6_treatment.py:134: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  s_w = w.groupby(["state", "year"]).apply(lambda z: np.average(z.d, weights=z.w)).rename("d_w")
+D:\Giorcelli_Audit\code\opera_round6_treatment.py:134: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  s_w = w.groupby(["state", "year"]).apply(lambda z: np.average(z.d, weights=z.w)).rename("d_w")
+D:\Giorcelli_Audit\code\opera_round6_treatment.py:134: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  s_w = w.groupby(["state", "year"]).apply(lambda z: np.average(z.d, weights=z.w)).rename("d_w")
+D:\Giorcelli_Audit\code\opera_round6_treatment.py:134: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  s_w = w.groupby(["state", "year"]).apply(lambda z: np.average(z.d, weights=z.w)).rename("d_w")
+D:\Giorcelli_Audit\code\opera_round6_treatment.py:134: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  s_w = w.groupby(["state", "year"]).apply(lambda z: np.average(z.d, weights=z.w)).rename("d_w")
+D:\Giorcelli_Audit\code\opera_round6_treatment.py:134: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  s_w = w.groupby(["state", "year"]).apply(lambda z: np.average(z.d, weights=z.w)).rename("d_w")
+D:\Giorcelli_Audit\code\opera_round6_treatment.py:134: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  s_w = w.groupby(["state", "year"]).apply(lambda z: np.average(z.d, weights=z.w)).rename("d_w")
+D:\Giorcelli_Audit\code\opera_round6_treatment.py:134: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  s_w = w.groupby(["state", "year"]).apply(lambda z: np.average(z.d, weights=z.w)).rename("d_w")
+D:\Giorcelli_Audit\code\opera_round6_treatment.py:134: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  s_w = w.groupby(["state", "year"]).apply(lambda z: np.average(z.d, weights=z.w)).rename("d_w")
+D:\Giorcelli_Audit\code\opera_round6_treatment.py:134: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  s_w = w.groupby(["state", "year"]).apply(lambda z: np.average(z.d, weights=z.w)).rename("d_w")
+D:\Giorcelli_Audit\code\opera_round6_treatment.py:134: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  s_w = w.groupby(["state", "year"]).apply(lambda z: np.average(z.d, weights=z.w)).rename("d_w")
+D:\Giorcelli_Audit\code\opera_round6_treatment.py:134: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  s_w = w.groupby(["state", "year"]).apply(lambda z: np.average(z.d, weights=z.w)).rename("d_w")
+D:\Giorcelli_Audit\code\opera_round6_treatment.py:134: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  s_w = w.groupby(["state", "year"]).apply(lambda z: np.average(z.d, weights=z.w)).rename("d_w")
+D:\Giorcelli_Audit\code\opera_round6_treatment.py:134: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  s_w = w.groupby(["state", "year"]).apply(lambda z: np.average(z.d, weights=z.w)).rename("d_w")
+D:\Giorcelli_Audit\code\opera_round6_treatment.py:134: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  s_w = w.groupby(["state", "year"]).apply(lambda z: np.average(z.d, weights=z.w)).rename("d_w")
+D:\Giorcelli_Audit\code\opera_round6_treatment.py:134: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  s_w = w.groupby(["state", "year"]).apply(lambda z: np.average(z.d, weights=z.w)).rename("d_w")
+D:\Giorcelli_Audit\code\opera_round6_treatment.py:134: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  s_w = w.groupby(["state", "year"]).apply(lambda z: np.average(z.d, weights=z.w)).rename("d_w")
+D:\Giorcelli_Audit\code\opera_round6_treatment.py:134: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  s_w = w.groupby(["state", "year"]).apply(lambda z: np.average(z.d, weights=z.w)).rename("d_w")
+D:\Giorcelli_Audit\code\opera_round6_treatment.py:134: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  s_w = w.groupby(["state", "year"]).apply(lambda z: np.average(z.d, weights=z.w)).rename("d_w")
+D:\Giorcelli_Audit\code\opera_round6_treatment.py:134: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  s_w = w.groupby(["state", "year"]).apply(lambda z: np.average(z.d, weights=z.w)).rename("d_w")
+D:\Giorcelli_Audit\code\opera_round6_treatment.py:134: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  s_w = w.groupby(["state", "year"]).apply(lambda z: np.average(z.d, weights=z.w)).rename("d_w")
+D:\Giorcelli_Audit\code\opera_round6_treatment.py:134: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  s_w = w.groupby(["state", "year"]).apply(lambda z: np.average(z.d, weights=z.w)).rename("d_w")
+D:\Giorcelli_Audit\code\opera_round6_treatment.py:134: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  s_w = w.groupby(["state", "year"]).apply(lambda z: np.average(z.d, weights=z.w)).rename("d_w")
+D:\Giorcelli_Audit\code\opera_round6_treatment.py:134: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  s_w = w.groupby(["state", "year"]).apply(lambda z: np.average(z.d, weights=z.w)).rename("d_w")
+D:\Giorcelli_Audit\code\opera_round6_treatment.py:134: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  s_w = w.groupby(["state", "year"]).apply(lambda z: np.average(z.d, weights=z.w)).rename("d_w")
+D:\Giorcelli_Audit\code\opera_round6_treatment.py:134: DeprecationWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+  s_w = w.groupby(["state", "year"]).apply(lambda z: np.average(z.d, weights=z.w)).rename("d_w")
+tests passed
+data diagnostics: {'records_B': 2083, 'records_dedup_after_alias': 2083, 'extra_duplicates': 0, 'unmatched_places': 95, 'unmatched_records': 1054}
+benchmarks A and B reproduced (OLS 2.242, Poisson 0.627, Corago 2.708 / 2.825)
+rows 608 | distinct treatment vectors 55 | Poisson not converged 0 | fits with warnings 0
+                                  scenario design    outcome  ols_b  ols_se_cl  pois_rel  pois_rel_lo_cl_t7  pois_rel_hi_cl_t7
+                                     PAPER    S24  paper (C)  2.242      0.993     0.872             -0.295              3.969
+                                     PAPER    S24 Corago (D)  2.708      3.259     0.605             -0.386              3.197
+                                     PAPER CITY24  paper (C)  0.368      0.273     0.872             -0.263              3.757
+                                     PAPER CITY24 Corago (D)  0.981      0.794     0.605             -0.360              3.020
+                                  H1 | low    S24  paper (C)  1.039      0.765     0.463             -0.197              1.665
+                                  H1 | low    S24 Corago (D)  1.775      1.912     0.438             -0.299              1.951
+                                  H1 | low CITY24  paper (C)  0.163      0.193     0.382             -0.202              1.393
+                                  H1 | low CITY24 Corago (D)  0.643      0.578     0.396             -0.268              1.664
+         H1 | low, Verona 1801-06 excluded    S24  paper (C)  1.118      0.758     0.522             -0.138              1.689
+         H1 | low, Verona 1801-06 excluded    S24 Corago (D)  1.931      1.846     0.477             -0.272              1.998
+         H1 | low, Verona 1801-06 excluded CITY24  paper (C)  0.179      0.192     0.415             -0.163              1.393
+         H1 | low, Verona 1801-06 excluded CITY24 Corago (D)  0.684      0.576     0.411             -0.256              1.676
+                              H1 | allhigh    S24  paper (C)  1.096      0.873     0.479             -0.169              1.631
+                              H1 | allhigh    S24 Corago (D)  1.675      2.032     0.408             -0.340              2.004
+                              H1 | allhigh CITY24  paper (C)  0.114      0.207     0.411             -0.214              1.532
+                              H1 | allhigh CITY24 Corago (D)  0.759      0.653     0.413             -0.302              1.863
+                                  H2 | low    S24  paper (C)  1.350      0.876     0.556             -0.137              1.807
+                                  H2 | low    S24 Corago (D)  2.156      1.930     0.543             -0.198              1.967
+                                  H2 | low CITY24  paper (C)  0.414      0.406     0.282             -0.116              0.861
+                                  H2 | low CITY24 Corago (D)  0.447      0.521     0.294             -0.133              0.931
+         H2 | low, Verona 1801-06 excluded    S24  paper (C)  1.444      0.850     0.619             -0.055              1.774
+         H2 | low, Verona 1801-06 excluded    S24 Corago (D)  2.335      1.846     0.586             -0.166              2.014
+         H2 | low, Verona 1801-06 excluded CITY24  paper (C)  0.433      0.406     0.298             -0.085              0.842
+         H2 | low, Verona 1801-06 excluded CITY24 Corago (D)  0.481      0.524     0.301             -0.128              0.942
+                              H2 | allhigh    S24  paper (C)  1.337      0.622     0.506             -0.112              1.556
+                              H2 | allhigh    S24 Corago (D)  1.527      1.404     0.399             -0.153              1.310
+                              H2 | allhigh CITY24  paper (C)  0.354      0.257     0.443             -0.069              1.236
+                              H2 | allhigh CITY24 Corago (D)  0.628      0.387     0.405             -0.061              1.101
+                             H2_perf | low    S24  paper (C)  1.304      0.837     0.521             -0.118              1.621
+                             H2_perf | low    S24 Corago (D)  1.797      1.767     0.497             -0.199              1.797
+                             H2_perf | low CITY24  paper (C)  0.460      0.396     0.378              0.041              0.825
+                             H2_perf | low CITY24 Corago (D)  0.441      0.513     0.306             -0.126              0.952
+    H2_perf | low, Verona 1801-06 excluded    S24  paper (C)  1.379      0.823     0.572             -0.055              1.616
+    H2_perf | low, Verona 1801-06 excluded    S24 Corago (D)  1.940      1.709     0.533             -0.171              1.836
+    H2_perf | low, Verona 1801-06 excluded CITY24  paper (C)  0.479      0.396     0.394              0.075              0.806
+    H2_perf | low, Verona 1801-06 excluded CITY24 Corago (D)  0.473      0.516     0.313             -0.123              0.964
+                         H2_perf | allhigh    S24  paper (C)  1.337      0.622     0.506             -0.112              1.556
+                         H2_perf | allhigh    S24 Corago (D)  1.527      1.404     0.399             -0.153              1.310
+                         H2_perf | allhigh CITY24  paper (C)  0.354      0.257     0.443             -0.069              1.236
+                         H2_perf | allhigh CITY24 Corago (D)  0.628      0.387     0.405             -0.061              1.101
+                              H2_pub | low    S24  paper (C)  1.062      0.805     0.501             -0.237              1.953
+                              H2_pub | low    S24 Corago (D)  2.160      2.103     0.484             -0.302              2.154
+                              H2_pub | low CITY24  paper (C)  0.113      0.207     0.231             -0.362              1.375
+                              H2_pub | low CITY24 Corago (D)  0.648      0.587     0.371             -0.263              1.551
+     H2_pub | low, Verona 1801-06 excluded    S24  paper (C)  1.162      0.787     0.575             -0.160              1.953
+     H2_pub | low, Verona 1801-06 excluded    S24 Corago (D)  2.357      2.008     0.531             -0.270              2.212
+     H2_pub | low, Verona 1801-06 excluded CITY24  paper (C)  0.129      0.207     0.262             -0.332              1.384
+     H2_pub | low, Verona 1801-06 excluded CITY24 Corago (D)  0.692      0.584     0.386             -0.249              1.561
+                          H2_pub | allhigh    S24  paper (C)  1.004      0.692     0.390             -0.234              1.521
+                          H2_pub | allhigh    S24 Corago (D)  1.490      1.698     0.288             -0.324              1.454
+                          H2_pub | allhigh CITY24  paper (C)  0.132      0.189     0.329             -0.234              1.304
+                          H2_pub | allhigh CITY24 Corago (D)  0.681      0.442     0.289             -0.268              1.270
+                         H2_noNaples | low    S24  paper (C)  1.062      0.805     0.501             -0.237              1.953
+                         H2_noNaples | low    S24 Corago (D)  2.160      2.103     0.484             -0.302              2.154
+                         H2_noNaples | low CITY24  paper (C)  0.113      0.207     0.231             -0.362              1.375
+                         H2_noNaples | low CITY24 Corago (D)  0.648      0.587     0.371             -0.263              1.551
+H2_noNaples | low, Verona 1801-06 excluded    S24  paper (C)  1.162      0.787     0.575             -0.160              1.953
+H2_noNaples | low, Verona 1801-06 excluded    S24 Corago (D)  2.357      2.008     0.531             -0.270              2.212
+H2_noNaples | low, Verona 1801-06 excluded CITY24  paper (C)  0.129      0.207     0.262             -0.332              1.384
+H2_noNaples | low, Verona 1801-06 excluded CITY24 Corago (D)  0.692      0.584     0.386             -0.249              1.561
+                     H2_noNaples | allhigh    S24  paper (C)  1.004      0.692     0.390             -0.234              1.521
+                     H2_noNaples | allhigh    S24 Corago (D)  1.490      1.698     0.288             -0.324              1.454
+                     H2_noNaples | allhigh CITY24  paper (C)  0.132      0.189     0.329             -0.234              1.304
+                     H2_noNaples | allhigh CITY24 Corago (D)  0.681      0.442     0.289             -0.268              1.270

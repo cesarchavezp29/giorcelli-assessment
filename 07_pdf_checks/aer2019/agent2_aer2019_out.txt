@@ -1,0 +1,114 @@
+== Table 2 (pp.132-133) ==
+Ns: 146+658 = 804 ; 233+945 = 1178 ; 386+1226 = 1612
+6,065 eligible - (804+1,178+1,612 applicants + 30 rejected) = 2441 = Table 5 non-applicant firms 2,441
+  Mgmt Export yes: p=0.14 SD 0.34 binary [0.343,0.353] OK
+  Mgmt Export no: p=0.13 SD 0.34 binary [0.331,0.342] OK
+  Mgmt Family yes: p=0.25 SD 0.44 binary [0.432,0.437] OK
+  Mgmt Family no: p=0.25 SD 0.43 binary [0.430,0.436] OK
+  Mgmt Submit yes: p=0.11 SD 0.32 binary [0.308,0.320] OK
+  Mgmt Submit no: p=0.14 SD 0.34 binary [0.342,0.352] OK
+  Tech Export yes: p=0.11 SD 0.32 binary [0.307,0.320] OK
+  Tech Export no: p=0.12 SD 0.32 binary [0.319,0.331] OK
+  Tech Family yes: p=0.35 SD 0.43 binary [0.476,0.480] MISMATCH
+  Tech Family no: p=0.33 SD 0.47 binary [0.469,0.472] OK
+  Tech Submit yes: p=0.18 SD 0.39 binary [0.381,0.389] OK
+  Tech Submit no: p=0.2 SD 0.4 binary [0.396,0.404] OK
+  Comb Export yes: p=0.14 SD 0.34 binary [0.342,0.353] OK
+  Comb Export no: p=0.14 SD 0.35 binary [0.342,0.352] OK
+  Comb Family yes: p=0.22 SD 0.41 binary [0.411,0.418] OK
+  Comb Family no: p=0.29 SD 0.45 binary [0.452,0.456] OK
+  Comb Submit yes: p=0.3 SD 0.46 binary [0.457,0.461] OK
+  Comb Submit no: p=0.26 SD 0.44 binary [0.436,0.442] OK
+  var/transfer: raw diff | printed diff | printed SE | unadjusted Welch SE | ratio | t | p
+  Plants/M: -0.110 | -0.122 | 0.245 | 0.111 | 2.20 | -0.50 | 0.619
+  Plants/T: -0.180 | -0.17 | 0.298 | 0.095 | 3.15 | -0.57 | 0.568
+  Plants/C: -0.100 | -0.12 | 0.301 | 0.086 | 3.50 | -0.40 | 0.690
+  Employees/M: -5.460 | -5.89 | 15.69 | 3.660 | 4.29 | -0.38 | 0.707
+  Employees/T: -3.540 | -3.67 | 12.33 | 3.294 | 3.74 | -0.30 | 0.766
+  Employees/C: +2.960 | +2.33 | 8.76 | 2.821 | 3.11 | +0.27 | 0.790
+  Assets/M: +48.820 | +47.39 | 98.74 | 246.125 | 0.40 | +0.48 | 0.631
+  Assets/T: -84.200 | -98.58 | 156.01 | 177.741 | 0.88 | -0.63 | 0.527
+  Assets/C: +117.380 | +115.34 | 167.23 | 159.095 | 1.05 | +0.69 | 0.490
+  Sales/M: +31.020 | +30.92 | 78.95 | 152.720 | 0.52 | +0.39 | 0.695
+  Sales/T: +3.760 | +3.45 | 4.94 | 124.600 | 0.04 | +0.70 | 0.485
+  Sales/C: -53.650 | -55.61 | 89.13 | 109.667 | 0.81 | -0.62 | 0.533
+  Value added/M: -13.830 | -14.56 | 21.92 | 59.082 | 0.37 | -0.66 | 0.507
+  Value added/T: +3.750 | +3.94 | 5.69 | 44.117 | 0.13 | +0.69 | 0.489
+  Value added/C: -27.710 | -25.49 | 38.21 | 41.861 | 0.91 | -0.67 | 0.505
+  Age/M: -0.960 | -1.01 | 2.45 | 0.633 | 3.87 | -0.41 | 0.680
+  Age/T: -1.420 | -1.56 | 3.45 | 0.663 | 5.20 | -0.45 | 0.651
+  Age/C: +1.840 | +1.81 | 4.55 | 0.462 | 9.84 | +0.40 | 0.691
+  log TFPR/M: -0.070 | -0.07 | 0.22 | 0.043 | 5.16 | -0.32 | 0.750
+  log TFPR/T: -0.030 | -0.05 | 0.12 | 0.044 | 2.71 | -0.42 | 0.677
+  log TFPR/C: -0.070 | -0.06 | 0.56 | 0.052 | 10.75 | -0.11 | 0.915
+  Export/M: +0.010 | +0.01 | 0.04 | 0.031 | 1.29 | +0.25 | 0.803
+  Export/T: -0.010 | -0.01 | 0.03 | 0.023 | 1.28 | -0.33 | 0.739
+  Export/C: +0.000 | +0.01 | 0.08 | 0.020 | 4.00 | +0.12 | 0.901
+  Family/M: +0.000 | +0.02 | 0.05 | 0.040 | 1.25 | +0.40 | 0.689
+  Family/T: +0.020 | -0.03 | 0.06 | 0.032 | 1.87 | -0.50 | 0.617
+  Family/C: -0.070 | -0.09 | 0.11 | 0.025 | 4.49 | -0.82 | 0.413
+  Submit/M: -0.030 | -0.03 | 0.04 | 0.030 | 1.35 | -0.75 | 0.453
+  Submit/T: -0.020 | -0.02 | 0.05 | 0.029 | 1.74 | -0.40 | 0.689
+  Submit/C: +0.040 | +0.05 | 0.08 | 0.027 | 3.01 | +0.62 | 0.532
+  30 difference p-values: min 0.413, max 0.915; all |t|<0.75; KS D=0.420 p~5.1e-05; P(all 30 > 0.41) indep = 1.1e-07 (variables are correlated within firm; text counts 27 tests)
+  Implied residual SD needed for printed SE (SE / sqrt(1/n1+1/n2)) vs raw SD:
+    Sales/T: residual SD 67.5 vs raw ~1690 -> region FE would need R2 ~ 0.998
+    Value added/T: residual SD 77.8 vs raw ~606 -> region FE would need R2 ~ 0.984
+    Assets/T: residual SD 2132.9 vs raw ~2390 -> region FE would need R2 ~ 0.204
+    Sales/M: residual SD 863.0 vs raw ~1660 -> region FE would need R2 ~ 0.730
+    Value added/M: residual SD 239.6 vs raw ~655 -> region FE would need R2 ~ 0.866
+    Assets/M: residual SD 1079.3 vs raw ~2730 -> region FE would need R2 ~ 0.844
+
+== Text vs Table 3 / Table 4 (exp(b)-1) ==
+  sales M yr1: 6.1 vs text 6.1
+  sales C yr1: 9.4 vs text 9.4
+  sales M yr15: 39.9 vs text 39.9
+  sales C yr15: 57.6 vs text 57.6
+  sales T yr15: 7.1 vs text 7.1
+  TFPR M yr1: 15.0 vs text 15.0
+  TFPR C yr1: 21.7 vs text 21.7
+  TFPR M yr15: 49.3 vs text 49.3
+  TFPR C yr15: 86.3 vs text 86.3
+  TFPR T yr10: 11.5 vs text 11.5
+  compl sales: 5.1 vs text 5.1
+  compl emp: 12.6 vs text 12.6
+  compl TFPR: 12.1 vs text 12.1
+  plants M yr15: 13.0 vs text 13.0
+  plants C yr15: 18.8 vs text 18.8
+  Obs/firms: 11,298/538 = 21.0 ; 15,708/748 = 21.0 ; 22,722/1,082 = 21.0 ; 42,146/1,621 = 26.0
+  Lee bounds (cols 2,6,10) below balanced estimates (cols 1,5,9) in all 36 cells: checked by eye -> OK
+
+== Appendix star mismatches (visually confirmed) ==
+  A.18 Toscana mgmt sales yr1: 0.051** (0.027) t=1.89 p=0.059
+  A.18 Campania mgmt sales yr1: 0.043** (0.027) t=1.59 p=0.111
+  A.24 combined wages yr1: 0.141** (0.035) t=4.03 p=0.000
+  D.2 tech employees yr21: 0.095** (0.054) t=1.76 p=0.079
+  D.4 tech markups yr15: 0.014** (0.008) t=1.75 p=0.080
+  A.20 1956 tech TFPR yr1: 0.02 (0.01) t=2.00 p=0.046
+
+== Dispersion of subgroup estimates: Table A.20 (7 participation cohorts 1952-58, pp.A34-A35) ==
+  c1 y1: range 0.057-0.061, Cochran Q=0.050 (df 6), P(Q<=obs)=2.54e-06
+  c1 y15: range 0.333-0.340, Cochran Q=0.007 (df 6), P(Q<=obs)=7.98e-09
+  c2 y1: range 0.008-0.012, Cochran Q=0.244 (df 6), P(Q<=obs)=2.76e-04
+  c2 y15: range 0.295-0.309, Cochran Q=0.026 (df 6), P(Q<=obs)=3.77e-07
+  c3 y1: range 0.138-0.142, Cochran Q=0.017 (df 6), P(Q<=obs)=1.07e-07
+  c3 y15: range 0.395-0.411, Cochran Q=0.039 (df 6), P(Q<=obs)=1.25e-06
+  c4 y1: range 0.005-0.010, Cochran Q=0.373 (df 6), P(Q<=obs)=9.42e-04
+  c4 y15: range 0.063-0.073, Cochran Q=0.104 (df 6), P(Q<=obs)=2.23e-05
+  c5 y1: range 0.011-0.019, Cochran Q=0.265 (df 6), P(Q<=obs)=3.50e-04
+  c5 y15: range 0.077-0.082, Cochran Q=0.017 (df 6), P(Q<=obs)=1.01e-07
+  c6 y1: range 0.016-0.024, Cochran Q=0.227 (df 6), P(Q<=obs)=2.23e-04
+  c6 y15: range 0.105-0.112, Cochran Q=0.018 (df 6), P(Q<=obs)=1.28e-07
+  c7 y1: range 0.065-0.073, Cochran Q=0.177 (df 6), P(Q<=obs)=1.08e-04
+  c7 y15: range 0.451-0.458, Cochran Q=0.005 (df 6), P(Q<=obs)=2.34e-09
+  c8 y1: range 0.035-0.044, Cochran Q=1.261 (df 6), P(Q<=obs)=2.62e-02
+  c8 y15: range 0.494-0.499, Cochran Q=0.003 (df 6), P(Q<=obs)=3.82e-10
+  c9 y1: range 0.191-0.199, Cochran Q=0.036 (df 6), P(Q<=obs)=9.24e-07
+  c9 y15: range 0.617-0.628, Cochran Q=0.008 (df 6), P(Q<=obs)=1.02e-08
+  Sum over 18 rows: Q=2.88, df=108, lower-tail P=3.53e-64 (treats cohort estimates as independent)
+    if only 50% of each SE^2 were cohort-specific (rest shared comparison-group noise): Q=5.8, P(lower)=1.55e-48
+    if only 25% of each SE^2 were cohort-specific (rest shared comparison-group noise): Q=11.5, P(lower)=1.66e-33
+    if only 10% of each SE^2 were cohort-specific (rest shared comparison-group noise): Q=28.8, P(lower)=1.11e-15
+    if only 5% of each SE^2 were cohort-specific (rest shared comparison-group noise): Q=57.5, P(lower)=1.72e-05
+  Year-15 rows only: Q=0.227, df=54, P(lower)=2.58e-54
+logged

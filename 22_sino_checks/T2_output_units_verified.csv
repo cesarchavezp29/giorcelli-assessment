@@ -1,0 +1,13 @@
+unit_reading,plants_crude_steel_Mt,benchmark,national_crude_steel_Mt,ratio_to_national,below_annual_benchmark
+million tons (as printed),46729.94,1956 (Ten Great Years),4.465,10465.832026875702,False
+million tons (as printed),46729.94,"1957 (Ten Great Years, NBS)",5.35,8734.568224299066,False
+million tons (as printed),46729.94,"1960, highest of 1953-1962 (USBM)",18.452137611599998,2532.494661790462,False
+"10,000 tons (wan dun)",467.29940000000005,1956 (Ten Great Years),4.465,104.65832026875701,False
+"10,000 tons (wan dun)",467.29940000000005,"1957 (Ten Great Years, NBS)",5.35,87.34568224299066,False
+"10,000 tons (wan dun)",467.29940000000005,"1960, highest of 1953-1962 (USBM)",18.452137611599998,25.324946617904622,False
+thousand tons,46.729940000000006,1956 (Ten Great Years),4.465,10.465832026875702,False
+thousand tons,46.729940000000006,"1957 (Ten Great Years, NBS)",5.35,8.734568224299068,False
+thousand tons,46.729940000000006,"1960, highest of 1953-1962 (USBM)",18.452137611599998,2.5324946617904622,False
+tons,0.04672994,1956 (Ten Great Years),4.465,0.0104658320268757,True
+tons,0.04672994,"1957 (Ten Great Years, NBS)",5.35,0.008734568224299065,True
+tons,0.04672994,"1960, highest of 1953-1962 (USBM)",18.452137611599998,0.002532494661790462,True

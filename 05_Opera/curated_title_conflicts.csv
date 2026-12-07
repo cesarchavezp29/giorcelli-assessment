@@ -1,0 +1,23 @@
+city,state_treated,record_year,record_composer,record_title,documented_work,documented_date,type,reference_page
+bergamo,1,1781,Fenaroli,The Geisha,Sidney Jones musical comedy,1896,later_work,The Geisha
+bergamo,1,1786,Fontemaggi,The Bride of Dionysus,Donald Tovey opera,written 1907-1918,later_work,The Bride of Dionysus
+rovigo,1,1789,Perotti,Anima allegra,Franco Vittadini opera,premiered 15 Apr 1921,later_work,Anima allegra
+florence,0,1812,Fazzi,Keofar,F. de J. Villanueva comic opera,1892 Mexico City,later_work,Felipe de Jesus Villanueva
+florence,0,1796,Cristiani,La Poupee,La poupee de Nuremberg (Adam) / La poupee (Audran),1852 / 1896,later_work,La poupee de Nuremberg
+modena,0,1783,Alessandri,Les Folies amoureuses,Emile Pessard comic opera (Pessard b. 1843),after 1843,later_work,Emile Pessard
+modena,0,1793,Batini,Jobin et Nanette,vaudeville by Battu and Carre,1 May 1849 Paris,later_work,Leon Battu
+modena,0,1800,Anglais,Une Folie,Etienne Mehul opera-comique,Paris (1802),later_work,Une folie
+modena,0,1803,Bellini,Doktor Faust,Ferruccio Busoni opera,20th century,later_work,Doktor Faust
+modena,0,1812,Bigatti,Les Rendez-vous bourgeois,Nicolas Isouard opera bouffon,1807 Paris,other_composer,Les rendez-vous bourgeois
+parma,0,1782,Antonelli,Die Albigenser,Jules Deswert opera,1880,later_work,Joseph Beck (baritone)
+parma,0,1783,Baini,Pan y Toros,F. A. Barbieri zarzuela (Barbieri b. 1823),after 1823 (1864),later_work,Francisco Asenjo Barbieri
+parma,0,1785,Borghi,Circassienne,Daniel Auber opera comique,1861,later_work,La circassienne
+parma,0,1786,Capua,Die Vogel,Walter Braunfels opera,1920,later_work,Die Vogel (opera)
+parma,0,1789,Barbieri,Marco Spada,Daniel Auber opera comique,1852,later_work,List of operas by Daniel Auber
+parma,0,1804,Capuzzi,Die heimliche Ehe,German title of Cimarosa Il matrimonio segreto,1792 Vienna,other_composer,Kammeroper Munchen
+reggio_emilia,0,1785,Amendola,Flauto Solo,Eugen d'Albert comic opera,1905,later_work,Eugen d'Albert
+reggio_emilia,0,1787,Anfossi,La Rotisserie de la Reine Pedauque,based on Anatole France novel,novel published 1893,later_work,At the Sign of the Reine Pedauque
+reggio_emilia,0,1801,Anglais,Et eventyr i Rosenborg Have,C. E. F. Weyse singspiel,1827,later_work,Christoph Ernst Friedrich Weyse
+reggio_emilia,0,1809,Angeletti,Des Kaisers Dichter,Clemens von Franckenstein opera (libretto R. Lothar),1920-21,later_work,Rudolf Lothar
+reggio_emilia,0,1819,Cappelletti,Calife de Bagdad,Boieldieu opera comique,1800 Paris,other_composer,Le calife de Bagdad
+rome,0,1790,Mariotti,Die ersten Menschen,Rudi Stephan opera,1909-1914,later_work,Die ersten Menschen

@@ -1,0 +1,16 @@
+	(1)	(2)	(3)	(4)	(5)	(6)
+VARIABLES	Annals Count	Annals Share	Met Count	Met Share	Amazon Count	Amazon Share
+						
+copyright_post1801	0.439***	0.113**	0.472***	0.107**	0.304**	0.075**
+	(0.151)	(0.047)	(0.143)	(0.043)	(0.125)	(0.030)
+						
+Observations	320	298	320	298	320	298
+R-squared	0.336	0.267	0.369	0.301	0.342	0.339
+State FE	YES	YES	YES	YES	YES	YES
+Year FE	YES	YES	YES	YES	YES	YES
+Linear Pre-Trend	NO	NO	NO	NO	NO	NO
+State-Specific Pre-Trend	NO	NO	NO	NO	NO	NO
+Poisson	NO	NO	NO	NO	NO	NO
+Pre-Period Mean	0.087	0.055	0.069	0.039	0.019	0.011
+Robust standard errors in parentheses						
+*** p<0.01, ** p<0.05, * p<0.1						

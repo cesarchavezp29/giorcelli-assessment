@@ -1,0 +1,678 @@
+theater,theater_info,city,composer_id,composer_name,title,state,year,annals,met,amazon,repeated_performance,years_span,season_repeat,tot_operas,ret_france_austria,returning,stayers,state_composition,repeated_premiere,lang_flag,tnorm
+,0.0,genoa,1.0,Abadia,Giannina di Ponthieu,sardinia,1812.0,0.0,0.0,0.0,2.0,6.0,1.0,1.0,1.0,0.0,0.0,sardinia,,,giannina di ponthieu
+comunale,1.0,modena,69.0,Accorimboni,La figlia dell'aria,d_modena,1781.0,0.0,0.0,0.0,2.0,3.0,0.0,1.0,0.0,0.0,0.0,d_modena,,,la figlia dellaria
+municipale,1.0,reggio_emilia,69.0,Accorimboni,Ratto di Proserpina,d_modena,1782.0,0.0,0.0,0.0,4.0,3.0,0.0,1.0,0.0,0.0,0.0,,,,ratto di proserpina
+regio,1.0,parma,105.0,Agolini,Seid e Palmira,d_parma,1796.0,0.0,0.0,0.0,4.0,3.0,0.0,1.0,0.0,0.0,0.0,,,,seid e palmira
+,0.0,genoa,2.0,Albertazzi,Amanti raminghi,sardinia,1812.0,0.0,0.0,0.0,2.0,6.0,14.0,1.0,1.0,0.0,0.0,sardinia,,,amanti raminghi
+comunale,1.0,modena,70.0,Alessandri,Les Folies amoureuses,d_modena,1783.0,0.0,0.0,0.0,0.0,,0.0,1.0,0.0,0.0,0.0,,,french?,les folies amoureuses
+comunale,1.0,modena,70.0,Alessandri,Piu gloriosa fatica d'Ercole,d_modena,1784.0,0.0,0.0,0.0,2.0,3.0,0.0,1.0,0.0,0.0,0.0,,,,piu gloriosa fatica dercole
+comunale,1.0,modena,84.0,Alinovi,Enea in Cartagine,d_modena,1810.0,0.0,0.0,0.0,0.0,,0.0,1.0,0.0,0.0,0.0,,,,enea in cartagine
+comunale,1.0,modena,73.0,Aloisi,Mosè al Sinai,d_modena,1789.0,0.0,0.0,0.0,2.0,3.0,0.0,1.0,0.0,0.0,0.0,,,french?,mos al sinai
+municipale,1.0,reggio_emilia,73.0,Aloisi,L'ambizione delusa,d_modena,1790.0,0.0,0.0,0.0,1.0,3.0,0.0,1.0,0.0,0.0,0.0,,,,lambizione delusa
+municipale,1.0,reggio_emilia,71.0,Amendola,Flauto Solo,d_modena,1785.0,0.0,0.0,0.0,1.0,1.0,0.0,1.0,0.0,0.0,0.0,,,,flauto solo
+comunale,1.0,modena,71.0,Amendola,Giovanni Tenorio,d_modena,1786.0,0.0,0.0,0.0,1.0,1.0,0.0,1.0,0.0,0.0,0.0,,,,giovanni tenorio
+regio,1.0,parma,93.0,Amicone,Il sordo,d_parma,1781.0,0.0,0.0,0.0,1.0,1.0,0.0,1.0,0.0,0.0,0.0,,,,il sordo
+,0.0,venice,3.0,Andreozzi,Giovanna d'arco,venetia,1793.0,0.0,0.0,0.0,12.0,9.0,15.0,24.0,1.0,0.0,0.0,venetia,,,giovanna darco
+la fenice,1.0,venice,3.0,Andreozzi,Angelica e Medoro,venetia,1783.0,0.0,0.0,0.0,2.0,6.0,4.0,24.0,1.0,0.0,0.0,venetia,,,angelica e medoro
+la scala,1.0,milan,3.0,Andreozzi,Catone in Utica,lombardy,1782.0,0.0,0.0,0.0,4.0,6.0,3.0,24.0,1.0,0.0,0.0,lombardy,,,catone in utica
+san carlo,1.0,naples,3.0,Andreozzi,Principessa filosofa,two_sicilies,1790.0,1.0,1.0,0.0,0.0,,2.0,24.0,1.0,0.0,0.0,,,,principessa filosofa
+san carlo,1.0,naples,3.0,Andreozzi,Finto cieco,two_sicilies,1791.0,0.0,0.0,0.0,4.0,6.0,3.0,24.0,1.0,0.0,0.0,two_sicilies,,,finto cieco
+regio,1.0,turin,3.0,Andreozzi,Teodolinda,sardinia,1781.0,0.0,0.0,0.0,2.0,2.0,2.0,24.0,1.0,0.0,0.0,sardinia,,,teodolinda
+,0.0,naples,3.0,Andreozzi,Armida e Rinaldo,two_sicilies,1802.0,0.0,0.0,0.0,0.0,,4.0,24.0,1.0,0.0,0.0,two_sicilies,,,armida e rinaldo
+san carlo,1.0,naples,3.0,Andreozzi,Trionfo d'Alessandro,two_sicilies,1803.0,0.0,0.0,0.0,4.0,6.0,3.0,24.0,1.0,0.0,0.0,two_sicilies,,,trionfo dalessandro
+san carlo,1.0,naples,3.0,Andreozzi,Sofronia e Olindo,two_sicilies,1788.0,0.0,0.0,0.0,8.0,6.0,2.0,24.0,1.0,0.0,0.0,two_sicilies,,,sofronia e olindo
+,0.0,venice,3.0,Andreozzi,Agesilao,venetia,1781.0,0.0,0.0,0.0,2.0,2.0,3.0,24.0,1.0,0.0,0.0,venetia,,,agesilao
+,0.0,genoa,3.0,Andreozzi,Vergine del sole,sardinia,1783.0,0.0,0.0,0.0,2.0,6.0,2.0,24.0,1.0,0.0,0.0,sardinia,,,vergine del sole
+fondo,1.0,naples,3.0,Andreozzi,Arsinoe,two_sicilies,1793.0,0.0,0.0,0.0,0.0,,3.0,24.0,1.0,0.0,0.0,,,,arsinoe
+duse,1.0,rome,3.0,Andreozzi,Trionfo d'Arsace,papal_state,1782.0,0.0,0.0,0.0,8.0,6.0,1.0,24.0,1.0,0.0,0.0,papal_state,,,trionfo darsace
+,0.0,naples,3.0,Andreozzi,Sesostri,two_sicilies,1788.0,0.0,0.0,0.0,8.0,6.0,2.0,24.0,1.0,0.0,0.0,two_sicilies,,,sesostri
+,0.0,naples,3.0,Andreozzi,Piramo e Tisbe,two_sicilies,1803.0,0.0,0.0,0.0,4.0,6.0,4.0,24.0,1.0,0.0,0.0,two_sicilies,,,piramo e tisbe
+duse,1.0,rome,3.0,Andreozzi,Virginia,papal_state,1785.0,0.0,0.0,0.0,8.0,6.0,2.0,24.0,1.0,0.0,0.0,papal_state,,,virginia
+comunale,1.0,modena,72.0,Anfossi,Gastone de Foix,d_modena,1788.0,0.0,0.0,0.0,0.0,,0.0,1.0,0.0,0.0,1.0,,,,gastone de foix
+municipale,1.0,reggio_emilia,72.0,Anfossi,La Rotisserie de la Reine Pédauque,d_modena,1787.0,0.0,0.0,0.0,0.0,,0.0,1.0,0.0,0.0,1.0,,,french?,la rotisserie de la reine pdauque
+municipale,1.0,reggio_emilia,83.0,Angeletti,Des Kaisers Dichter,d_modena,1809.0,0.0,0.0,0.0,2.0,3.0,0.0,1.0,0.0,0.0,0.0,,,german?,des kaisers dichter
+comunale,1.0,modena,76.0,Angelini,Elisa di Franval nel castello delle paure,d_modena,1796.0,0.0,0.0,0.0,4.0,3.0,0.0,1.0,0.0,0.0,0.0,,,,elisa di franval nel castello delle paure
+comunale,1.0,modena,76.0,Angelini,Creonte,d_modena,1795.0,0.0,0.0,0.0,4.0,3.0,0.0,1.0,0.0,0.0,0.0,,,,creonte
+municipale,1.0,reggio_emilia,78.0,Anglais,Et eventyr i Rosenborg Have,d_modena,1801.0,0.0,0.0,0.0,4.0,3.0,0.0,1.0,0.0,0.0,0.0,,,french?,et eventyr i rosenborg have
+comunale,1.0,modena,78.0,Anglais,Une Folie,d_modena,1800.0,0.0,0.0,0.0,0.0,,0.0,1.0,0.0,0.0,0.0,,,french?,une folie
+,0.0,parma,94.0,Antonelli,Die Albigenser,d_parma,1782.0,0.0,0.0,0.0,1.0,1.0,0.0,1.0,0.0,0.0,1.0,,,german?,die albigenser
+municipale,1.0,reggio_emilia,81.0,Arici,Amore in caricatura,d_modena,1806.0,0.0,0.0,0.0,4.0,3.0,0.0,1.0,0.0,0.0,0.0,,,,amore in caricatura
+comunale,1.0,modena,81.0,Arici,Marcellina,d_modena,1807.0,0.0,0.0,0.0,1.0,1.0,0.0,1.0,0.0,0.0,0.0,,,,marcellina
+comunale,1.0,modena,74.0,Astarita,I due savoiardi,d_modena,1791.0,0.0,0.0,0.0,0.0,,0.0,1.0,0.0,0.0,0.0,,,,i due savoiardi
+comunale,1.0,modena,74.0,Astarita,Orfana guelfa,d_modena,1792.0,0.0,0.0,0.0,0.0,,0.0,1.0,0.0,0.0,0.0,,,,orfana guelfa
+,0.0,naples,4.0,Auletta,Locandiera di spirito,two_sicilies,1820.0,0.0,0.0,0.0,2.0,6.0,2.0,1.0,1.0,0.0,0.0,two_sicilies,,,locandiera di spirito
+regio,1.0,parma,95.0,Baini,Pan y Toros,d_parma,1783.0,0.0,0.0,0.0,0.0,,0.0,1.0,0.0,0.0,0.0,,,spanish?,pan y toros
+comunale,1.0,modena,90.0,Balducci,La Pietra  del Paragone,d_modena,1817.0,0.0,0.0,0.0,0.0,,0.0,1.0,0.0,0.0,1.0,,,,la pietra  del paragone
+regio,1.0,parma,101.0,Barbieri,Marco Spada,d_parma,1789.0,0.0,0.0,0.0,1.0,3.0,0.0,1.0,0.0,0.0,0.0,,,,marco spada
+comunale,1.0,modena,77.0,Basili,Venere e Adone,d_modena,1798.0,0.0,0.0,0.0,0.0,,0.0,1.0,0.0,0.0,0.0,,,,venere e adone
+comunale,1.0,modena,77.0,Basili,La tempesta,d_modena,1799.0,0.0,0.0,0.0,4.0,3.0,0.0,1.0,0.0,0.0,0.0,,,,la tempesta
+comunale,1.0,modena,75.0,Batini,Jobin et Nanette,d_modena,1793.0,0.0,0.0,0.0,0.0,,0.0,1.0,0.0,0.0,1.0,,,french?,jobin et nanette
+municipale,1.0,reggio_emilia,75.0,Batini,I vampiri,d_modena,1794.0,0.0,0.0,0.0,1.0,1.0,0.0,1.0,0.0,0.0,1.0,,,,i vampiri
+comunale,1.0,modena,79.0,Bellini,La Gierusalemme liberata,d_modena,1802.0,0.0,0.0,0.0,1.0,3.0,0.0,1.0,0.0,0.0,0.0,,,,la gierusalemme liberata
+comunale,1.0,modena,79.0,Bellini,Doktor Faust,d_modena,1803.0,0.0,0.0,0.0,2.0,3.0,0.0,1.0,0.0,0.0,0.0,,,,doktor faust
+municipale,1.0,reggio_emilia,85.0,Benedettoni,La casa dell'astrologo,d_modena,1811.0,0.0,0.0,0.0,4.0,3.0,0.0,1.0,0.0,0.0,0.0,,,,la casa dellastrologo
+regio,1.0,parma,106.0,Benelli,Il conte di Rysoor,d_parma,1799.0,0.0,0.0,0.0,0.0,,0.0,1.0,0.0,0.0,0.0,,,,il conte di rysoor
+regio,1.0,parma,100.0,Bernardini,Socrate immaginario,d_parma,1788.0,0.0,0.0,0.0,2.0,3.0,0.0,1.0,0.0,0.0,0.0,,,,socrate immaginario
+comunale,1.0,modena,82.0,Bertacchi,Un telegramma,d_modena,1808.0,0.0,0.0,0.0,0.0,,0.0,1.0,0.0,0.0,0.0,,,,un telegramma
+regio,1.0,parma,96.0,Bianchi,La vendetta feminina (La lezione vendetta),d_parma,1784.0,0.0,0.0,0.0,4.0,3.0,0.0,1.0,0.0,0.0,0.0,,,,la vendetta feminina la lezione vendetta
+comunale,1.0,modena,86.0,Bigatti,Les Rendez-vous bourgeois,d_modena,1812.0,0.0,0.0,0.0,1.0,3.0,0.0,1.0,0.0,0.0,0.0,,,french?,les rendezvous bourgeois
+,0.0,parma,102.0,Bittoni,L'imboscata,d_parma,1790.0,0.0,0.0,0.0,0.0,,0.0,1.0,0.0,0.0,0.0,,,,limboscata
+san carlo,1.0,naples,5.0,Blasis,Incontro inaspettato,two_sicilies,1800.0,0.0,0.0,0.0,8.0,6.0,2.0,4.0,1.0,0.0,0.0,two_sicilies,,,incontro inaspettato
+,0.0,naples,5.0,Blasis,Geloso ravveduto,two_sicilies,1785.0,0.0,0.0,0.0,0.0,,1.0,4.0,1.0,0.0,0.0,two_sicilies,,,geloso ravveduto
+san carlo,1.0,naples,5.0,Blasis,Sposo in periglio,two_sicilies,1801.0,0.0,0.0,0.0,2.0,2.0,1.0,4.0,1.0,0.0,0.0,,,,sposo in periglio
+,0.0,naples,5.0,Blasis,Isola di bellamore,two_sicilies,1791.0,0.0,0.0,0.0,4.0,6.0,2.0,4.0,1.0,0.0,0.0,two_sicilies,,,isola di bellamore
+,0.0,milan,5.0,Blasis,Il finto feudatatrio,lombardy,1819.0,0.0,0.0,0.0,14.0,7.0,11.0,4.0,1.0,0.0,0.0,lombardy,,,il finto feudatatrio
+comunale,1.0,modena,87.0,Blondeau,La Rossana,d_modena,1813.0,0.0,0.0,0.0,1.0,3.0,0.0,1.0,0.0,0.0,0.0,,,,la rossana
+regio,1.0,parma,107.0,Boccherini,I filosofi in derisione,d_parma,1802.0,0.0,0.0,0.0,2.0,3.0,0.0,1.0,0.0,0.0,0.0,,,,i filosofi in derisione
+,0.0,milan,195.0,Bojle,Carnevale di Venezia,lombardy,1812.0,0.0,0.0,0.0,16.0,8.0,15.0,1.0,0.0,0.0,0.0,,,,carnevale di venezia
+regio,1.0,turin,7.0,Bonfichi,Abradata e Dircea,sardinia,1817.0,0.0,0.0,0.0,4.0,6.0,4.0,2.0,1.0,0.0,0.0,sardinia,,,abradata e dircea
+duse,1.0,rome,7.0,Bonfichi,Lauretta,papal_state,1812.0,0.0,0.0,0.0,2.0,2.0,2.0,2.0,1.0,0.0,0.0,papal_state,,,lauretta
+,0.0,parma,97.0,Borghi,Circassienne,d_parma,1785.0,0.0,0.0,0.0,1.0,3.0,0.0,1.0,0.0,0.0,0.0,,,,circassienne
+pergola,1.0,florence,122.0,Boroni,Fete champetre et guerriere,gd_tuscany,1781.0,0.0,0.0,0.0,1.0,3.0,0.0,1.0,0.0,0.0,0.0,,,french?,fete champetre et guerriere
+pergola,1.0,florence,123.0,Bosi,Il muratore di Napoli (Gli Aragonesi in Napoli),gd_tuscany,1782.0,0.0,0.0,0.0,1.0,3.0,0.0,1.0,0.0,0.0,0.0,,,,il muratore di napoli gli aragonesi in napoli
+municipale,1.0,reggio_emilia,89.0,Boyle,Amore intraprendente,d_modena,1816.0,0.0,0.0,0.0,2.0,3.0,0.0,1.0,0.0,0.0,0.0,,,,amore intraprendente
+regio,1.0,turin,8.0,Brambilla,Carnevale di Venezia,sardinia,1819.0,0.0,0.0,0.0,4.0,6.0,3.0,11.0,1.0,0.0,0.0,sardinia,,,carnevale di venezia
+,0.0,milan,8.0,Brambilla,Barone burlato,lombardy,1816.0,0.0,0.0,0.0,14.0,7.0,15.0,11.0,1.0,0.0,0.0,,,,barone burlato
+,0.0,milan,8.0,Brambilla,Apparenza inganna,lombardy,1814.0,0.0,0.0,0.0,10.0,5.0,15.0,11.0,1.0,0.0,0.0,,,,apparenza inganna
+,0.0,bergamo,8.0,Brambilla,Idolo birmano,lombardy,1817.0,0.0,0.0,0.0,8.0,6.0,15.0,11.0,1.0,0.0,0.0,lombardy,,,idolo birmano
+,0.0,parma,104.0,Brandi,Il torneo,d_parma,1794.0,0.0,0.0,0.0,0.0,,0.0,1.0,0.0,0.0,0.0,,,,il torneo
+,0.0,parma,99.0,Bringeri,Die Eroberung Trojas,d_parma,1787.0,0.0,0.0,0.0,2.0,3.0,0.0,1.0,0.0,0.0,0.0,,,german?,die eroberung trojas
+,0.0,,,Brioschi,Merope,gd_tuscany,1821.0,0.0,0.0,0.0,,,,,,,,,0.0,,merope
+comunale,1.0,modena,88.0,Brunetti,Caccia d'Enrico iv,d_modena,1815.0,0.0,0.0,0.0,4.0,3.0,0.0,1.0,0.0,0.0,0.0,,,,caccia denrico iv
+regio,1.0,parma,112.0,Calcara,Orpheus aus Thracien,d_parma,1808.0,0.0,0.0,0.0,4.0,3.0,0.0,1.0,0.0,0.0,0.0,,,german?,orpheus aus thracien
+comunale,1.0,modena,80.0,Calegari,Amor costante,d_modena,1805.0,0.0,0.0,0.0,0.0,,0.0,1.0,0.0,0.0,0.0,,,,amor costante
+municipale,1.0,reggio_emilia,80.0,Calegari,Cesare al Rubicone,d_modena,1804.0,0.0,0.0,0.0,1.0,1.0,0.0,1.0,0.0,0.0,0.0,,,,cesare al rubicone
+comunale,1.0,modena,91.0,Campanella,Gli antiquari in Palmira,d_modena,1818.0,0.0,0.0,0.0,1.0,1.0,0.0,1.0,0.0,0.0,0.0,,,,gli antiquari in palmira
+regio,1.0,parma,108.0,Capotorti,Un'tour de soubrette,d_parma,1803.0,0.0,0.0,0.0,1.0,3.0,0.0,1.0,0.0,0.0,0.0,,,,untour de soubrette
+municipale,1.0,reggio_emilia,92.0,Cappelletti,Calife de Bagdad,d_modena,1819.0,0.0,0.0,0.0,1.0,3.0,0.0,1.0,0.0,0.0,0.0,,,,calife de bagdad
+regio,1.0,parma,98.0,Capua,Die Vogel,d_parma,1786.0,0.0,0.0,0.0,4.0,3.0,0.0,1.0,0.0,0.0,0.0,,,german?,die vogel
+,0.0,parma,109.0,Capuzzi,Die heimliche Ehe,d_parma,1804.0,0.0,0.0,0.0,0.0,,0.0,1.0,0.0,0.0,0.0,,,german?,die heimliche ehe
+san carlo,1.0,naples,9.0,Carafa,Gabriella di Vergy,two_sicilies,1816.0,1.0,1.0,0.0,4.0,6.0,3.0,20.0,1.0,0.0,0.0,,,,gabriella di vergy
+,0.0,naples,9.0,Carafa,Gelosia corretta,two_sicilies,1815.0,0.0,0.0,0.0,0.0,,2.0,20.0,1.0,0.0,0.0,two_sicilies,,,gelosia corretta
+la scala,1.0,milan,9.0,Carafa,Adele di Lusignano,lombardy,1817.0,0.0,0.0,0.0,12.0,9.0,21.0,20.0,1.0,0.0,0.0,,,,adele di lusignano
+san carlo,1.0,naples,9.0,Carafa,Fantasma,two_sicilies,1802.0,0.0,0.0,0.0,0.0,,3.0,20.0,1.0,0.0,0.0,two_sicilies,,,fantasma
+la fenice,1.0,venice,9.0,Carafa,Elisabetta in derbyshire,venetia,1818.0,0.0,0.0,0.0,12.0,9.0,14.0,20.0,1.0,0.0,0.0,venetia,,,elisabetta in derbyshire
+,0.0,bergamo,9.0,Carafa,Due Figaro,lombardy,1820.0,0.0,0.0,0.0,10.0,6.0,11.0,20.0,1.0,0.0,0.0,lombardy,,,due figaro
+,0.0,naples,9.0,Carafa,Berenice in Siria,two_sicilies,1818.0,0.0,0.0,0.0,2.0,2.0,3.0,20.0,1.0,0.0,0.0,two_sicilies,,,berenice in siria
+san carlo,1.0,naples,9.0,Carafa,Ifigenia in Tauride,two_sicilies,1817.0,0.0,0.0,0.0,0.0,,2.0,20.0,1.0,0.0,0.0,two_sicilies,,,ifigenia in tauride
+,0.0,naples,9.0,Carafa,Vascello d'occidente,two_sicilies,1811.0,0.0,0.0,0.0,8.0,6.0,2.0,20.0,1.0,0.0,0.0,two_sicilies,,,vascello doccidente
+,0.0,padova,9.0,Carafa,Sacrifizio d'epito,venetia,1820.0,0.0,0.0,0.0,10.0,5.0,12.0,20.0,1.0,0.0,0.0,venetia,,,sacrifizio depito
+san carlo,1.0,naples,117.0,Carlini,Gioventu d'Enrico v,two_sicilies,1821.0,0.0,0.0,0.0,,,,,,,,,0.0,,gioventu denrico v
+regio,1.0,parma,117.0,Carlini,I corsari,d_parma,1816.0,0.0,0.0,0.0,0.0,,0.0,1.0,0.0,0.0,0.0,,,,i corsari
+regio,1.0,parma,103.0,Caruso,Saccenti alla moda,d_parma,1791.0,0.0,0.0,0.0,1.0,1.0,0.0,1.0,0.0,0.0,0.0,,,,saccenti alla moda
+san carlo,1.0,naples,10.0,Casella,Innocenza riconosciuta,two_sicilies,1789.0,0.0,0.0,0.0,0.0,,2.0,6.0,1.0,0.0,0.0,two_sicilies,,,innocenza riconosciuta
+,0.0,rome,10.0,Casella,Donna di buon carattere,papal_state,1805.0,0.0,1.0,0.0,8.0,6.0,2.0,6.0,1.0,0.0,0.0,,,,donna di buon carattere
+duse,1.0,rome,10.0,Casella,Cantante per amore,papal_state,1800.0,0.0,0.0,0.0,8.0,6.0,2.0,6.0,1.0,0.0,0.0,papal_state,,,cantante per amore
+san carlo,1.0,naples,10.0,Casella,Equivoco,two_sicilies,1788.0,0.0,0.0,0.0,8.0,6.0,2.0,6.0,1.0,0.0,0.0,two_sicilies,,,equivoco
+pergola,1.0,florence,10.0,Casella,Maria Stuarda,gd_tuscany,1813.0,0.0,0.0,0.0,3.0,9.0,2.0,6.0,1.0,0.0,0.0,gd_tuscany,,,maria stuarda
+fondo,1.0,naples,10.0,Casella,Paride,two_sicilies,1790.0,0.0,0.0,0.0,0.0,,1.0,6.0,1.0,0.0,0.0,,,,paride
+,0.0,bergamo,10.0,Casella,Virginia,lombardy,1812.0,0.0,0.0,0.0,16.0,8.0,14.0,6.0,1.0,0.0,0.0,,,,virginia
+regio,1.0,parma,110.0,Caselli,Demonio,d_parma,1805.0,0.0,0.0,0.0,4.0,3.0,0.0,1.0,0.0,0.0,0.0,,,,demonio
+regio,1.0,parma,113.0,Castignace,Elogio delle donne,d_parma,1810.0,0.0,0.0,0.0,2.0,3.0,0.0,1.0,0.0,0.0,0.0,,,,elogio delle donne
+san carlo,1.0,naples,11.0,Catugno,Finti ammalati,two_sicilies,1814.0,0.0,0.0,0.0,0.0,,2.0,3.0,1.0,0.0,0.0,two_sicilies,,,finti ammalati
+,0.0,naples,11.0,Catugno,Stravaganze d'amore,two_sicilies,1820.0,0.0,0.0,0.0,2.0,6.0,2.0,3.0,1.0,0.0,0.0,,,,stravaganze damore
+,0.0,naples,11.0,Catugno,Due compari,two_sicilies,1819.0,0.0,0.0,0.0,12.0,9.0,3.0,3.0,1.0,0.0,0.0,two_sicilies,,,due compari
+pergola,1.0,florence,124.0,Cavedagna,Carolina e Mexicow,gd_tuscany,1783.0,0.0,0.0,0.0,4.0,3.0,0.0,1.0,0.0,0.0,0.0,,,,carolina e mexicow
+,0.0,parma,114.0,Ceccarini,Selenco,d_parma,1811.0,0.0,0.0,0.0,0.0,,0.0,1.0,0.0,0.0,0.0,,,,selenco
+pergola,1.0,florence,126.0,Cedronio,Ponpee,gd_tuscany,1785.0,0.0,0.0,0.0,1.0,3.0,0.0,1.0,0.0,0.0,0.0,,,,ponpee
+,0.0,milan,12.0,Celli,Amore aguzza l'ingegno,lombardy,1815.0,0.0,0.0,0.0,7.0,7.0,13.0,1.0,1.0,0.0,0.0,,,,amore aguzza lingegno
+,0.0,milan,12.0,Celli,Dritto e rovescio,lombardy,1815.0,0.0,0.0,0.0,3.0,3.0,11.0,1.0,1.0,0.0,0.0,,,,dritto e rovescio
+,0.0,milan,12.0,Celli,Amalia e Palmer,lombardy,1814.0,0.0,0.0,0.0,12.0,6.0,11.0,1.0,1.0,0.0,0.0,,,,amalia e palmer
+goldoni,1.0,livorno,132.0,Ceracchini,Il Socrate immaginario,gd_tuscany,1791.0,0.0,0.0,0.0,2.0,3.0,0.0,1.0,0.0,0.0,0.0,,,,il socrate immaginario
+,0.0,parma,111.0,Cercià,Intrigue au chateau,d_parma,1806.0,0.0,0.0,0.0,1.0,3.0,0.0,1.0,0.0,0.0,0.0,,,french?,intrigue au chateau
+pergola,1.0,florence,125.0,Cherubini,Tullio Ostilio,gd_tuscany,1784.0,0.0,0.0,0.0,1.0,3.0,0.0,1.0,0.0,0.0,0.0,,,,tullio ostilio
+pergola,1.0,florence,127.0,Chiavacci,La calamita de Cuori,gd_tuscany,1786.0,0.0,0.0,0.0,0.0,,0.0,1.0,0.0,0.0,0.0,,,,la calamita de cuori
+la scala,1.0,milan,127.0,Chiavacci,Filosofo impostore,lombardy,1801.0,0.0,0.0,0.0,16.0,8.0,11.0,1.0,0.0,0.0,0.0,,,,filosofo impostore
+pergola,1.0,florence,133.0,Ciaffoni,Ugo e Parisina,gd_tuscany,1792.0,0.0,0.0,0.0,0.0,,0.0,1.0,0.0,0.0,0.0,,,,ugo e parisina
+san carlo,1.0,naples,13.0,Cimarosa,L'eroe cinese,two_sicilies,1782.0,0.0,0.0,0.0,0.0,,4.0,53.0,1.0,1.0,0.0,two_sicilies,,,leroe cinese
+municipale,1.0,reggio_emilia,13.0,Cimarosa,Attilio Regolo,d_modena,1797.0,0.0,0.0,0.0,4.0,6.0,3.0,53.0,1.0,1.0,0.0,d_modena,,,attilio regolo
+la fenice,1.0,venice,13.0,Cimarosa,Il Convito,venetia,1782.0,0.0,0.0,0.0,0.0,,2.0,53.0,1.0,1.0,0.0,venetia,,,il convito
+regio,1.0,turin,13.0,Cimarosa,Volodimiro,sardinia,1787.0,0.0,0.0,0.0,0.0,,2.0,53.0,1.0,1.0,0.0,sardinia,,,volodimiro
+,0.0,venice,13.0,Cimarosa,Artemisia,venetia,1801.0,1.0,1.0,1.0,10.0,6.0,15.0,53.0,1.0,1.0,0.0,venetia,,,artemisia
+regio,1.0,turin,13.0,Cimarosa,Le nozze di Lauretta,sardinia,1797.0,0.0,0.0,0.0,2.0,6.0,5.0,53.0,1.0,1.0,0.0,sardinia,,,le nozze di lauretta
+filarmonico,1.0,verona,13.0,Cimarosa,Giunio Bruto,venetia,1781.0,0.0,0.0,0.0,6.0,6.0,1.0,53.0,1.0,1.0,0.0,venetia,,,giunio bruto
+san carlo,1.0,naples,13.0,Cimarosa,La Donna sempre al suo peggior s'appiglia,two_sicilies,1785.0,0.0,0.0,0.0,0.0,,3.0,53.0,1.0,1.0,0.0,two_sicilies,,,la donna sempre al suo peggior sappiglia
+duse,1.0,rome,13.0,Cimarosa,Il pittore parigino,papal_state,1781.0,0.0,0.0,0.0,2.0,6.0,2.0,53.0,1.0,1.0,0.0,papal_state,,,il pittore parigino
+,0.0,naples,13.0,Cimarosa,La villana riconosciuta,two_sicilies,1783.0,0.0,0.0,0.0,2.0,6.0,2.0,53.0,1.0,1.0,0.0,two_sicilies,,,la villana riconosciuta
+,0.0,naples,13.0,Cimarosa,La Serva innamorata,two_sicilies,1794.0,0.0,0.0,0.0,4.0,6.0,2.0,53.0,1.0,1.0,0.0,,,,la serva innamorata
+,0.0,naples,13.0,Cimarosa,Chi dell'altrui si veste presto si spoglia,two_sicilies,1783.0,0.0,0.0,0.0,2.0,6.0,4.0,53.0,1.0,1.0,0.0,two_sicilies,,,chi dellaltrui si veste presto si spoglia
+san carlo,1.0,naples,13.0,Cimarosa,L'amante combattuto dalle donne di punto,two_sicilies,1781.0,0.0,0.0,0.0,4.0,6.0,1.0,53.0,1.0,1.0,0.0,two_sicilies,,,lamante combattuto dalle donne di punto
+san carlo,1.0,naples,13.0,Cimarosa,Semiramide,two_sicilies,1799.0,0.0,0.0,0.0,2.0,6.0,2.0,53.0,1.0,1.0,0.0,two_sicilies,,,semiramide
+,0.0,naples,13.0,Cimarosa,Penelope,two_sicilies,1794.0,1.0,1.0,0.0,4.0,6.0,3.0,53.0,1.0,1.0,0.0,,,,penelope
+duse,1.0,rome,13.0,Cimarosa,I nemici generosi,papal_state,1795.0,1.0,1.0,1.0,8.0,6.0,2.0,53.0,1.0,1.0,0.0,papal_state,,,i nemici generosi
+olimpico,1.0,vicenza,13.0,Cimarosa,L'olimpiade,venetia,1784.0,0.0,0.0,0.0,7.0,7.0,2.0,53.0,1.0,1.0,0.0,venetia,,,lolimpiade
+duse,1.0,rome,13.0,Cimarosa,Alessandro nelle Indie,papal_state,1781.0,0.0,0.0,0.0,2.0,6.0,4.0,53.0,1.0,1.0,0.0,papal_state,,,alessandro nelle indie
+san carlo,1.0,naples,13.0,Cimarosa,L'impresario in angustia,two_sicilies,1786.0,0.0,0.0,0.0,8.0,6.0,2.0,53.0,1.0,1.0,0.0,two_sicilies,,,limpresario in angustia
+san carlo,1.0,naples,13.0,Cimarosa,L'aggressivo raggirato,two_sicilies,1798.0,0.0,0.0,0.0,2.0,2.0,1.0,53.0,1.0,1.0,0.0,two_sicilies,,,laggressivo raggirato
+regio,1.0,turin,13.0,Cimarosa,Il capriccio drammatico,sardinia,1781.0,0.0,0.0,0.0,2.0,2.0,1.0,53.0,1.0,1.0,0.0,sardinia,,,il capriccio drammatico
+san carlo,1.0,naples,13.0,Cimarosa,La ballerina amante,two_sicilies,1782.0,0.0,0.0,0.0,0.0,,2.0,53.0,1.0,1.0,0.0,two_sicilies,,,la ballerina amante
+san carlo,1.0,naples,13.0,Cimarosa,Il fanatico burlato,two_sicilies,1787.0,0.0,0.0,0.0,8.0,6.0,3.0,53.0,1.0,1.0,0.0,two_sicilies,,,il fanatico burlato
+duse,1.0,rome,13.0,Cimarosa,L'imprudente fortunato,papal_state,1797.0,0.0,0.0,0.0,4.0,6.0,3.0,53.0,1.0,1.0,0.0,papal_state,,,limprudente fortunato
+san carlo,1.0,naples,13.0,Cimarosa,Oreste,two_sicilies,1783.0,0.0,0.0,0.0,2.0,6.0,2.0,53.0,1.0,1.0,0.0,two_sicilies,,,oreste
+,0.0,bologna,13.0,Cimarosa,Il Nuovo podesta,papal_state,1802.0,0.0,0.0,0.0,0.0,,3.0,53.0,1.0,1.0,0.0,papal_state,,,il nuovo podesta
+,0.0,naples,13.0,Cimarosa,Il marito disperato,two_sicilies,1785.0,0.0,0.0,0.0,0.0,,1.0,53.0,1.0,1.0,0.0,two_sicilies,,,il marito disperato
+,0.0,naples,13.0,Cimarosa,Il Credulo,two_sicilies,1786.0,0.0,0.0,0.0,8.0,6.0,2.0,53.0,1.0,1.0,0.0,two_sicilies,,,il credulo
+la scala,1.0,milan,13.0,Cimarosa,La Circe,lombardy,1783.0,0.0,0.0,0.0,4.0,6.0,3.0,53.0,1.0,1.0,0.0,lombardy,,,la circe
+,0.0,messina,13.0,Cimarosa,Le nozze in garbuglio,two_sicilies,1795.0,0.0,0.0,0.0,4.0,6.0,2.0,53.0,1.0,1.0,0.0,two_sicilies,,,le nozze in garbuglio
+duse,1.0,rome,13.0,Cimarosa,I Due baroni di roccazzurra,papal_state,1783.0,0.0,0.0,0.0,4.0,6.0,2.0,53.0,1.0,1.0,0.0,papal_state,,,i due baroni di roccazzurra
+duse,1.0,rome,13.0,Cimarosa,Achille all'assedio di Troia,papal_state,1797.0,0.0,0.0,0.0,6.0,9.0,4.0,53.0,1.0,1.0,0.0,papal_state,,,achille allassedio di troia
+san carlo,1.0,naples,13.0,Cimarosa,Artemisia regina di Caria,two_sicilies,1797.0,0.0,0.0,1.0,2.0,6.0,4.0,53.0,1.0,1.0,0.0,two_sicilies,,,artemisia regina di caria
+,0.0,naples,13.0,Cimarosa,I Traci amanti,two_sicilies,1793.0,1.0,1.0,1.0,0.0,,1.0,53.0,1.0,1.0,0.0,two_sicilies,,,i traci amanti
+san carlo,1.0,naples,13.0,Cimarosa,Le Trame deluse,two_sicilies,1786.0,0.0,0.0,0.0,8.0,6.0,3.0,53.0,1.0,1.0,0.0,two_sicilies,,,le trame deluse
+duse,1.0,rome,13.0,Cimarosa,I matrimoni impensati,papal_state,1784.0,0.0,0.0,0.0,4.0,3.0,2.0,53.0,1.0,1.0,0.0,papal_state,,,i matrimoni impensati
+,0.0,naples,13.0,Cimarosa,La Pupilla astuta,two_sicilies,1794.0,0.0,0.0,0.0,4.0,6.0,2.0,53.0,1.0,1.0,0.0,,,,la pupilla astuta
+la scala,1.0,milan,13.0,Cimarosa,I Due supposti conti,lombardy,1784.0,0.0,0.0,0.0,8.0,8.0,1.0,53.0,1.0,1.0,0.0,,,,i due supposti conti
+la fenice,1.0,venice,13.0,Cimarosa,Giannina e Bernardone,venetia,1781.0,0.0,0.0,0.0,7.0,7.0,12.0,53.0,1.0,1.0,0.0,venetia,,,giannina e bernardone
+san carlo,1.0,naples,13.0,Cimarosa,L'impegno superato,two_sicilies,1795.0,0.0,0.0,0.0,4.0,6.0,23.0,53.0,1.0,1.0,0.0,two_sicilies,,,limpegno superato
+san carlo,1.0,naples,13.0,Cimarosa,L'apparenza inganna,two_sicilies,1784.0,0.0,0.0,0.0,2.0,6.0,1.0,53.0,1.0,1.0,0.0,two_sicilies,,,lapparenza inganna
+,0.0,venice,13.0,Cimarosa,Gli Orazi ed i Curiazi,venetia,1796.0,1.0,1.0,1.0,9.0,9.0,11.0,53.0,1.0,1.0,0.0,,,,gli orazi ed i curiazi
+regio,1.0,turin,13.0,Cimarosa,Artaserse,sardinia,1784.0,0.0,0.0,0.0,0.0,,4.0,53.0,1.0,1.0,0.0,sardinia,,,artaserse
+,0.0,naples,13.0,Cimarosa,Le astuzie femminili,two_sicilies,1794.0,1.0,1.0,0.0,4.0,6.0,2.0,53.0,1.0,1.0,0.0,,,,le astuzie femminili
+cocomero,1.0,florence,128.0,Cipolla,La bella pescatrice,gd_tuscany,1787.0,0.0,0.0,0.0,0.0,,0.0,1.0,0.0,0.0,1.0,,,,la bella pescatrice
+pergola,1.0,florence,138.0,Ciuffolotti,Abigaglio,gd_tuscany,1803.0,0.0,0.0,0.0,2.0,3.0,0.0,1.0,0.0,0.0,1.0,,,,abigaglio
+,0.0,milan,14.0,Coccia,Evelina,lombardy,1815.0,0.0,0.0,0.0,1.0,1.0,20.0,24.0,1.0,0.0,0.0,,,,evelina
+la fenice,1.0,venice,14.0,Coccia,Crescendo,venetia,1815.0,0.0,0.0,0.0,15.0,9.0,11.0,24.0,1.0,0.0,0.0,,,,crescendo
+,0.0,bologna,14.0,Coccia,Equivoco o le Vicende di martinaccio,papal_state,1809.0,0.0,0.0,0.0,0.0,,4.0,24.0,1.0,0.0,0.0,papal_state,,,equivoco o le vicende di martinaccio
+,0.0,venice,14.0,Coccia,Clotilde,venetia,1816.0,1.0,1.0,0.0,5.0,3.0,11.0,24.0,1.0,0.0,0.0,,,,clotilde
+,0.0,ferrara,14.0,Coccia,Voglia di dote e non di moglie,papal_state,1810.0,0.0,0.0,0.0,4.0,6.0,5.0,24.0,1.0,0.0,0.0,,,,voglia di dote e non di moglie
+pergola,1.0,florence,14.0,Coccia,Fayel,gd_tuscany,1819.0,0.0,0.0,0.0,2.0,6.0,2.0,24.0,1.0,0.0,0.0,gd_tuscany,,,fayel
+,0.0,milan,14.0,Coccia,Begli usi di citta,lombardy,1816.0,0.0,0.0,0.0,12.0,6.0,14.0,24.0,1.0,0.0,0.0,,,,begli usi di citta
+,0.0,padova,14.0,Coccia,Selvaggia,venetia,1814.0,0.0,0.0,0.0,8.0,6.0,11.0,24.0,1.0,0.0,0.0,venetia,,,selvaggia
+duse,1.0,rome,14.0,Coccia,Rinaldo d'Asti,papal_state,1816.0,0.0,0.0,0.0,2.0,2.0,2.0,24.0,1.0,0.0,0.0,papal_state,,,rinaldo dasti
+regio,1.0,turin,14.0,Coccia,Claudina,sardinia,1817.0,0.0,0.0,0.0,4.0,6.0,4.0,24.0,1.0,0.0,0.0,sardinia,,,claudina
+la fenice,1.0,venice,14.0,Coccia,Etelinda,venetia,1817.0,0.0,0.0,0.0,15.0,9.0,15.0,24.0,1.0,0.0,0.0,venetia,,,etelinda
+la fenice,1.0,venice,14.0,Coccia,Euristea,venetia,1815.0,0.0,0.0,0.0,10.0,6.0,18.0,24.0,1.0,0.0,0.0,,,,euristea
+regio,1.0,turin,14.0,Coccia,Donna Caritea,sardinia,1818.0,0.0,0.0,0.0,2.0,2.0,2.0,24.0,1.0,0.0,0.0,sardinia,,,donna caritea
+,0.0,padova,14.0,Coccia,Verita nella bugia,venetia,1810.0,0.0,0.0,0.0,4.0,3.0,14.0,24.0,1.0,0.0,0.0,,,,verita nella bugia
+regio,1.0,turin,14.0,Coccia,Medea e Giasone,sardinia,1815.0,0.0,0.0,0.0,0.0,,2.0,24.0,1.0,0.0,0.0,sardinia,,,medea e giasone
+,0.0,padova,14.0,Coccia,Sogno verificato,venetia,1812.0,0.0,0.0,0.0,5.0,5.0,11.0,24.0,1.0,0.0,0.0,venetia,,,sogno verificato
+,0.0,ferrara,14.0,Coccia,Simile,papal_state,1817.0,0.0,0.0,0.0,2.0,6.0,2.0,24.0,1.0,0.0,0.0,,,,simile
+duse,1.0,rome,14.0,Coccia,Matrimonio per cambiale,papal_state,1808.0,0.0,0.0,0.0,2.0,2.0,5.0,24.0,1.0,0.0,0.0,papal_state,,,matrimonio per cambiale
+la fenice,1.0,venice,14.0,Coccia,Arrighetto,venetia,1814.0,0.0,0.0,0.0,8.0,6.0,16.0,24.0,1.0,0.0,0.0,venetia,,,arrighetto
+,0.0,ferrara,14.0,Coccia,Matilde,papal_state,1811.0,0.0,0.0,0.0,4.0,6.0,4.0,24.0,1.0,0.0,0.0,papal_state,,,matilde
+duse,1.0,rome,14.0,Coccia,Carlotta e Werter,papal_state,1816.0,0.0,0.0,0.0,2.0,2.0,4.0,24.0,1.0,0.0,0.0,papal_state,,,carlotta e werter
+,0.0,padova,14.0,Coccia,Solitari,venetia,1812.0,0.0,0.0,0.0,4.0,4.0,16.0,24.0,1.0,0.0,0.0,venetia,,,solitari
+pergola,1.0,florence,14.0,Coccia,Poeta fortunato,gd_tuscany,1809.0,0.0,0.0,0.0,4.0,6.0,2.0,24.0,1.0,0.0,0.0,gd_tuscany,,,poeta fortunato
+regio,1.0,parma,115.0,Consalvo,Lo sposo di tre e marito di nessuna,d_parma,1813.0,0.0,0.0,0.0,1.0,3.0,0.0,1.0,0.0,0.0,1.0,,,,lo sposo di tre e marito di nessuna
+,0.0,naples,15.0,Conti,Truppe in Franconia,two_sicilies,1819.0,0.0,0.0,0.0,8.0,6.0,3.0,2.0,1.0,0.0,0.0,two_sicilies,,,truppe in franconia
+,0.0,naples,15.0,Conti,Pace desiderata,two_sicilies,1820.0,0.0,0.0,0.0,2.0,6.0,4.0,2.0,1.0,0.0,0.0,two_sicilies,,,pace desiderata
+,0.0,naples,16.0,Coppola,Figlio bandito,two_sicilies,1816.0,0.0,0.0,0.0,4.0,6.0,2.0,1.0,1.0,0.0,0.0,two_sicilies,,,figlio bandito
+san carlo,1.0,naples,17.0,Cordella,Una Follia,two_sicilies,1813.0,0.0,0.0,0.0,2.0,6.0,2.0,9.0,1.0,0.0,0.0,two_sicilies,,,una follia
+duse,1.0,rome,17.0,Cordella,Il contraccambio,papal_state,1819.0,0.0,0.0,0.0,2.0,6.0,10.0,9.0,1.0,0.0,0.0,papal_state,,,il contraccambio
+duse,1.0,rome,17.0,Cordella,Lo Sposo di provincia,papal_state,1821.0,0.0,0.0,0.0,,,,,,,,,0.0,,lo sposo di provincia
+duse,1.0,rome,17.0,Cordella,La Rappresaglia,papal_state,1818.0,0.0,0.0,0.0,0.0,,3.0,9.0,1.0,0.0,0.0,papal_state,,,la rappresaglia
+,0.0,naples,17.0,Cordella,Lo scaltro millantatore,two_sicilies,1819.0,0.0,0.0,0.0,8.0,6.0,2.0,9.0,1.0,0.0,0.0,two_sicilies,,,lo scaltro millantatore
+,0.0,naples,17.0,Cordella,L'albergatrice scaltra,two_sicilies,1807.0,0.0,0.0,0.0,2.0,2.0,1.0,9.0,1.0,0.0,0.0,two_sicilies,,,lalbergatrice scaltra
+la fenice,1.0,venice,17.0,Cordella,Il ciarlatano,venetia,1805.0,0.0,0.0,0.0,8.0,8.0,12.0,9.0,1.0,0.0,0.0,venetia,,,il ciarlatano
+,0.0,naples,17.0,Cordella,L'avaro,two_sicilies,1814.0,0.0,0.0,0.0,0.0,,2.0,9.0,1.0,0.0,0.0,two_sicilies,,,lavaro
+,0.0,naples,17.0,Cordella,L'azzardo fortunato,two_sicilies,1815.0,0.0,0.0,0.0,0.0,,3.0,9.0,1.0,0.0,0.0,two_sicilies,,,lazzardo fortunato
+san carlo,1.0,naples,17.0,Cordella,Annibale in Capua,two_sicilies,1809.0,0.0,0.0,0.0,2.0,2.0,4.0,9.0,1.0,0.0,0.0,two_sicilies,,,annibale in capua
+regio,1.0,parma,116.0,Correr,Ciro in Armenia,d_parma,1815.0,0.0,0.0,0.0,1.0,1.0,0.0,1.0,0.0,0.0,0.0,,,,ciro in armenia
+goldoni,1.0,livorno,129.0,Cotti,La guerra di fate,gd_tuscany,1788.0,0.0,0.0,0.0,4.0,3.0,0.0,1.0,0.0,0.0,0.0,,,,la guerra di fate
+pergola,1.0,florence,130.0,Coventati,Keolanthe o il sogno,gd_tuscany,1789.0,0.0,0.0,0.0,1.0,1.0,0.0,1.0,0.0,0.0,0.0,,,,keolanthe o il sogno
+pergola,1.0,florence,134.0,Crescini,Labilia,gd_tuscany,1794.0,0.0,0.0,0.0,2.0,3.0,0.0,1.0,0.0,0.0,0.0,,,,labilia
+regio,1.0,parma,118.0,Crispi,Félicie,d_parma,1817.0,0.0,0.0,0.0,2.0,3.0,0.0,1.0,0.0,0.0,0.0,,,french?,flicie
+pergola,1.0,florence,136.0,Cristiani,La Poupée,gd_tuscany,1796.0,0.0,0.0,0.0,1.0,1.0,0.0,1.0,0.0,0.0,1.0,,,french?,la poupe
+pergola,1.0,florence,131.0,Curcio,Il disprezzo,gd_tuscany,1790.0,0.0,0.0,0.0,2.0,3.0,0.0,1.0,0.0,0.0,1.0,,,,il disprezzo
+regio,1.0,parma,119.0,D'Antoni,Bois,d_parma,1818.0,0.0,0.0,0.0,2.0,3.0,0.0,1.0,0.0,0.0,0.0,,,,bois
+,0.0,livorno,18.0,Degola,Medico per forza,gd_tuscany,1799.0,0.0,0.0,0.0,4.0,6.0,3.0,1.0,0.0,0.0,0.0,gd_tuscany,,,medico per forza
+,0.0,rome,19.0,Donizetti,Falegname di livonia,papal_state,1819.0,0.0,0.0,1.0,2.0,6.0,2.0,2.0,1.0,0.0,0.0,,,,falegname di livonia
+,0.0,mantua,19.0,Donizetti,Nozze in villa,lombardy,1820.0,0.0,0.0,1.0,10.0,6.0,14.0,2.0,1.0,0.0,0.0,lombardy,,,nozze in villa
+,0.0,florence,135.0,Elia,Il Carattaco,gd_tuscany,1795.0,0.0,0.0,0.0,2.0,3.0,0.0,1.0,0.0,0.0,0.0,,,,il carattaco
+pergola,1.0,florence,137.0,Fabrizi,Carlo Gonzaga,gd_tuscany,1798.0,0.0,0.0,0.0,1.0,1.0,0.0,1.0,0.0,0.0,1.0,,,,carlo gonzaga
+,0.0,parma,120.0,Fante,Gli inganni ed amore,d_parma,1819.0,0.0,0.0,0.0,2.0,3.0,0.0,1.0,0.0,0.0,0.0,,,,gli inganni ed amore
+,0.0,venice,20.0,Farinelli,Amico dell'Uomo,venetia,1793.0,0.0,0.0,0.0,12.0,9.0,3.0,33.0,1.0,0.0,0.0,,,,amico delluomo
+la fenice,1.0,venice,20.0,Farinelli,Giulietta,venetia,1792.0,0.0,0.0,0.0,0.0,,1.0,33.0,1.0,0.0,0.0,venetia,,,giulietta
+,0.0,milan,20.0,Farinelli,Chiarina,lombardy,1816.0,0.0,0.0,0.0,18.0,9.0,4.0,33.0,1.0,0.0,0.0,,,,chiarina
+,0.0,padova,20.0,Farinelli,Zoraide,venetia,1816.0,0.0,0.0,0.0,10.0,6.0,14.0,33.0,1.0,0.0,0.0,,,,zoraide
+,0.0,venice,20.0,Farinelli,Effetto naturale,venetia,1793.0,0.0,0.0,0.0,4.0,3.0,4.0,33.0,1.0,0.0,0.0,,,,effetto naturale
+,0.0,venice,20.0,Farinelli,Terza lettera ed il terzo martinello,venetia,1795.0,0.0,0.0,0.0,12.0,9.0,2.0,33.0,1.0,0.0,0.0,,,,terza lettera ed il terzo martinello
+la fenice,1.0,venice,20.0,Farinelli,Tragedia finisce in commedia,venetia,1804.0,0.0,0.0,0.0,15.0,9.0,10.0,33.0,1.0,0.0,0.0,,,,tragedia finisce in commedia
+,0.0,venice,20.0,Farinelli,Teresa e Claudio,venetia,1793.0,1.0,1.0,0.0,8.0,6.0,1.0,33.0,1.0,0.0,0.0,,,,teresa e claudio
+,0.0,venice,20.0,Farinelli,Idomeneo,venetia,1796.0,0.0,0.0,0.0,9.0,9.0,3.0,33.0,1.0,0.0,0.0,venetia,,,idomeneo
+,0.0,venice,20.0,Farinelli,Bandiera d'ogni vento,venetia,1791.0,0.0,0.0,0.0,0.0,,16.0,33.0,1.0,0.0,0.0,venetia,,,bandiera dogni vento
+,0.0,milan,20.0,Farinelli,Adriano in Siria,lombardy,1815.0,0.0,0.0,0.0,5.0,5.0,10.0,33.0,1.0,0.0,0.0,,,,adriano in siria
+,0.0,venice,20.0,Farinelli,Colpevole salvato dalla colpa,venetia,1793.0,0.0,0.0,0.0,8.0,6.0,2.0,33.0,1.0,0.0,0.0,,,,colpevole salvato dalla colpa
+,0.0,venice,20.0,Farinelli,Odoardo e Carlotta,venetia,1793.0,0.0,0.0,0.0,8.0,6.0,2.0,33.0,1.0,0.0,0.0,,,,odoardo e carlotta
+,0.0,venice,20.0,Farinelli,Locandiera scaltra,venetia,1790.0,0.0,0.0,0.0,2.0,2.0,1.0,33.0,1.0,0.0,0.0,venetia,,,locandiera scaltra
+,0.0,venice,20.0,Farinelli,Attila,venetia,1797.0,0.0,0.0,0.0,4.0,6.0,4.0,33.0,1.0,0.0,0.0,venetia,,,attila
+la fenice,1.0,venice,20.0,Farinelli,Cid nelle Spagne,venetia,1797.0,0.0,0.0,0.0,4.0,6.0,3.0,33.0,1.0,0.0,0.0,venetia,,,cid nelle spagne
+la fenice,1.0,venice,20.0,Farinelli,Annetta ossia virtu trionfa,venetia,1794.0,0.0,0.0,0.0,12.0,9.0,4.0,33.0,1.0,0.0,0.0,venetia,,,annetta ossia virtu trionfa
+san carlo,1.0,naples,20.0,Farinelli,Inganno non dura,two_sicilies,1806.0,0.0,0.0,0.0,2.0,6.0,1.0,33.0,1.0,0.0,0.0,two_sicilies,,,inganno non dura
+,0.0,venice,20.0,Farinelli,Finta Sposa,venetia,1793.0,0.0,0.0,0.0,4.0,3.0,13.0,33.0,1.0,0.0,0.0,,,,finta sposa
+regio,1.0,turin,20.0,Farinelli,Testamento o seicentomila franchi,sardinia,1816.0,0.0,0.0,0.0,0.0,,2.0,33.0,1.0,0.0,0.0,sardinia,,,testamento o seicentomila franchi
+,0.0,milan,20.0,Farinelli,Annibale in Capua,lombardy,1810.0,0.0,0.0,0.0,10.0,6.0,17.0,33.0,1.0,0.0,0.0,,,,annibale in capua
+la fenice,1.0,venice,20.0,Farinelli,Finto sordo,venetia,1791.0,0.0,0.0,0.0,0.0,,2.0,33.0,1.0,0.0,0.0,venetia,,,finto sordo
+,0.0,venice,20.0,Farinelli,Pamela maritata,venetia,1791.0,0.0,0.0,0.0,0.0,,1.0,33.0,1.0,0.0,0.0,venetia,,,pamela maritata
+la fenice,1.0,venice,20.0,Farinelli,Donna di bessarabia,venetia,1819.0,0.0,0.0,0.0,10.0,6.0,11.0,33.0,1.0,0.0,0.0,venetia,,,donna di bessarabia
+,0.0,venice,20.0,Farinelli,Incognita,venetia,1795.0,0.0,0.0,0.0,8.0,6.0,1.0,33.0,1.0,0.0,0.0,venetia,,,incognita
+,0.0,venice,20.0,Farinelli,Indolente,venetia,1795.0,0.0,0.0,0.0,8.0,6.0,1.0,33.0,1.0,0.0,0.0,,,,indolente
+la fenice,1.0,venice,20.0,Farinelli,Amor sincero,venetia,1790.0,0.0,0.0,0.0,5.0,5.0,3.0,33.0,1.0,0.0,0.0,venetia,,,amor sincero
+,0.0,vicenza,20.0,Farinelli,Pranzo inaspettato,venetia,1804.0,0.0,0.0,0.0,5.0,3.0,15.0,33.0,1.0,0.0,0.0,,,,pranzo inaspettato
+,0.0,venice,20.0,Farinelli,Trionfo d'Emilio,venetia,1790.0,0.0,0.0,0.0,2.0,2.0,1.0,33.0,1.0,0.0,0.0,venetia,,,trionfo demilio
+,0.0,milan,20.0,Farinelli,Contadina bizzarra,lombardy,1810.0,0.0,0.0,0.0,15.0,9.0,15.0,33.0,1.0,0.0,0.0,,,,contadina bizzarra
+carignano,1.0,turin,20.0,Farinelli,Scipione in Cartagine,sardinia,1815.0,0.0,0.0,0.0,0.0,,3.0,33.0,1.0,0.0,0.0,sardinia,,,scipione in cartagine
+,0.0,venice,20.0,Farinelli,Duello per complimento,venetia,1795.0,0.0,0.0,0.0,8.0,6.0,2.0,33.0,1.0,0.0,0.0,venetia,,,duello per complimento
+,0.0,venice,20.0,Farinelli,Oro senza oro,venetia,1792.0,0.0,0.0,0.0,0.0,,2.0,33.0,1.0,0.0,0.0,venetia,,,oro senza oro
+regio,1.0,turin,20.0,Farinelli,Ginevra degli Almieri,sardinia,1798.0,0.0,0.0,0.0,0.0,,2.0,33.0,1.0,0.0,0.0,sardinia,,,ginevra degli almieri
+la fenice,1.0,venice,20.0,Farinelli,Riti d'Efeso,venetia,1788.0,1.0,1.0,0.0,4.0,6.0,4.0,33.0,1.0,0.0,0.0,venetia,,,riti defeso
+la fenice,1.0,venice,20.0,Farinelli,Caduta della nuova Cartagine,venetia,1804.0,0.0,0.0,0.0,15.0,9.0,15.0,33.0,1.0,0.0,0.0,,,,caduta della nuova cartagine
+pergola,1.0,florence,139.0,Favi,Royal Palace,gd_tuscany,1811.0,0.0,0.0,0.0,0.0,,0.0,1.0,0.0,0.0,0.0,,,,royal palace
+pergola,1.0,florence,140.0,Fazzi,Keofar,gd_tuscany,1812.0,0.0,0.0,0.0,0.0,,0.0,1.0,0.0,0.0,1.0,,,,keofar
+,0.0,bergamo,21.0,Federici,Zaira,lombardy,1806.0,1.0,1.0,0.0,10.0,6.0,23.0,24.0,1.0,1.0,0.0,,,,zaira
+duse,1.0,rome,21.0,Federici,Virginia,papal_state,1798.0,0.0,0.0,0.0,8.0,6.0,4.0,24.0,1.0,1.0,0.0,papal_state,,,virginia
+,0.0,bergamo,21.0,Federici,Ifigenia in Aulide,lombardy,1809.0,0.0,0.0,0.0,4.0,3.0,15.0,24.0,1.0,1.0,0.0,,,,ifigenia in aulide
+,0.0,milan,21.0,Federici,Idomeneo,lombardy,1806.0,0.0,0.0,0.0,15.0,9.0,11.0,24.0,1.0,1.0,0.0,,,,idomeneo
+la scala,1.0,milan,21.0,Federici,Castore e Polluce,lombardy,1803.0,0.0,0.0,0.0,10.0,6.0,22.0,24.0,1.0,1.0,0.0,lombardy,,,castore e polluce
+duse,1.0,rome,21.0,Federici,Virginia,papal_state,1809.0,0.0,0.0,0.0,0.0,,3.0,24.0,1.0,1.0,0.0,papal_state,,,virginia
+,0.0,bergamo,21.0,Federici,Giudizio di Numa,lombardy,1803.0,0.0,0.0,0.0,15.0,9.0,14.0,24.0,1.0,1.0,0.0,lombardy,,,giudizio di numa
+,0.0,palermo,21.0,Federici,Didone abbandonata,two_sicilies,1794.0,0.0,0.0,0.0,4.0,6.0,2.0,24.0,1.0,1.0,0.0,two_sicilies,,,didone abbandonata
+regio,1.0,turin,21.0,Federici,Sofonisba,sardinia,1805.0,0.0,0.0,0.0,2.0,6.0,3.0,24.0,1.0,1.0,0.0,sardinia,,,sofonisba
+regio,1.0,turin,21.0,Federici,Conquista delle Indie,sardinia,1808.0,0.0,0.0,0.0,2.0,2.0,2.0,24.0,1.0,1.0,0.0,sardinia,,,conquista delle indie
+,0.0,bergamo,21.0,Federici,Oreste in Tauride,lombardy,1804.0,0.0,0.0,0.0,8.0,6.0,12.0,24.0,1.0,1.0,0.0,lombardy,,,oreste in tauride
+,0.0,bergamo,21.0,Federici,Zaira,lombardy,1803.0,0.0,0.0,0.0,10.0,6.0,26.0,24.0,1.0,1.0,0.0,lombardy,,,zaira
+,0.0,bergamo,144.0,Fenaroli,The Geisha,lombardy,1781.0,0.0,0.0,0.0,2.0,3.0,0.0,1.0,0.0,0.0,1.0,,,,the geisha
+,0.0,mantua,153.0,Ferrari,"Niccolò de' Lapi, ossia Il tradimento",lombardy,1795.0,0.0,0.0,0.0,1.0,1.0,0.0,1.0,0.0,0.0,1.0,,,,niccol de lapi ossia il tradimento
+regio,1.0,turin,170.0,Ferrero,Scoperta inaspettata,sardinia,1782.0,0.0,0.0,0.0,2.0,3.0,0.0,1.0,0.0,0.0,0.0,,,,scoperta inaspettata
+,0.0,milan,22.0,Fighera,Sorpresa,lombardy,1793.0,0.0,0.0,0.0,0.0,,2.0,1.0,1.0,1.0,0.0,lombardy,,,sorpresa
+,0.0,brescia,145.0,Finucci,Robinet il bandito,lombardy,1785.0,0.0,0.0,0.0,1.0,3.0,0.0,1.0,0.0,0.0,0.0,,,,robinet il bandito
+pergola,1.0,florence,23.0,Fiodo,Ciro,gd_tuscany,1810.0,0.0,0.0,0.0,0.0,,4.0,3.0,1.0,0.0,0.0,gd_tuscany,,,ciro
+,0.0,parma,23.0,Fiodo,Trionfo di Quinto Fabio,d_parma,1809.0,0.0,0.0,0.0,0.0,,1.0,3.0,1.0,0.0,0.0,d_parma,,,trionfo di quinto fabio
+duse,1.0,rome,23.0,Fiodo,Disertore,papal_state,1808.0,0.0,0.0,0.0,2.0,2.0,1.0,3.0,1.0,0.0,0.0,papal_state,,,disertore
+san carlo,1.0,naples,24.0,Fioravanti,Pulcinella molinaro,two_sicilies,1819.0,1.0,1.0,0.0,8.0,6.0,1.0,1.0,1.0,0.0,0.0,,,,pulcinella molinaro
+,0.0,bergamo,146.0,Fontemaggi,The Bride of Dionysus,lombardy,1786.0,0.0,0.0,0.0,1.0,3.0,0.0,1.0,0.0,0.0,0.0,,,,the bride of dionysus
+comunale,1.0,brescia,148.0,Fraja,Er medico de li matti,lombardy,1788.0,0.0,0.0,0.0,2.0,3.0,0.0,1.0,0.0,0.0,0.0,,,,er medico de li matti
+,0.0,brescia,154.0,Franceschi,L'affamato senza danaro,lombardy,1796.0,0.0,0.0,0.0,1.0,3.0,0.0,1.0,0.0,0.0,1.0,,,,laffamato senza danaro
+,0.0,ancona,158.0,Furno,Giovanna di Fiandra,papal_state,1786.0,0.0,0.0,0.0,1.0,3.0,0.0,5.0,0.0,1.0,0.0,,,,giovanna di fiandra
+,0.0,mantua,147.0,Gabellone,La difesa di Goa,lombardy,1787.0,0.0,0.0,0.0,1.0,3.0,0.0,1.0,0.0,0.0,0.0,,,,la difesa di goa
+regio,1.0,turin,171.0,Gajani,Cosimo de Medici,sardinia,1785.0,0.0,0.0,0.0,1.0,3.0,0.0,1.0,0.0,1.0,0.0,,,,cosimo de medici
+regio,1.0,parma,121.0,Gambarana,Adone e Venere,d_parma,1820.0,0.0,0.0,0.0,4.0,3.0,0.0,1.0,0.0,0.0,0.0,,,,adone e venere
+comunale,1.0,modena,25.0,Gandini,Ruggiero,d_modena,1820.0,0.0,0.0,0.0,2.0,6.0,1.0,1.0,0.0,0.0,0.0,d_modena,,,ruggiero
+,0.0,,,Garcia,Felicie,d_modena,1821.0,0.0,0.0,0.0,,,,,,,,,0.0,,felicie
+,0.0,bergamo,149.0,Gardi,Jacopo lo scortichino,lombardy,1789.0,0.0,0.0,0.0,1.0,3.0,0.0,1.0,0.0,0.0,0.0,,,,jacopo lo scortichino
+,0.0,brescia,150.0,Gazzaniga,Jacopo di Valenza,lombardy,1790.0,0.0,0.0,0.0,0.0,,0.0,1.0,0.0,0.0,0.0,,,,jacopo di valenza
+,0.0,bergamo,26.0,Generali,Chi non risica non rosica,lombardy,1811.0,0.0,0.0,0.0,7.0,7.0,11.0,36.0,1.0,0.0,0.0,,,,chi non risica non rosica
+regio,1.0,turin,26.0,Generali,Bajazette,sardinia,1813.0,0.0,0.0,0.0,2.0,2.0,2.0,36.0,1.0,0.0,0.0,sardinia,,,bajazette
+la fenice,1.0,venice,26.0,Generali,La calzolaja,venetia,1804.0,0.0,0.0,0.0,15.0,9.0,13.0,36.0,1.0,0.0,0.0,,,,la calzolaja
+,0.0,bologna,26.0,Generali,Le gelosie di Giorgio,papal_state,1803.0,0.0,0.0,0.0,2.0,6.0,3.0,36.0,1.0,0.0,0.0,papal_state,,,le gelosie di giorgio
+duse,1.0,rome,26.0,Generali,Le nozze del duca Nottolone,papal_state,1802.0,0.0,0.0,0.0,0.0,,2.0,36.0,1.0,0.0,0.0,papal_state,,,le nozze del duca nottolone
+,0.0,venice,26.0,Generali,Il Ritratto del duca,venetia,1809.0,0.0,0.0,0.0,10.0,5.0,14.0,36.0,1.0,0.0,0.0,venetia,,,il ritratto del duca
+duse,1.0,rome,26.0,Generali,Il gabbamondo,papal_state,1819.0,0.0,0.0,0.0,2.0,6.0,1.0,36.0,1.0,0.0,0.0,papal_state,,,il gabbamondo
+duse,1.0,rome,26.0,Generali,Amor vince lo sdegno,papal_state,1809.0,0.0,0.0,0.0,0.0,,2.0,36.0,1.0,0.0,0.0,papal_state,,,amor vince lo sdegno
+san carlo,1.0,naples,26.0,Generali,La Testa meravigliosa,two_sicilies,1821.0,0.0,0.0,0.0,,,,,,,,,0.0,,la testa meravigliosa
+pergola,1.0,florence,26.0,Generali,Lo Sposo in bersaglio,gd_tuscany,1808.0,0.0,0.0,0.0,4.0,6.0,3.0,36.0,1.0,0.0,0.0,gd_tuscany,,,lo sposo in bersaglio
+la fenice,1.0,venice,26.0,Generali,Adelina,venetia,1810.0,1.0,1.0,0.0,8.0,6.0,13.0,36.0,1.0,0.0,0.0,,,,adelina
+,0.0,milan,26.0,Generali,L'impostore,lombardy,1815.0,0.0,0.0,0.0,1.0,1.0,12.0,36.0,1.0,0.0,0.0,,,,limpostore
+sociale,1.0,rovigo,26.0,Generali,Adelaide di Borgogna,venetia,1819.0,0.0,0.0,1.0,5.0,3.0,12.0,36.0,1.0,0.0,0.0,,,,adelaide di borgogna
+,0.0,venice,26.0,Generali,La Sciocca per gli altri e l'accorta per se,venetia,1811.0,0.0,0.0,0.0,8.0,6.0,11.0,36.0,1.0,0.0,0.0,venetia,,,la sciocca per gli altri e laccorta per se
+comunale,1.0,bologna,26.0,Generali,Orbo Chi ci vede,papal_state,1812.0,0.0,0.0,0.0,2.0,2.0,2.0,36.0,1.0,0.0,0.0,papal_state,,,orbo chi ci vede
+la fenice,1.0,venice,26.0,Generali,La moglie giudice del marito,venetia,1809.0,0.0,0.0,0.0,12.0,6.0,11.0,36.0,1.0,0.0,0.0,venetia,,,la moglie giudice del marito
+,0.0,naples,26.0,Generali,Gaulo e Oitona,two_sicilies,1813.0,0.0,0.0,0.0,2.0,6.0,2.0,36.0,1.0,0.0,0.0,two_sicilies,,,gaulo e oitona
+san carlo,1.0,naples,26.0,Generali,Elena e Alfredo,two_sicilies,1821.0,0.0,0.0,0.0,,,,,,,,,0.0,,elena e alfredo
+,0.0,bergamo,26.0,Generali,Rodrigo di Valenza,lombardy,1817.0,0.0,0.0,0.0,8.0,6.0,14.0,36.0,1.0,0.0,0.0,lombardy,,,rodrigo di valenza
+,0.0,vicenza,26.0,Generali,Il Matrimonio in contrasto,venetia,1809.0,0.0,0.0,0.0,16.0,8.0,13.0,36.0,1.0,0.0,0.0,venetia,,,il matrimonio in contrasto
+,0.0,padova,26.0,Generali,Misantropie e pentimento,venetia,1805.0,0.0,0.0,0.0,7.0,7.0,15.0,36.0,1.0,0.0,0.0,venetia,,,misantropie e pentimento
+duse,1.0,rome,26.0,Generali,Gli amanti ridicoli,papal_state,1800.0,0.0,0.0,0.0,8.0,6.0,2.0,36.0,1.0,0.0,0.0,papal_state,,,gli amanti ridicoli
+la fenice,1.0,venice,26.0,Generali,Isabella,venetia,1812.0,0.0,0.0,0.0,7.0,7.0,3.0,36.0,1.0,0.0,0.0,venetia,,,isabella
+,0.0,venice,26.0,Generali,Pamela nubile,venetia,1804.0,1.0,1.0,0.0,10.0,6.0,15.0,36.0,1.0,0.0,0.0,,,,pamela nubile
+,0.0,naples,26.0,Generali,Chiara di rosemberg,two_sicilies,1820.0,0.0,0.0,0.0,2.0,6.0,2.0,36.0,1.0,0.0,0.0,two_sicilies,,,chiara di rosemberg
+la fenice,1.0,venice,26.0,Generali,Cecchina suonatrice di ghironda,venetia,1810.0,0.0,0.0,0.0,8.0,6.0,12.0,36.0,1.0,0.0,0.0,,,,cecchina suonatrice di ghironda
+,0.0,milan,26.0,Generali,Don Chisciotte,lombardy,1805.0,0.0,0.0,0.0,8.0,6.0,11.0,36.0,1.0,0.0,0.0,,,,don chisciotte
+regio,1.0,turin,26.0,Generali,La rosa Bianca e la rosa rossa,sardinia,1818.0,0.0,0.0,0.0,2.0,2.0,12.0,36.0,1.0,0.0,0.0,sardinia,,,la rosa bianca e la rosa rossa
+,0.0,venice,26.0,Generali,I Baccanali di Roma,venetia,1816.0,1.0,1.0,0.0,10.0,6.0,14.0,36.0,1.0,0.0,0.0,,,,i baccanali di roma
+,0.0,naples,26.0,Generali,L'idolo cinese,two_sicilies,1808.0,0.0,0.0,0.0,4.0,6.0,5.0,36.0,1.0,0.0,0.0,two_sicilies,,,lidolo cinese
+san carlo,1.0,naples,26.0,Generali,La villana fortunata,two_sicilies,1807.0,0.0,0.0,0.0,2.0,2.0,3.0,36.0,1.0,0.0,0.0,two_sicilies,,,la villana fortunata
+,0.0,milan,26.0,Generali,La vedova stravagante,lombardy,1812.0,0.0,0.0,0.0,14.0,7.0,11.0,36.0,1.0,0.0,0.0,,,,la vedova stravagante
+,0.0,bologna,26.0,Generali,Clato,papal_state,1816.0,0.0,0.0,0.0,2.0,2.0,3.0,36.0,1.0,0.0,0.0,papal_state,,,clato
+regio,1.0,turin,26.0,Generali,Il Servo padrone,sardinia,1813.0,0.0,0.0,0.0,2.0,2.0,3.0,36.0,1.0,0.0,0.0,sardinia,,,il servo padrone
+regio,1.0,turin,26.0,Generali,La contessa di Colle Erboso,sardinia,1813.0,0.0,0.0,0.0,2.0,2.0,2.0,36.0,1.0,0.0,0.0,sardinia,,,la contessa di colle erboso
+,0.0,naples,26.0,Generali,Eginardo e Lisbetta,two_sicilies,1813.0,0.0,0.0,0.0,1.0,3.0,4.0,36.0,1.0,0.0,0.0,two_sicilies,,,eginardo e lisbetta
+duse,1.0,rome,26.0,Generali,La-villanella in cimento,papal_state,1802.0,0.0,0.0,0.0,0.0,,1.0,36.0,1.0,0.0,0.0,papal_state,,,lavillanella in cimento
+san benedetto,1.0,venice,26.0,Generali,Gli Inganni della somiglianza,venetia,1805.0,0.0,0.0,0.0,8.0,8.0,13.0,36.0,1.0,0.0,0.0,venetia,,,gli inganni della somiglianza
+,0.0,padova,26.0,Generali,Le lagrime di una vedova,venetia,1808.0,1.0,0.0,0.0,18.0,9.0,11.0,36.0,1.0,0.0,0.0,,,,le lagrime di una vedova
+duse,1.0,rome,26.0,Generali,La vedova delirante,papal_state,1811.0,0.0,0.0,0.0,4.0,6.0,3.0,36.0,1.0,0.0,0.0,papal_state,,,la vedova delirante
+,0.0,milan,26.0,Generali,L'amore prodotto dall'Odio,lombardy,1813.0,0.0,0.0,0.0,10.0,6.0,16.0,36.0,1.0,0.0,0.0,,,,lamore prodotto dallodio
+,0.0,padova,26.0,Generali,Orgoglio e umiliazione,venetia,1805.0,0.0,0.0,0.0,8.0,8.0,15.0,36.0,1.0,0.0,0.0,venetia,,,orgoglio e umiliazione
+regio,1.0,turin,181.0,Gerace,Il ritorno di Ulisse,sardinia,1801.0,0.0,0.0,0.0,4.0,3.0,0.0,1.0,0.0,1.0,0.0,,,,il ritorno di ulisse
+,0.0,bergamo,151.0,Ghinassi,La Maestra,lombardy,1791.0,0.0,0.0,0.0,0.0,,0.0,1.0,0.0,0.0,0.0,,,,la maestra
+,0.0,mantua,155.0,Giannoni,Le avventure d'Isabella e Rodrigo,lombardy,1797.0,0.0,0.0,0.0,4.0,3.0,0.0,1.0,0.0,0.0,1.0,,,,le avventure disabella e rodrigo
+,0.0,brescia,152.0,Giordani,Il conte Baccellone,lombardy,1792.0,0.0,0.0,0.0,1.0,1.0,0.0,1.0,0.0,0.0,0.0,,,,il conte baccellone
+,0.0,brescia,156.0,Giuliani,Erminia sul Giordano,lombardy,1798.0,0.0,0.0,0.0,0.0,,0.0,5.0,0.0,1.0,0.0,,,,erminia sul giordano
+pergola,1.0,florence,27.0,Gnecco,I filosofi in derisione,gd_tuscany,1793.0,1.0,1.0,0.0,4.0,6.0,2.0,12.0,1.0,0.0,0.0,gd_tuscany,,,i filosofi in derisione
+,0.0,milan,27.0,Gnecco,Sposo di tre marito di nessuna,lombardy,1793.0,0.0,0.0,0.0,0.0,,1.0,12.0,1.0,0.0,0.0,,,,sposo di tre marito di nessuna
+,0.0,naples,27.0,Gnecco,Pignattaro,two_sicilies,1799.0,0.0,0.0,0.0,1.0,3.0,2.0,12.0,1.0,0.0,0.0,two_sicilies,,,pignattaro
+,0.0,naples,27.0,Gnecco,La scena senza scena,two_sicilies,1800.0,0.0,0.0,0.0,8.0,6.0,2.0,12.0,1.0,0.0,0.0,two_sicilies,,,la scena senza scena
+,0.0,bergamo,27.0,Gnecco,Gli amanti filarmonici,lombardy,1810.0,0.0,0.0,0.0,5.0,3.0,12.0,12.0,1.0,0.0,0.0,,,,gli amanti filarmonici
+,0.0,bergamo,27.0,Gnecco,La prova d'una opera seria,lombardy,1805.0,1.0,1.0,0.0,8.0,6.0,14.0,12.0,1.0,0.0,0.0,,,,la prova duna opera seria
+la scala,1.0,milan,27.0,Gnecco,I falsi galantuomini,lombardy,1809.0,0.0,0.0,0.0,8.0,6.0,13.0,12.0,1.0,0.0,0.0,,,,i falsi galantuomini
+,0.0,naples,27.0,Gnecco,Argete,two_sicilies,1794.0,0.0,0.0,0.0,4.0,6.0,4.0,12.0,1.0,0.0,0.0,two_sicilies,,,argete
+la fenice,1.0,venice,27.0,Gnecco,Gli ultimi Due giorni di Carnovale,venetia,1800.0,0.0,0.0,0.0,0.0,,2.0,12.0,1.0,0.0,0.0,venetia,,,gli ultimi due giorni di carnovale
+la fenice,1.0,venice,27.0,Gnecco,Geloso corretto,venetia,1804.0,0.0,0.0,0.0,15.0,9.0,14.0,12.0,1.0,0.0,0.0,venetia,,,geloso corretto
+la scala,1.0,milan,27.0,Gnecco,I bramini,lombardy,1794.0,0.0,0.0,0.0,6.0,6.0,1.0,12.0,1.0,0.0,0.0,lombardy,,,i bramini
+carignano,1.0,turin,27.0,Gnecco,Nozze di Lauretta,sardinia,1797.0,0.0,0.0,0.0,2.0,6.0,3.0,12.0,1.0,0.0,0.0,sardinia,,,nozze di lauretta
+duse,1.0,rome,27.0,Gnecco,Carolina e Filandro,papal_state,1804.0,0.0,0.0,0.0,4.0,6.0,2.0,12.0,1.0,0.0,0.0,papal_state,,,carolina e filandro
+regio,1.0,turin,27.0,Gnecco,Le nozze dei Sanniti,sardinia,1796.0,0.0,0.0,0.0,2.0,6.0,3.0,12.0,1.0,0.0,0.0,sardinia,,,le nozze dei sanniti
+regio,1.0,turin,182.0,Gonzales,"Nina, o sia La pazza per amore",sardinia,1802.0,0.0,0.0,0.0,0.0,,0.0,1.0,0.0,1.0,0.0,,,,nina o sia la pazza per amore
+duse,1.0,rome,28.0,Grazioli,Il Barone di montesecco,papal_state,1806.0,0.0,0.0,0.0,2.0,6.0,5.0,8.0,0.0,0.0,0.0,papal_state,,,il barone di montesecco
+,0.0,naples,28.0,Grazioli,Il raggiratore,two_sicilies,1812.0,0.0,0.0,0.0,2.0,2.0,1.0,8.0,0.0,0.0,0.0,two_sicilies,,,il raggiratore
+san carlo,1.0,naples,28.0,Grazioli,I Furbi burlati,two_sicilies,1807.0,0.0,0.0,0.0,9.0,9.0,1.0,8.0,0.0,0.0,0.0,two_sicilies,,,i furbi burlati
+,0.0,padova,28.0,Grazioli,I ripieghi,venetia,1801.0,0.0,0.0,0.0,15.0,9.0,14.0,8.0,0.0,0.0,0.0,venetia,,,i ripieghi
+duse,1.0,rome,28.0,Grazioli,La vendetta di agamennone,papal_state,1802.0,0.0,0.0,0.0,0.0,,2.0,8.0,0.0,0.0,0.0,papal_state,,,la vendetta di agamennone
+,0.0,naples,28.0,Grazioli,L'inganno del Ritratto,two_sicilies,1807.0,0.0,0.0,0.0,2.0,2.0,2.0,8.0,0.0,0.0,0.0,two_sicilies,,,linganno del ritratto
+pergola,1.0,florence,28.0,Grazioli,Amor non si sgomenta,gd_tuscany,1805.0,0.0,0.0,0.0,8.0,6.0,4.0,8.0,0.0,0.0,0.0,gd_tuscany,,,amor non si sgomenta
+duse,1.0,rome,28.0,Grazioli,Il tempo scopre la verita,papal_state,1810.0,0.0,0.0,0.0,4.0,6.0,3.0,8.0,0.0,0.0,0.0,papal_state,,,il tempo scopre la verita
+duse,1.0,rome,28.0,Grazioli,La Festa della riconoscenza o sia il Pellegrino blanco,papal_state,1821.0,1.0,0.0,0.0,,,,,,,,,0.0,,la festa della riconoscenza o sia il pellegrino blanco
+san carlo,1.0,naples,29.0,Guglielmi,Equivoco degli sposi,two_sicilies,1789.0,0.0,0.0,0.0,0.0,,3.0,7.0,1.0,0.0,0.0,two_sicilies,,,equivoco degli sposi
+san carlo,1.0,naples,29.0,Guglielmi,Erede di bel prato,two_sicilies,1799.0,0.0,0.0,0.0,2.0,6.0,2.0,7.0,1.0,0.0,0.0,two_sicilies,,,erede di bel prato
+carcano,1.0,milan,29.0,Guglielmi,Presunzione corretta,lombardy,1814.0,0.0,0.0,0.0,8.0,4.0,6.0,7.0,1.0,0.0,0.0,,,,presunzione corretta
+,0.0,milan,29.0,Guglielmi,Isola di Calipso,lombardy,1813.0,0.0,0.0,0.0,15.0,9.0,3.0,7.0,1.0,0.0,0.0,,,,isola di calipso
+san carlo,1.0,naples,29.0,Guglielmi,Fiera,two_sicilies,1785.0,0.0,0.0,0.0,0.0,,3.0,7.0,1.0,0.0,0.0,two_sicilies,,,fiera
+,0.0,naples,29.0,Guglielmi,Moglie giudice del marito,two_sicilies,1815.0,0.0,0.0,0.0,0.0,,2.0,7.0,1.0,0.0,0.0,two_sicilies,,,moglie giudice del marito
+,0.0,naples,29.0,Guglielmi,Naufragio fortunato,two_sicilies,1787.0,0.0,0.0,0.0,8.0,6.0,3.0,7.0,1.0,0.0,0.0,two_sicilies,,,naufragio fortunato
+san carlo,1.0,naples,29.0,Guglielmi,Ernesto e Palmira,two_sicilies,1814.0,0.0,0.0,0.0,0.0,,2.0,7.0,1.0,0.0,0.0,two_sicilies,,,ernesto e palmira
+san carlo,1.0,naples,29.0,Guglielmi,Asteria e Teseo,two_sicilies,1783.0,0.0,0.0,0.0,2.0,6.0,3.0,7.0,1.0,0.0,0.0,two_sicilies,,,asteria e teseo
+,0.0,vicenza,187.0,Insanguine,Don Chisciotte,venetia,1785.0,0.0,0.0,0.0,2.0,3.0,0.0,1.0,0.0,1.0,0.0,,,,don chisciotte
+,0.0,bergamo,157.0,Isola,Hermosa,lombardy,1799.0,0.0,0.0,0.0,0.0,,0.0,6.0,0.0,1.0,0.0,,,,hermosa
+duse,1.0,rome,203.0,Isouard,Moyses ad Rubum,papal_state,1791.0,0.0,0.0,0.0,1.0,3.0,0.0,1.0,0.0,1.0,1.0,,,,moyses ad rubum
+,0.0,bergamo,200.0,Jannoni,Paolo Emilio,lombardy,1807.0,0.0,0.0,0.0,7.0,7.0,10.0,1.0,0.0,0.0,0.0,,,,paolo emilio
+duse,1.0,rome,164.0,Lamberti,I due soci,papal_state,1792.0,0.0,0.0,0.0,1.0,3.0,0.0,1.0,0.0,0.0,0.0,,,,i due soci
+duse,1.0,rome,169.0,Latilla,La Caduta de'Giganti,papal_state,1814.0,0.0,0.0,0.0,1.0,1.0,0.0,1.0,0.0,0.0,0.0,,,,la caduta degiganti
+,0.0,padova,31.0,Lavigna,Le Metamorfosi,venetia,1807.0,0.0,0.0,0.0,14.0,6.0,15.0,4.0,1.0,0.0,0.0,venetia,,,le metamorfosi
+,0.0,milan,31.0,Lavigna,Chi s'e visto s'e visto,lombardy,1810.0,0.0,0.0,0.0,15.0,9.0,14.0,4.0,1.0,0.0,0.0,,,,chi se visto se visto
+regio,1.0,turin,31.0,Lavigna,Palmerio e Claudia,sardinia,1809.0,0.0,0.0,0.0,8.0,6.0,3.0,4.0,1.0,0.0,0.0,sardinia,,,palmerio e claudia
+regio,1.0,turin,31.0,Lavigna,Coriolano,sardinia,1806.0,0.0,0.0,0.0,2.0,6.0,4.0,4.0,1.0,0.0,0.0,sardinia,,,coriolano
+,0.0,bergamo,31.0,Lavigna,Di posta in posta,lombardy,1808.0,0.0,0.0,0.0,18.0,9.0,15.0,4.0,1.0,0.0,0.0,,,,di posta in posta
+,0.0,ferrara,31.0,Lavigna,Idolo di se stesso,papal_state,1803.0,0.0,0.0,0.0,2.0,6.0,2.0,4.0,1.0,0.0,0.0,papal_state,,,idolo di se stesso
+,0.0,bergamo,31.0,Lavigna,L'impostore avvilito,lombardy,1804.0,0.0,0.0,0.0,8.0,6.0,14.0,4.0,1.0,0.0,0.0,,,,limpostore avvilito
+,0.0,bergamo,31.0,Lavigna,Orcamo,lombardy,1809.0,0.0,0.0,0.0,12.0,9.0,11.0,4.0,1.0,0.0,0.0,,,,orcamo
+,0.0,bergamo,31.0,Lavigna,La muta per amore ossia il medico per forza,lombardy,1802.0,1.0,1.0,0.0,10.0,6.0,14.0,4.0,1.0,0.0,0.0,,,,la muta per amore ossia il medico per forza
+carcano,1.0,milan,32.0,Leali Molciera,Disertore,lombardy,1800.0,0.0,0.0,0.0,2.0,2.0,17.0,1.0,1.0,0.0,0.0,lombardy,,,disertore
+cocomero,1.0,florence,141.0,Lepri,Il Blondello,gd_tuscany,1817.0,0.0,0.0,0.0,4.0,3.0,0.0,1.0,0.0,0.0,0.0,,,,il blondello
+duse,1.0,rome,159.0,Levis,Triste amore !,papal_state,1787.0,0.0,0.0,0.0,4.0,3.0,0.0,5.0,0.0,0.0,0.0,,,,triste amore
+duse,1.0,rome,160.0,Liverati,Li due Castellani burlati,papal_state,1788.0,0.0,0.0,0.0,4.0,3.0,0.0,3.0,0.0,0.0,0.0,,,,li due castellani burlati
+muse,1.0,ancona,165.0,Lovari,Isabella e Rodrigo,papal_state,1793.0,0.0,0.0,0.0,4.0,3.0,0.0,1.0,0.0,0.0,0.0,,,,isabella e rodrigo
+regio,1.0,turin,184.0,Luca,Beatrijs,sardinia,1814.0,0.0,0.0,0.0,0.0,,0.0,1.0,0.0,1.0,0.0,,,,beatrijs
+regio,1.0,turin,172.0,Magherini,Carnevale di Venezia,sardinia,1786.0,0.0,0.0,0.0,0.0,,0.0,1.0,0.0,0.0,0.0,,,,carnevale di venezia
+duse,1.0,rome,33.0,Manfroce,Alzira,papal_state,1810.0,0.0,0.0,0.0,4.0,6.0,4.0,3.0,1.0,0.0,0.0,papal_state,,,alzira
+san carlo,1.0,naples,33.0,Manfroce,Ecuba,two_sicilies,1813.0,0.0,0.0,0.0,1.0,3.0,1.0,3.0,1.0,0.0,0.0,two_sicilies,,,ecuba
+san carlo,1.0,naples,33.0,Manfroce,Piramo e Tisbe,two_sicilies,1812.0,0.0,0.0,0.0,2.0,2.0,3.0,3.0,1.0,0.0,0.0,two_sicilies,,,piramo e tisbe
+duse,1.0,rome,168.0,Mango,Un sogno (Virgo Dolorosa),papal_state,1799.0,0.0,0.0,0.0,1.0,1.0,0.0,1.0,0.0,0.0,0.0,,,,un sogno virgo dolorosa
+nuovo,1.0,padova,188.0,Manna,Pierrot and Pierrette,venetia,1786.0,0.0,0.0,0.0,1.0,1.0,0.0,1.0,0.0,1.0,0.0,,,,pierrot and pierrette
+regio,1.0,turin,173.0,Marcacciani,Carnaval de Venise,sardinia,1788.0,0.0,0.0,0.0,2.0,3.0,0.0,1.0,0.0,0.0,0.0,,,,carnaval de venise
+filarmonico,1.0,verona,189.0,Marescalchi,Ali Hitsch-Hatsch,venetia,1787.0,0.0,0.0,0.0,1.0,1.0,0.0,1.0,0.0,1.0,0.0,,,,ali hitschhatsch
+comunale,1.0,bologna,161.0,Marinelli,Empire de l'Amour,papal_state,1789.0,0.0,0.0,0.0,1.0,1.0,0.0,1.0,0.0,0.0,0.0,,,,empire de lamour
+duse,1.0,rome,202.0,Mariotti,Die ersten Menschen,papal_state,1790.0,0.0,0.0,0.0,0.0,,0.0,1.0,0.0,0.0,0.0,,,german?,die ersten menschen
+regio,1.0,turin,174.0,Masi,Nachtigall und Rabe,sardinia,1789.0,0.0,0.0,0.0,1.0,3.0,0.0,1.0,0.0,0.0,0.0,,,german?,nachtigall und rabe
+,0.0,ferrara,34.0,Mellara,Nemica degli uomini,papal_state,1809.0,0.0,0.0,0.0,0.0,,4.0,4.0,1.0,0.0,0.0,papal_state,,,nemica degli uomini
+,0.0,venice,34.0,Mellara,Bizzarro capriccio,venetia,1806.0,0.0,0.0,0.0,5.0,3.0,11.0,4.0,1.0,0.0,0.0,venetia,,,bizzarro capriccio
+regio,1.0,parma,34.0,Mellara,Zilia,d_parma,1807.0,0.0,0.0,0.0,4.0,6.0,3.0,4.0,1.0,0.0,0.0,d_parma,,,zilia
+,0.0,verona,34.0,Mellara,Prova indiscreta,venetia,1804.0,0.0,0.0,0.0,15.0,9.0,11.0,4.0,1.0,0.0,0.0,venetia,,,prova indiscreta
+,0.0,brescia,34.0,Mellara,Gauri,lombardy,1808.0,0.0,0.0,0.0,16.0,8.0,11.0,4.0,1.0,0.0,0.0,,,,gauri
+,0.0,naples,35.0,Mercadante,Anacreonte in samo,two_sicilies,1820.0,0.0,0.0,0.0,3.0,9.0,2.0,5.0,1.0,0.0,0.0,two_sicilies,,,anacreonte in samo
+,0.0,naples,35.0,Mercadante,Violenza e costanza,two_sicilies,1819.0,0.0,0.0,0.0,8.0,6.0,3.0,5.0,1.0,0.0,0.0,two_sicilies,,,violenza e costanza
+la scala,1.0,milan,35.0,Mercadante,Elisa e Claudio ossia l'amore protetto dall'amicizia,lombardy,1821.0,1.0,0.0,1.0,,,,,,,,,0.0,,elisa e claudio ossia lamore protetto dallamicizia
+comunale,1.0,bologna,35.0,Mercadante,Maria Stuarda,papal_state,1821.0,0.0,0.0,0.0,,,,,,,,,0.0,,maria stuarda
+duse,1.0,rome,35.0,Mercadante,Scipione in Cartagine,papal_state,1820.0,0.0,0.0,0.0,2.0,6.0,2.0,5.0,1.0,0.0,0.0,papal_state,,,scipione in cartagine
+la scala,1.0,milan,35.0,Mercadante,Elisa e Claudio,lombardy,1821.0,1.0,0.0,1.0,,,,,,,,,0.0,,elisa e claudio
+,0.0,naples,35.0,Mercadante,Apoteosi d'Ercole,two_sicilies,1819.0,0.0,0.0,0.0,8.0,6.0,4.0,5.0,1.0,0.0,0.0,two_sicilies,,,apoteosi dercole
+duse,1.0,rome,35.0,Mercadante,Geloso ravveduto,papal_state,1820.0,0.0,0.0,0.0,2.0,6.0,2.0,5.0,1.0,0.0,0.0,papal_state,,,geloso ravveduto
+pergola,1.0,florence,142.0,Meyerbeer,La contessa di Colle Erboso,gd_tuscany,1818.0,0.0,0.0,0.0,1.0,1.0,0.0,1.0,0.0,0.0,0.0,,,,la contessa di colle erboso
+,0.0,padova,36.0,Miari,Prigioniero,venetia,1817.0,0.0,0.0,0.0,15.0,9.0,8.0,7.0,1.0,0.0,0.0,venetia,,,prigioniero
+,0.0,padova,36.0,Miari,Don Chisciotte,venetia,1810.0,0.0,0.0,0.0,12.0,9.0,18.0,7.0,1.0,0.0,0.0,,,,don chisciotte
+la fenice,1.0,venice,36.0,Miari,Notte perigliosa,venetia,1820.0,0.0,0.0,0.0,14.0,7.0,14.0,7.0,1.0,0.0,0.0,venetia,,,notte perigliosa
+,0.0,padova,36.0,Miari,Seleno,venetia,1807.0,0.0,0.0,0.0,7.0,3.0,12.0,7.0,1.0,0.0,0.0,venetia,,,seleno
+,0.0,padova,36.0,Miari,Moglie indiana,venetia,1810.0,0.0,0.0,0.0,8.0,6.0,11.0,7.0,1.0,0.0,0.0,,,,moglie indiana
+,0.0,padova,36.0,Miari,Prova in amore,venetia,1810.0,0.0,0.0,0.0,8.0,6.0,12.0,7.0,1.0,0.0,0.0,,,,prova in amore
+,0.0,naples,37.0,Migliorucci,Adriano in Siria,two_sicilies,1811.0,0.0,0.0,0.0,8.0,6.0,3.0,1.0,1.0,0.0,0.0,two_sicilies,,,adriano in siria
+,0.0,bergamo,37.0,Migliorucci,Paolo e Virginia,lombardy,1813.0,0.0,0.0,0.0,10.0,6.0,11.0,1.0,1.0,0.0,0.0,,,,paolo e virginia
+comunale,1.0,bologna,166.0,Millico,El Domino azul,papal_state,1794.0,0.0,0.0,0.0,4.0,3.0,0.0,1.0,0.0,0.0,0.0,,,,el domino azul
+duse,1.0,rome,167.0,Moneta,Turno arcinio,papal_state,1796.0,0.0,0.0,0.0,0.0,,0.0,1.0,0.0,0.0,0.0,,,,turno arcinio
+regio,1.0,turin,175.0,Morandi,Marchione di gambavert,sardinia,1790.0,0.0,0.0,0.0,1.0,3.0,0.0,1.0,0.0,0.0,0.0,,,,marchione di gambavert
+duse,1.0,rome,38.0,Morlacchi,Le danaide,papal_state,1810.0,1.0,1.0,0.0,4.0,6.0,3.0,3.0,1.0,0.0,0.0,,,,le danaide
+,0.0,milan,38.0,Morlacchi,Gianni de Parigi,lombardy,1818.0,1.0,1.0,0.0,12.0,9.0,11.0,3.0,1.0,0.0,0.0,,,,gianni de parigi
+,0.0,naples,38.0,Morlacchi,Boadicea,two_sicilies,1818.0,0.0,0.0,0.0,2.0,2.0,3.0,3.0,1.0,0.0,0.0,two_sicilies,,,boadicea
+la scala,1.0,milan,38.0,Morlacchi,Donna Aurora,lombardy,1821.0,0.0,0.0,0.0,,,,,,,,,0.0,,donna aurora
+pergola,1.0,florence,143.0,Mosca,L'indovina,gd_tuscany,1820.0,0.0,0.0,0.0,4.0,3.0,0.0,1.0,0.0,0.0,0.0,,,,lindovina
+,0.0,turin,177.0,Motte,La bella carbonara,sardinia,1792.0,0.0,0.0,0.0,1.0,3.0,0.0,1.0,0.0,1.0,0.0,,,,la bella carbonara
+regio,1.0,turin,176.0,Mugnes,Luisa di Francia,sardinia,1791.0,0.0,0.0,0.0,1.0,3.0,0.0,1.0,0.0,1.0,0.0,,,,luisa di francia
+regio,1.0,turin,178.0,Nasolini,Il maestro di capella burlato,sardinia,1793.0,0.0,0.0,0.0,0.0,,0.0,1.0,0.0,1.0,0.0,,,,il maestro di capella burlato
+,0.0,,,Navarra,Helena rapita da Paride,d_parma,1821.0,0.0,0.0,0.0,,,,,,,,,0.0,,helena rapita da paride
+regio,1.0,turin,183.0,Neri,Carmina sacra canenda in nosocomio pauperum derelictorum,sardinia,1803.0,0.0,0.0,0.0,1.0,1.0,0.0,1.0,0.0,1.0,0.0,,,,carmina sacra canenda in nosocomio pauperum derelictorum
+regio,1.0,turin,179.0,Neri-Bondi,Inglese in India,sardinia,1795.0,0.0,0.0,0.0,1.0,3.0,0.0,1.0,0.0,1.0,0.0,,,,inglese in india
+,0.0,genoa,39.0,Nicolini,Bruto,sardinia,1799.0,0.0,0.0,0.0,2.0,2.0,4.0,25.0,1.0,1.0,0.0,sardinia,,,bruto
+regio,1.0,turin,39.0,Nicolini,Due fratelli ridicoli,sardinia,1798.0,0.0,0.0,0.0,0.0,,2.0,25.0,1.0,1.0,0.0,sardinia,,,due fratelli ridicoli
+,0.0,bergamo,39.0,Nicolini,Coriolano,lombardy,1808.0,1.0,1.0,0.0,2.0,1.0,16.0,25.0,1.0,1.0,0.0,,,,coriolano
+regio,1.0,parma,39.0,Nicolini,La famiglia stravagante,d_parma,1793.0,0.0,0.0,0.0,2.0,2.0,2.0,25.0,1.0,1.0,0.0,d_parma,,,la famiglia stravagante
+san carlo,1.0,naples,39.0,Nicolini,Nozze inaspettate,two_sicilies,1805.0,0.0,0.0,0.0,8.0,6.0,2.0,25.0,1.0,1.0,0.0,two_sicilies,,,nozze inaspettate
+la scala,1.0,milan,39.0,Nicolini,Angelica e Medoro,lombardy,1811.0,0.0,0.0,0.0,5.0,5.0,15.0,25.0,1.0,1.0,0.0,,,,angelica e medoro
+,0.0,bergamo,39.0,Nicolini,Ilda d'Avenello,lombardy,1820.0,0.0,0.0,0.0,5.0,3.0,18.0,25.0,1.0,1.0,0.0,lombardy,,,ilda davenello
+,0.0,piacenza,39.0,Nicolini,Feudataria,d_parma,1812.0,0.0,0.0,0.0,0.0,,2.0,25.0,1.0,1.0,0.0,d_parma,,,feudataria
+,0.0,livorno,39.0,Nicolini,Clemenza di Tito,gd_tuscany,1797.0,0.0,0.0,0.0,4.0,6.0,3.0,25.0,1.0,1.0,0.0,gd_tuscany,,,clemenza di tito
+,0.0,parma,39.0,Nicolini,Conte di Lennos,d_parma,1814.0,0.0,0.0,0.0,4.0,6.0,2.0,25.0,1.0,1.0,0.0,d_parma,,,conte di lennos
+duse,1.0,rome,39.0,Nicolini,Fedra,papal_state,1804.0,0.0,0.0,0.0,4.0,6.0,3.0,25.0,1.0,1.0,0.0,papal_state,,,fedra
+san carlo,1.0,naples,39.0,Nicolini,Incostanti nemici delle donne,two_sicilies,1805.0,0.0,0.0,0.0,8.0,6.0,1.0,25.0,1.0,1.0,0.0,two_sicilies,,,incostanti nemici delle donne
+,0.0,milan,39.0,Nicolini,Mitridate,lombardy,1812.0,0.0,0.0,0.0,10.0,5.0,12.0,25.0,1.0,1.0,0.0,,,,mitridate
+,0.0,bergamo,39.0,Nicolini,Manlj,lombardy,1802.0,0.0,0.0,0.0,10.0,6.0,15.0,25.0,1.0,1.0,0.0,,,,manlj
+la fenice,1.0,venice,39.0,Nicolini,Balduino,venetia,1813.0,0.0,0.0,0.0,5.0,3.0,15.0,25.0,1.0,1.0,0.0,,,,balduino
+duse,1.0,rome,39.0,Nicolini,Le Due gemelle,papal_state,1808.0,0.0,0.0,0.0,2.0,2.0,2.0,25.0,1.0,1.0,0.0,papal_state,,,le due gemelle
+,0.0,venice,39.0,Nicolini,Donna innamorata,venetia,1796.0,0.0,0.0,0.0,5.0,5.0,14.0,25.0,1.0,1.0,0.0,,,,donna innamorata
+municipale,1.0,reggio_emilia,39.0,Nicolini,Carlo Magno,d_modena,1814.0,0.0,0.0,0.0,0.0,,3.0,25.0,1.0,1.0,0.0,d_modena,,,carlo magno
+,0.0,bergamo,39.0,Nicolini,L'ira d'Achille,lombardy,1813.0,0.0,0.0,0.0,10.0,6.0,11.0,25.0,1.0,1.0,0.0,,,,lira dachille
+duse,1.0,rome,39.0,Nicolini,Traiano in Dacia,papal_state,1807.0,1.0,1.0,0.0,2.0,6.0,1.0,25.0,1.0,1.0,0.0,,,,traiano in dacia
+carignano,1.0,turin,39.0,Nicolini,Dario Itaspe,sardinia,1810.0,0.0,0.0,0.0,8.0,6.0,3.0,25.0,1.0,1.0,0.0,sardinia,,,dario itaspe
+,0.0,milan,39.0,Nicolini,La Casa dell'astrologo,lombardy,1812.0,0.0,0.0,0.0,2.0,1.0,10.0,25.0,1.0,1.0,0.0,,,,la casa dellastrologo
+la scala,1.0,milan,39.0,Nicolini,Abenamet e Zoraide,lombardy,1806.0,0.0,0.0,0.0,10.0,6.0,5.0,25.0,1.0,1.0,0.0,,,,abenamet e zoraide
+la scala,1.0,milan,39.0,Nicolini,Abradate e Dircea,lombardy,1811.0,0.0,0.0,0.0,2.0,2.0,7.0,25.0,1.0,1.0,0.0,,,,abradate e dircea
+,0.0,naples,39.0,Nicolini,Geloso sincerato,two_sicilies,1805.0,0.0,0.0,0.0,8.0,6.0,1.0,25.0,1.0,1.0,0.0,two_sicilies,,,geloso sincerato
+regio,1.0,genoa,39.0,Nicolini,Alzira,sardinia,1797.0,0.0,0.0,0.0,2.0,6.0,3.0,25.0,1.0,1.0,0.0,sardinia,,,alzira
+regio,1.0,parma,39.0,Nicolini,Artaserse,d_parma,1795.0,0.0,0.0,0.0,0.0,,3.0,25.0,1.0,1.0,0.0,d_parma,,,artaserse
+,0.0,milan,39.0,Nicolini,I Baccanali di Roma,lombardy,1801.0,1.0,1.0,0.0,18.0,9.0,12.0,25.0,1.0,1.0,0.0,,,,i baccanali di roma
+,0.0,genoa,39.0,Nicolini,Molinari,sardinia,1794.0,0.0,0.0,0.0,2.0,6.0,3.0,25.0,1.0,1.0,0.0,sardinia,,,molinari
+,0.0,turin,39.0,Nicolini,L'eroe di lancastro,sardinia,1821.0,0.0,0.0,0.0,,,,,,,,,0.0,,leroe di lancastro
+,0.0,naples,40.0,Niedermeyer,Reo per amore,two_sicilies,1820.0,0.0,0.0,0.0,2.0,6.0,2.0,1.0,1.0,0.0,0.0,two_sicilies,,,reo per amore
+regio,1.0,turin,180.0,Nunzio,Fedeltà e amore alla pruova,sardinia,1800.0,0.0,0.0,0.0,1.0,1.0,0.0,1.0,0.0,1.0,0.0,,,,fedelt e amore alla pruova
+la fenice,1.0,venice,41.0,Orgitano,Adelaide e Tebaldo,venetia,1802.0,0.0,0.0,0.0,4.0,3.0,22.0,5.0,0.0,0.0,0.0,venetia,,,adelaide e tebaldo
+,0.0,naples,41.0,Orgitano,L'inferno ad arte,two_sicilies,1802.0,0.0,0.0,0.0,0.0,,2.0,5.0,0.0,0.0,0.0,two_sicilies,,,linferno ad arte
+san carlo,1.0,naples,41.0,Orgitano,Gli amanti al cimento,two_sicilies,1802.0,0.0,0.0,0.0,0.0,,1.0,5.0,0.0,0.0,0.0,two_sicilies,,,gli amanti al cimento
+,0.0,padova,41.0,Orgitano,Non credere alle apparenze,venetia,1801.0,0.0,0.0,0.0,10.0,6.0,22.0,5.0,0.0,0.0,0.0,venetia,,,non credere alle apparenze
+pergola,1.0,florence,41.0,Orgitano,Jefte,gd_tuscany,1802.0,0.0,0.0,0.0,2.0,6.0,2.0,5.0,0.0,0.0,0.0,gd_tuscany,,,jefte
+regio,1.0,turin,42.0,Orlandi,Uomo benefico,sardinia,1808.0,0.0,0.0,0.0,2.0,2.0,3.0,13.0,0.0,0.0,0.0,,,,uomo benefico
+,0.0,milan,42.0,Orlandi,Amor stravagante,lombardy,1802.0,0.0,0.0,0.0,5.0,3.0,14.0,13.0,0.0,0.0,0.0,,,,amor stravagante
+san benedetto,1.0,venice,42.0,Orlandi,Fiore,venetia,1803.0,0.0,0.0,0.0,15.0,9.0,11.0,13.0,0.0,0.0,0.0,venetia,,,fiore
+duse,1.0,rome,42.0,Orlandi,Sposa contrastata,papal_state,1804.0,0.0,0.0,0.0,4.0,6.0,2.0,13.0,0.0,0.0,0.0,papal_state,,,sposa contrastata
+,0.0,bergamo,42.0,Orlandi,Matrimonio per svenimento,lombardy,1811.0,0.0,0.0,0.0,4.0,4.0,19.0,13.0,0.0,0.0,0.0,,,,matrimonio per svenimento
+,0.0,bergamo,42.0,Orlandi,Lettere o il sarto declamatore,lombardy,1804.0,0.0,0.0,0.0,4.0,3.0,14.0,13.0,0.0,0.0,0.0,,,,lettere o il sarto declamatore
+,0.0,bergamo,42.0,Orlandi,Raggiri amorosi,lombardy,1806.0,0.0,0.0,0.0,15.0,9.0,11.0,13.0,0.0,0.0,0.0,,,,raggiri amorosi
+duse,1.0,rome,42.0,Orlandi,Furbi alle nozze,papal_state,1802.0,0.0,0.0,0.0,0.0,,2.0,13.0,0.0,0.0,0.0,papal_state,,,furbi alle nozze
+,0.0,genoa,42.0,Orlandi,Donna soldato,sardinia,1808.0,1.0,1.0,0.0,2.0,2.0,2.0,13.0,0.0,0.0,0.0,,,,donna soldato
+,0.0,milan,42.0,Orlandi,Rodrigo di Valenza,lombardy,1814.0,0.0,0.0,0.0,12.0,6.0,12.0,13.0,0.0,0.0,0.0,,,,rodrigo di valenza
+pergola,1.0,florence,42.0,Orlandi,Azemiro e Cimene,gd_tuscany,1801.0,0.0,0.0,0.0,2.0,2.0,3.0,13.0,0.0,0.0,0.0,gd_tuscany,,,azemiro e cimene
+,0.0,bergamo,42.0,Orlandi,Qui pro quo,lombardy,1812.0,0.0,0.0,0.0,8.0,4.0,14.0,13.0,0.0,0.0,0.0,,,,qui pro quo
+,0.0,parma,42.0,Orlandi,Pupilla scozzese,d_parma,1801.0,0.0,0.0,0.0,2.0,2.0,1.0,13.0,0.0,0.0,0.0,d_parma,,,pupilla scozzese
+,0.0,bologna,42.0,Orlandi,Avaro,papal_state,1801.0,0.0,0.0,0.0,2.0,6.0,2.0,13.0,0.0,0.0,0.0,,,,avaro
+regio,1.0,turin,42.0,Orlandi,Corradino,sardinia,1806.0,0.0,0.0,0.0,2.0,6.0,3.0,13.0,0.0,0.0,0.0,sardinia,,,corradino
+riccardi,1.0,bergamo,42.0,Orlandi,Podesta di chioggia,lombardy,1801.0,0.0,0.0,0.0,10.0,5.0,12.0,13.0,0.0,0.0,0.0,,,,podesta di chioggia
+,0.0,bergamo,42.0,Orlandi,Nozze chimeriche ossia Bietolino fiorone,lombardy,1805.0,0.0,0.0,0.0,12.0,9.0,15.0,13.0,0.0,0.0,0.0,,,,nozze chimeriche ossia bietolino fiorone
+,0.0,genoa,42.0,Orlandi,Nozze poetiche ossia Bietolino Sposo,sardinia,1805.0,0.0,0.0,0.0,2.0,6.0,3.0,13.0,0.0,0.0,0.0,sardinia,,,nozze poetiche ossia bietolino sposo
+comunale,1.0,brescia,42.0,Orlandi,Nino,lombardy,1804.0,0.0,0.0,0.0,4.0,3.0,12.0,13.0,0.0,0.0,0.0,,,,nino
+,0.0,milan,42.0,Orlandi,Cicisbeo burlato,lombardy,1812.0,0.0,0.0,0.0,14.0,7.0,18.0,13.0,0.0,0.0,0.0,,,,cicisbeo burlato
+pergola,1.0,florence,42.0,Orlandi,Amore deluso,gd_tuscany,1802.0,0.0,0.0,0.0,3.0,9.0,3.0,13.0,0.0,0.0,0.0,gd_tuscany,,,amore deluso
+,0.0,bergamo,42.0,Orlandi,Zulemo e Zelima,lombardy,1813.0,0.0,0.0,0.0,15.0,9.0,12.0,13.0,0.0,0.0,0.0,,,,zulemo e zelima
+,0.0,padova,42.0,Orlandi,Pandolfo e Baluardo,venetia,1807.0,0.0,0.0,0.0,21.0,9.0,17.0,13.0,0.0,0.0,0.0,venetia,,,pandolfo e baluardo
+comunale,1.0,bologna,42.0,Orlandi,Antigona,papal_state,1818.0,0.0,0.0,0.0,0.0,,3.0,13.0,0.0,0.0,0.0,,,,antigona
+san carlo,1.0,naples,185.0,Ottani,L'ambasciatore,two_sicilies,1796.0,0.0,0.0,0.0,1.0,3.0,0.0,1.0,0.0,1.0,1.0,,,,lambasciatore
+,0.0,bergamo,43.0,Pacini,Il Barone di dolsheim,lombardy,1818.0,0.0,0.0,0.0,8.0,6.0,13.0,13.0,0.0,1.0,0.0,,,,il barone di dolsheim
+,0.0,milan,43.0,Pacini,Barone di dolsheim,lombardy,1818.0,0.0,0.0,0.0,12.0,9.0,12.0,13.0,0.0,1.0,0.0,,,,barone di dolsheim
+,0.0,milan,43.0,Pacini,Adelaide e Comingio,lombardy,1817.0,1.0,1.0,0.0,4.0,3.0,15.0,13.0,0.0,1.0,0.0,,,,adelaide e comingio
+,0.0,milan,43.0,Pacini,Carnevale di Milano,lombardy,1815.0,0.0,0.0,0.0,5.0,5.0,12.0,13.0,0.0,1.0,0.0,,,,carnevale di milano
+,0.0,bergamo,43.0,Pacini,Piglia il mondo come viene,lombardy,1815.0,0.0,0.0,0.0,5.0,5.0,9.0,13.0,0.0,1.0,0.0,,,,piglia il mondo come viene
+,0.0,padova,43.0,Pacini,Atala,venetia,1818.0,0.0,0.0,0.0,8.0,6.0,11.0,13.0,0.0,1.0,0.0,venetia,,,atala
+pergola,1.0,florence,43.0,Pacini,Ambizione delusa,gd_tuscany,1814.0,0.0,0.0,0.0,12.0,9.0,4.0,13.0,0.0,1.0,0.0,gd_tuscany,,,ambizione delusa
+regio,1.0,turin,43.0,Pacini,La schiava in Bagdad ossia il papucciajo,sardinia,1820.0,1.0,1.0,0.0,2.0,6.0,3.0,13.0,0.0,1.0,0.0,,,,la schiava in bagdad ossia il papucciajo
+,0.0,rome,43.0,Pacini,La gioventu di Enrico v,papal_state,1820.0,1.0,1.0,0.0,2.0,6.0,4.0,13.0,0.0,1.0,0.0,,,,la gioventu di enrico v
+,0.0,milan,43.0,Pacini,Annetta e Lucindo,lombardy,1813.0,0.0,0.0,0.0,15.0,9.0,16.0,13.0,0.0,1.0,0.0,,,,annetta e lucindo
+,0.0,milan,43.0,Pacini,Della beffa il disinganno,lombardy,1815.0,0.0,0.0,0.0,5.0,5.0,11.0,13.0,0.0,1.0,0.0,,,,della beffa il disinganno
+,0.0,bergamo,43.0,Pacini,Matrimonio per procura,lombardy,1815.0,0.0,0.0,0.0,5.0,5.0,16.0,13.0,0.0,1.0,0.0,,,,matrimonio per procura
+la scala,1.0,milan,43.0,Pacini,Falegname di livonia,lombardy,1819.0,0.0,0.0,0.0,14.0,7.0,14.0,13.0,0.0,1.0,0.0,lombardy,,,falegname di livonia
+riccardi,1.0,bergamo,43.0,Pacini,Wallace o l'eroe scozzese,lombardy,1820.0,0.0,0.0,0.0,10.0,6.0,18.0,13.0,0.0,1.0,0.0,lombardy,,,wallace o leroe scozzese
+duse,1.0,rome,43.0,Pacini,Gioventu d'Enrico v,papal_state,1821.0,1.0,0.0,0.0,,,,,,,,,0.0,,gioventu denrico v
+,0.0,bergamo,43.0,Pacini,Sponsali dei Silfi,lombardy,1814.0,0.0,0.0,0.0,10.0,5.0,17.0,13.0,0.0,1.0,0.0,,,,sponsali dei silfi
+regio,1.0,turin,43.0,Pacini,Schiava di Bagdad,sardinia,1820.0,1.0,1.0,0.0,2.0,6.0,2.0,13.0,0.0,1.0,0.0,,,,schiava di bagdad
+,0.0,parma,44.0,Paér,Il principe di Taranto,d_parma,1797.0,1.0,0.0,0.0,4.0,6.0,2.0,5.0,0.0,0.0,0.0,d_parma,,,il principe di taranto
+,0.0,milan,44.0,Paér,Eroismo in amore,lombardy,1816.0,0.0,0.0,0.0,8.0,4.0,18.0,5.0,0.0,0.0,0.0,lombardy,,,eroismo in amore
+,0.0,parma,44.0,Paér,La virtu al cimento,d_parma,1798.0,1.0,0.0,0.0,2.0,6.0,3.0,5.0,0.0,0.0,0.0,d_parma,,,la virtu al cimento
+,0.0,parma,44.0,Paér,Il tempo fa giustizia a tutti,d_parma,1792.0,1.0,1.0,0.0,2.0,6.0,2.0,5.0,0.0,0.0,0.0,d_parma,,,il tempo fa giustizia a tutti
+,0.0,bologna,44.0,Paér,Sofonisba,papal_state,1805.0,1.0,0.0,0.0,8.0,6.0,2.0,5.0,0.0,0.0,0.0,,,,sofonisba
+la fenice,1.0,venice,44.0,Paér,L'intrigo amoroso,venetia,1795.0,1.0,1.0,0.0,8.0,6.0,1.0,5.0,0.0,0.0,0.0,,,,lintrigo amoroso
+pergola,1.0,florence,45.0,Paganini,Lusinga,gd_tuscany,1808.0,0.0,0.0,0.0,4.0,6.0,2.0,2.0,0.0,0.0,0.0,gd_tuscany,,,lusinga
+pergola,1.0,florence,45.0,Paganini,Olimpia,gd_tuscany,1804.0,0.0,0.0,0.0,0.0,,2.0,2.0,0.0,0.0,0.0,gd_tuscany,,,olimpia
+,0.0,bergamo,45.0,Paganini,Conquista del Messico,lombardy,1808.0,0.0,0.0,0.0,16.0,8.0,15.0,2.0,0.0,0.0,0.0,,,,conquista del messico
+,0.0,bergamo,45.0,Paganini,Rivali generosi,lombardy,1809.0,0.0,0.0,0.0,12.0,9.0,11.0,2.0,0.0,0.0,0.0,,,,rivali generosi
+,0.0,naples,46.0,Paisiello,L'elfrida,two_sicilies,1793.0,0.0,0.0,0.0,0.0,,1.0,5.0,0.0,0.0,0.0,,,,lelfrida
+,0.0,naples,46.0,Paisiello,Molinara,two_sicilies,1801.0,0.0,0.0,0.0,2.0,2.0,2.0,5.0,0.0,0.0,0.0,,,,molinara
+,0.0,naples,46.0,Paisiello,Contadina di spirito,two_sicilies,1799.0,0.0,0.0,0.0,2.0,6.0,2.0,5.0,0.0,0.0,0.0,two_sicilies,,,contadina di spirito
+,0.0,venice,46.0,Paisiello,I giuochi d'agrigento,venetia,1796.0,1.0,0.0,0.0,2.0,2.0,3.0,5.0,0.0,0.0,0.0,,,,i giuochi dagrigento
+san carlo,1.0,naples,46.0,Paisiello,Andromeca,two_sicilies,1798.0,0.0,0.0,0.0,3.0,3.0,2.0,5.0,0.0,0.0,0.0,two_sicilies,,,andromeca
+san carlo,1.0,naples,46.0,Paisiello,Pitagorici,two_sicilies,1808.0,0.0,0.0,0.0,4.0,6.0,3.0,5.0,0.0,0.0,0.0,two_sicilies,,,pitagorici
+san carlo,1.0,naples,186.0,Paliani,Il valdese,two_sicilies,1804.0,0.0,0.0,0.0,2.0,3.0,0.0,1.0,0.0,1.0,0.0,,,,il valdese
+fondo,1.0,naples,47.0,Palione,Finta amante,two_sicilies,1800.0,0.0,0.0,0.0,8.0,6.0,2.0,4.0,0.0,0.0,0.0,two_sicilies,,,finta amante
+duse,1.0,rome,47.0,Palione,Due rivali,papal_state,1802.0,0.0,0.0,0.0,0.0,,3.0,4.0,0.0,0.0,0.0,papal_state,,,due rivali
+duse,1.0,rome,47.0,Palione,Vedova astuta,papal_state,1803.0,0.0,0.0,0.0,2.0,6.0,3.0,4.0,0.0,0.0,0.0,papal_state,,,vedova astuta
+duse,1.0,rome,47.0,Palione,Villanella rapita,papal_state,1804.0,0.0,0.0,0.0,4.0,6.0,2.0,4.0,0.0,0.0,0.0,papal_state,,,villanella rapita
+san carlo,1.0,naples,48.0,Palma,La pietra simpatica,two_sicilies,1792.0,1.0,1.0,0.0,0.0,,2.0,9.0,0.0,1.0,0.0,two_sicilies,,,la pietra simpatica
+,0.0,naples,48.0,Palma,Amanti ridicoli,two_sicilies,1794.0,0.0,0.0,0.0,4.0,6.0,3.0,9.0,0.0,1.0,0.0,two_sicilies,,,amanti ridicoli
+,0.0,naples,48.0,Palma,Il pallone aerostatico,two_sicilies,1810.0,0.0,0.0,0.0,2.0,6.0,2.0,9.0,0.0,1.0,0.0,two_sicilies,,,il pallone aerostatico
+regio,1.0,turin,48.0,Palma,Sposa contrastata,sardinia,1797.0,0.0,0.0,0.0,2.0,6.0,3.0,9.0,0.0,1.0,0.0,sardinia,,,sposa contrastata
+pergola,1.0,florence,48.0,Palma,Il Naturalista immaginario,gd_tuscany,1806.0,0.0,0.0,0.0,2.0,2.0,2.0,9.0,0.0,1.0,0.0,gd_tuscany,,,il naturalista immaginario
+san carlo,1.0,naples,48.0,Palma,Finta matta,two_sicilies,1791.0,0.0,0.0,0.0,4.0,6.0,3.0,9.0,0.0,1.0,0.0,two_sicilies,,,finta matta
+duse,1.0,rome,48.0,Palma,I vampiri,papal_state,1801.0,0.0,0.0,0.0,2.0,6.0,1.0,9.0,0.0,1.0,0.0,papal_state,,,i vampiri
+san carlo,1.0,naples,48.0,Palma,Il palazzo delle fate,two_sicilies,1815.0,0.0,0.0,0.0,0.0,,2.0,9.0,0.0,1.0,0.0,two_sicilies,,,il palazzo delle fate
+duse,1.0,rome,48.0,Palma,Seguaci di Diana,papal_state,1800.0,0.0,0.0,0.0,8.0,6.0,3.0,9.0,0.0,1.0,0.0,papal_state,,,seguaci di diana
+,0.0,rovigo,191.0,Parisa,La rosa bianca e la rosa rossa,venetia,1798.0,0.0,0.0,0.0,1.0,1.0,0.0,2.0,0.0,0.0,0.0,,,,la rosa bianca e la rosa rossa
+la fenice,1.0,venice,49.0,Pavesi,Fingallo e Comala,venetia,1805.0,0.0,0.0,0.0,7.0,7.0,11.0,18.0,0.0,1.0,0.0,venetia,,,fingallo e comala
+la fenice,1.0,venice,49.0,Pavesi,Arminio,venetia,1821.0,0.0,0.0,0.0,,,,,,,,,0.0,,arminio
+la fenice,1.0,venice,49.0,Pavesi,Il Trionfo delle Belle,venetia,1809.0,0.0,0.0,0.0,14.0,7.0,16.0,18.0,0.0,1.0,0.0,venetia,,,il trionfo delle belle
+la fenice,1.0,venice,49.0,Pavesi,Amante anonimo,venetia,1803.0,0.0,0.0,0.0,10.0,6.0,13.0,18.0,0.0,1.0,0.0,,,,amante anonimo
+pergola,1.0,florence,49.0,Pavesi,Il maldicente,gd_tuscany,1807.0,0.0,0.0,0.0,4.0,6.0,2.0,18.0,0.0,1.0,0.0,gd_tuscany,,,il maldicente
+,0.0,bergamo,49.0,Pavesi,Ser Marcantonio,lombardy,1810.0,0.0,0.0,0.0,15.0,9.0,16.0,18.0,0.0,1.0,0.0,,,,ser marcantonio
+,0.0,verona,49.0,Pavesi,La forza dei simpatici,venetia,1803.0,0.0,0.0,0.0,15.0,9.0,14.0,18.0,0.0,1.0,0.0,,,,la forza dei simpatici
+san carlo,1.0,naples,49.0,Pavesi,Irene e Filandro,two_sicilies,1811.0,0.0,0.0,0.0,8.0,6.0,1.0,18.0,0.0,1.0,0.0,two_sicilies,,,irene e filandro
+,0.0,bologna,49.0,Pavesi,Il Servo padrone,papal_state,1808.0,0.0,0.0,0.0,2.0,2.0,2.0,18.0,0.0,1.0,0.0,papal_state,,,il servo padrone
+regio,1.0,turin,49.0,Pavesi,Nitteti,sardinia,1811.0,0.0,0.0,0.0,2.0,6.0,16.0,18.0,0.0,1.0,0.0,sardinia,,,nitteti
+la fenice,1.0,venice,49.0,Pavesi,L'incognito,venetia,1805.0,0.0,0.0,0.0,6.0,6.0,13.0,18.0,0.0,1.0,0.0,venetia,,,lincognito
+,0.0,venice,49.0,Pavesi,Un'avvertimento ai gelosi,venetia,1803.0,1.0,1.0,0.0,5.0,3.0,15.0,18.0,0.0,1.0,0.0,,,,unavvertimento ai gelosi
+la fenice,1.0,venice,49.0,Pavesi,La Festa della rosa,venetia,1808.0,0.0,1.0,0.0,10.0,5.0,11.0,18.0,0.0,1.0,0.0,,,,la festa della rosa
+,0.0,milan,49.0,Pavesi,Agatina,lombardy,1814.0,0.0,0.0,0.0,10.0,5.0,11.0,18.0,0.0,1.0,0.0,,,,agatina
+,0.0,genoa,49.0,Pavesi,Andromeca,sardinia,1804.0,0.0,0.0,0.0,0.0,,2.0,18.0,0.0,1.0,0.0,sardinia,,,andromeca
+la scala,1.0,milan,49.0,Pavesi,Il Trionfo in Emilia,lombardy,1805.0,0.0,0.0,0.0,12.0,9.0,17.0,18.0,0.0,1.0,0.0,,,,il trionfo in emilia
+san carlo,1.0,naples,49.0,Pavesi,Odoardo e Cristina,two_sicilies,1810.0,0.0,0.0,0.0,2.0,6.0,3.0,18.0,0.0,1.0,0.0,two_sicilies,,,odoardo e cristina
+,0.0,verona,49.0,Pavesi,Castelli in aria,venetia,1803.0,0.0,0.0,0.0,5.0,3.0,14.0,18.0,0.0,1.0,0.0,,,,castelli in aria
+la fenice,1.0,venice,49.0,Pavesi,Amor Vero,venetia,1807.0,0.0,0.0,0.0,14.0,6.0,11.0,18.0,0.0,1.0,0.0,venetia,,,amor vero
+pergola,1.0,florence,49.0,Pavesi,La Fiera di Brindisi,gd_tuscany,1804.0,0.0,0.0,0.0,0.0,,1.0,18.0,0.0,1.0,0.0,gd_tuscany,,,la fiera di brindisi
+goldoni,1.0,livorno,49.0,Pavesi,La pace,gd_tuscany,1801.0,0.0,0.0,0.0,2.0,2.0,2.0,18.0,0.0,1.0,0.0,gd_tuscany,,,la pace
+,0.0,milan,50.0,Pellegrini,Etelinda,lombardy,1818.0,0.0,0.0,0.0,8.0,6.0,11.0,1.0,0.0,0.0,0.0,lombardy,,,etelinda
+,0.0,verona,210.0,Perla,Helena und Paris,venetia,1799.0,0.0,0.0,0.0,1.0,1.0,0.0,2.0,0.0,0.0,0.0,,,german?,helena und paris
+sociale,1.0,rovigo,190.0,Perotti,Anima allegra,venetia,1789.0,0.0,0.0,0.0,0.0,,0.0,1.0,0.0,0.0,0.0,,,,anima allegra
+,0.0,bologna,51.0,Pilotti,Ajo nell'imbarazzo,papal_state,1810.0,0.0,0.0,0.0,4.0,6.0,3.0,2.0,0.0,0.0,0.0,papal_state,,,ajo nellimbarazzo
+pergola,1.0,florence,51.0,Pilotti,Non essere geloso,gd_tuscany,1816.0,0.0,0.0,0.0,2.0,6.0,2.0,2.0,0.0,0.0,0.0,gd_tuscany,,,non essere geloso
+,0.0,padova,52.0,Pucitta,Werther e Carlotta,venetia,1802.0,0.0,0.0,0.0,8.0,6.0,22.0,15.0,0.0,1.0,0.0,venetia,,,werther e carlotta
+,0.0,padova,52.0,Pucitta,Lo Sposo di Lucca,venetia,1805.0,0.0,0.0,0.0,5.0,5.0,19.0,15.0,0.0,1.0,0.0,venetia,,,lo sposo di lucca
+,0.0,padova,52.0,Pucitta,Zelinda e Lindoro,venetia,1803.0,0.0,0.0,0.0,10.0,6.0,21.0,15.0,0.0,1.0,0.0,,,,zelinda e lindoro
+,0.0,livorno,52.0,Pucitta,Il Marchese d'un giorno,gd_tuscany,1808.0,0.0,0.0,0.0,4.0,6.0,3.0,15.0,0.0,1.0,0.0,gd_tuscany,,,il marchese dun giorno
+la fenice,1.0,venice,52.0,Pucitta,La perfidia Scoperta,venetia,1803.0,0.0,0.0,0.0,5.0,3.0,16.0,15.0,0.0,1.0,0.0,,,,la perfidia scoperta
+regio,1.0,parma,52.0,Pucitta,Le nozze senza Sposa,d_parma,1800.0,0.0,0.0,0.0,0.0,,2.0,15.0,0.0,1.0,0.0,d_parma,,,le nozze senza sposa
+duse,1.0,rome,52.0,Pucitta,Adolfo e Chiara,papal_state,1801.0,0.0,0.0,0.0,2.0,6.0,4.0,15.0,0.0,1.0,0.0,papal_state,,,adolfo e chiara
+,0.0,bergamo,52.0,Pucitta,Duello per complimento,lombardy,1807.0,0.0,0.0,0.0,2.0,2.0,15.0,15.0,0.0,1.0,0.0,,,,duello per complimento
+,0.0,bergamo,52.0,Pucitta,Il fuoruscito,lombardy,1801.0,0.0,0.0,0.0,16.0,8.0,13.0,15.0,0.0,1.0,0.0,,,,il fuoruscito
+,0.0,venice,52.0,Pucitta,La Burla fortunata,venetia,1804.0,1.0,1.0,0.0,15.0,9.0,14.0,15.0,0.0,1.0,0.0,,,,la burla fortunata
+la scala,1.0,milan,52.0,Pucitta,Il puntiglio,lombardy,1802.0,0.0,0.0,0.0,15.0,9.0,12.0,15.0,0.0,1.0,0.0,,,,il puntiglio
+,0.0,bergamo,52.0,Pucitta,Finta pazza,lombardy,1804.0,0.0,0.0,0.0,12.0,9.0,14.0,15.0,0.0,1.0,0.0,,,,finta pazza
+,0.0,padova,52.0,Pucitta,Lauretta,venetia,1803.0,0.0,0.0,0.0,15.0,9.0,11.0,15.0,0.0,1.0,0.0,,,,lauretta
+pergola,1.0,florence,52.0,Pucitta,L'amor platonico,gd_tuscany,1800.0,0.0,0.0,0.0,4.0,6.0,1.0,15.0,0.0,1.0,0.0,gd_tuscany,,,lamor platonico
+duse,1.0,rome,52.0,Pucitta,I Due prigionieri,papal_state,1802.0,0.0,0.0,0.0,0.0,,3.0,15.0,0.0,1.0,0.0,papal_state,,,i due prigionieri
+,0.0,milan,52.0,Pucitta,Imbroglio della lettera,lombardy,1805.0,0.0,0.0,0.0,12.0,9.0,9.0,15.0,0.0,1.0,0.0,,,,imbroglio della lettera
+,0.0,padova,52.0,Pucitta,Teresa e Wilk,venetia,1802.0,0.0,0.0,0.0,4.0,3.0,18.0,15.0,0.0,1.0,0.0,venetia,,,teresa e wilk
+,0.0,parma,52.0,Pucitta,Bianca de Rossi,d_parma,1800.0,0.0,0.0,0.0,0.0,,4.0,15.0,0.0,1.0,0.0,d_parma,,,bianca de rossi
+,0.0,naples,53.0,Raimondi,Oracolo di Delfo,two_sicilies,1811.0,0.0,0.0,0.0,8.0,6.0,4.0,17.0,0.0,1.0,0.0,two_sicilies,,,oracolo di delfo
+,0.0,naples,53.0,Raimondi,Esaltazione di mardocheo,two_sicilies,1817.0,0.0,0.0,0.0,0.0,,2.0,17.0,0.0,1.0,0.0,two_sicilies,,,esaltazione di mardocheo
+,0.0,palermo,53.0,Raimondi,Madianiti,two_sicilies,1816.0,0.0,0.0,0.0,4.0,6.0,3.0,17.0,0.0,1.0,0.0,two_sicilies,,,madianiti
+duse,1.0,rome,53.0,Raimondi,Amurat ii,papal_state,1813.0,0.0,0.0,0.0,4.0,6.0,3.0,17.0,0.0,1.0,0.0,papal_state,,,amurat ii
+,0.0,genoa,53.0,Raimondi,Battuto contento,sardinia,1808.0,0.0,0.0,0.0,2.0,2.0,3.0,17.0,0.0,1.0,0.0,,,,battuto contento
+,0.0,palermo,53.0,Raimondi,Andromeca,two_sicilies,1815.0,0.0,0.0,0.0,0.0,,3.0,17.0,0.0,1.0,0.0,two_sicilies,,,andromeca
+duse,1.0,rome,53.0,Raimondi,Nozze dei Sanniti,papal_state,1820.0,0.0,0.0,0.0,2.0,6.0,2.0,17.0,0.0,1.0,0.0,papal_state,,,nozze dei sanniti
+la scala,1.0,milan,53.0,Raimondi,Finte Amazzoni,lombardy,1821.0,0.0,0.0,0.0,,,,,,,,,0.0,,finte amazzoni
+,0.0,naples,53.0,Raimondi,Sposo agitato,two_sicilies,1814.0,0.0,0.0,0.0,0.0,,1.0,17.0,0.0,1.0,0.0,two_sicilies,,,sposo agitato
+san carlo,1.0,naples,53.0,Raimondi,Dama colonnello,two_sicilies,1821.0,0.0,0.0,0.0,,,,,,,,,0.0,,dama colonnello
+,0.0,naples,53.0,Raimondi,Lavandaia,two_sicilies,1814.0,0.0,0.0,0.0,0.0,,3.0,17.0,0.0,1.0,0.0,two_sicilies,,,lavandaia
+,0.0,genoa,53.0,Raimondi,Ero e Leandro,sardinia,1809.0,0.0,0.0,0.0,8.0,6.0,3.0,17.0,0.0,1.0,0.0,sardinia,,,ero e leandro
+san carlo,1.0,naples,53.0,Raimondi,Fanatico deluso,two_sicilies,1812.0,0.0,0.0,0.0,3.0,3.0,2.0,17.0,0.0,1.0,0.0,two_sicilies,,,fanatico deluso
+duse,1.0,rome,53.0,Raimondi,Dissoluto punito,papal_state,1818.0,0.0,0.0,0.0,0.0,,2.0,17.0,0.0,1.0,0.0,papal_state,,,dissoluto punito
+pergola,1.0,florence,53.0,Raimondi,Eloisa Werner,gd_tuscany,1810.0,0.0,0.0,0.0,0.0,,4.0,17.0,0.0,1.0,0.0,gd_tuscany,,,eloisa werner
+,0.0,genoa,53.0,Raimondi,Bizzarrie d'amore,sardinia,1807.0,0.0,0.0,0.0,4.0,6.0,3.0,17.0,0.0,1.0,0.0,sardinia,,,bizzarrie damore
+regio,1.0,turin,53.0,Raimondi,Trionfo di Tito,sardinia,1815.0,0.0,0.0,0.0,0.0,,2.0,17.0,0.0,1.0,0.0,sardinia,,,trionfo di tito
+duse,1.0,rome,53.0,Raimondi,Ciro in Babilonia,papal_state,1820.0,0.0,0.0,0.0,2.0,6.0,3.0,17.0,0.0,1.0,0.0,papal_state,,,ciro in babilonia
+,0.0,naples,53.0,Raimondi,Radamisto e Zenobia,two_sicilies,1816.0,0.0,0.0,0.0,4.0,6.0,1.0,17.0,0.0,1.0,0.0,two_sicilies,,,radamisto e zenobia
+,0.0,ancona,54.0,Rastrelli,Distruzione di Gerusalemme,papal_state,1816.0,0.0,0.0,0.0,2.0,2.0,3.0,1.0,0.0,0.0,0.0,papal_state,,,distruzione di gerusalemme
+duse,1.0,rome,55.0,Rossi,Sposa in Livorno,papal_state,1807.0,0.0,0.0,0.0,2.0,6.0,2.0,1.0,0.0,1.0,0.0,,,,sposa in livorno
+,0.0,ferrara,56.0,Rossini,Ciro in Babilonia,papal_state,1812.0,0.0,0.0,1.0,2.0,2.0,4.0,29.0,0.0,1.0,0.0,,,,ciro in babilonia
+,0.0,naples,56.0,Rossini,Gazzetta,two_sicilies,1816.0,0.0,0.0,1.0,4.0,6.0,1.0,29.0,0.0,1.0,0.0,,,,gazzetta
+la scala,1.0,milan,56.0,Rossini,Gazza ladra,lombardy,1817.0,1.0,1.0,1.0,8.0,6.0,13.0,29.0,0.0,1.0,0.0,,,,gazza ladra
+,0.0,padova,56.0,Rossini,La Scala di seta,venetia,1812.0,1.0,1.0,1.0,6.0,6.0,2.0,29.0,0.0,1.0,0.0,,,,la scala di seta
+duse,1.0,rome,56.0,Rossini,Torvaldo e Dorliska,papal_state,1815.0,0.0,0.0,1.0,8.0,6.0,3.0,29.0,0.0,1.0,0.0,,,,torvaldo e dorliska
+,0.0,padova,56.0,Rossini,Eduardo e Cristina,venetia,1819.0,0.0,1.0,1.0,10.0,6.0,13.0,29.0,0.0,1.0,0.0,,,,eduardo e cristina
+,0.0,naples,56.0,Rossini,Otello,two_sicilies,1816.0,0.0,0.0,1.0,4.0,6.0,2.0,29.0,0.0,1.0,0.0,,,,otello
+,0.0,venice,56.0,Rossini,Il signor bruschino ossia il figlio per azzardo,venetia,1813.0,1.0,1.0,1.0,5.0,3.0,15.0,29.0,0.0,1.0,0.0,,,,il signor bruschino ossia il figlio per azzardo
+,0.0,rome,56.0,Rossini,Adelaide di Borgogna,papal_state,1818.0,0.0,0.0,1.0,0.0,,4.0,29.0,0.0,1.0,0.0,,,,adelaide di borgogna
+,0.0,naples,56.0,Rossini,Maometto ii,two_sicilies,1820.0,1.0,1.0,1.0,2.0,6.0,2.0,29.0,0.0,1.0,0.0,,,,maometto ii
+duse,1.0,rome,56.0,Rossini,Barbiere di Siviglia,papal_state,1816.0,1.0,1.0,1.0,2.0,2.0,3.0,29.0,0.0,1.0,0.0,,,,barbiere di siviglia
+duse,1.0,rome,56.0,Rossini,Almaviva o sia l'inutile precauzione,papal_state,1816.0,1.0,0.0,1.0,2.0,2.0,3.0,29.0,0.0,1.0,0.0,,,,almaviva o sia linutile precauzione
+la scala,1.0,milan,56.0,Rossini,Aureliano in Palmira,lombardy,1814.0,1.0,1.0,1.0,12.0,6.0,15.0,29.0,0.0,1.0,0.0,,,,aureliano in palmira
+duse,1.0,rome,56.0,Rossini,Matilde di Shabran,papal_state,1821.0,0.0,0.0,1.0,,,,,,,,,0.0,,matilde di shabran
+,0.0,naples,56.0,Rossini,Armida,two_sicilies,1817.0,1.0,1.0,1.0,0.0,,3.0,29.0,0.0,1.0,0.0,,,,armida
+san carlo,1.0,naples,56.0,Rossini,Elisabetta regina d'Inghilterra,two_sicilies,1815.0,1.0,1.0,1.0,0.0,,3.0,29.0,0.0,1.0,0.0,two_sicilies,,,elisabetta regina dinghilterra
+,0.0,padova,56.0,Rossini,L'italiana in Algeri,venetia,1813.0,1.0,1.0,1.0,5.0,3.0,12.0,29.0,0.0,1.0,0.0,,,,litaliana in algeri
+,0.0,bergamo,56.0,Rossini,Turco in Italia,lombardy,1814.0,1.0,1.0,1.0,14.0,7.0,13.0,29.0,0.0,1.0,0.0,,,,turco in italia
+,0.0,naples,56.0,Rossini,Donna del lago,two_sicilies,1819.0,1.0,1.0,1.0,8.0,6.0,4.0,29.0,0.0,1.0,0.0,,,,donna del lago
+,0.0,padova,56.0,Rossini,Sigismondo,venetia,1815.0,0.0,0.0,1.0,15.0,9.0,11.0,29.0,0.0,1.0,0.0,,,,sigismondo
+la scala,1.0,milan,56.0,Rossini,Pietra del paragone,lombardy,1812.0,0.0,0.0,1.0,4.0,2.0,14.0,29.0,0.0,1.0,0.0,,,,pietra del paragone
+,0.0,rome,56.0,Rossini,Demetrio e Polibio,papal_state,1812.0,0.0,0.0,1.0,2.0,2.0,2.0,29.0,0.0,1.0,0.0,,,,demetrio e polibio
+,0.0,padova,56.0,Rossini,Tancredi,venetia,1813.0,1.0,1.0,1.0,10.0,6.0,15.0,29.0,0.0,1.0,0.0,,,,tancredi
+,0.0,venice,56.0,Rossini,L'occasione fa il ladro,venetia,1812.0,1.0,1.0,1.0,7.0,7.0,12.0,29.0,0.0,1.0,0.0,,,,loccasione fa il ladro
+la scala,1.0,milan,56.0,Rossini,Bianca e Faliero,lombardy,1819.0,1.0,1.0,1.0,18.0,9.0,11.0,29.0,0.0,1.0,0.0,,,,bianca e faliero
+duse,1.0,rome,56.0,Rossini,Cenerentola,papal_state,1817.0,1.0,1.0,1.0,2.0,6.0,2.0,29.0,0.0,1.0,0.0,,,,cenerentola
+,0.0,padova,56.0,Rossini,La cambiale di Matrimonio,venetia,1810.0,0.0,0.0,1.0,8.0,6.0,12.0,29.0,0.0,1.0,0.0,,,,la cambiale di matrimonio
+san carlo,1.0,naples,56.0,Rossini,Mose in Egitto,two_sicilies,1818.0,1.0,1.0,1.0,2.0,2.0,4.0,29.0,0.0,1.0,0.0,,,,mose in egitto
+,0.0,naples,56.0,Rossini,Otello ossia il moro di Venezia,two_sicilies,1816.0,1.0,1.0,1.0,4.0,6.0,3.0,29.0,0.0,1.0,0.0,,,,otello ossia il moro di venezia
+,0.0,naples,56.0,Rossini,Ermione,two_sicilies,1819.0,0.0,0.0,1.0,8.0,6.0,3.0,29.0,0.0,1.0,0.0,,,,ermione
+,0.0,venice,56.0,Rossini,L'inganno felice,venetia,1812.0,0.0,0.0,1.0,9.0,9.0,11.0,29.0,0.0,1.0,0.0,,,,linganno felice
+san carlo,1.0,naples,56.0,Rossini,Ricciardo e Zoraide,two_sicilies,1818.0,1.0,1.0,1.0,2.0,2.0,2.0,29.0,0.0,1.0,0.0,,,,ricciardo e zoraide
+,0.0,milan,57.0,Sampieri,Oscar e Malvina,lombardy,1816.0,0.0,0.0,0.0,10.0,5.0,16.0,1.0,0.0,1.0,0.0,lombardy,,,oscar e malvina
+san carlo,1.0,naples,57.0,Sampieri,Valmiro e Zeida,two_sicilies,1821.0,0.0,0.0,0.0,,,,,,,,,0.0,,valmiro e zeida
+,0.0,bergamo,201.0,Scappa,Tre eleonore,lombardy,1816.0,0.0,0.0,0.0,14.0,7.0,12.0,1.0,0.0,0.0,0.0,lombardy,,,tre eleonore
+pergola,1.0,florence,59.0,Schoberlechner,Arabi nelle Gallie,gd_tuscany,1815.0,0.0,0.0,0.0,2.0,2.0,3.0,1.0,0.0,0.0,0.0,gd_tuscany,,,arabi nelle gallie
+,0.0,naples,60.0,Sogner,Due consigli di Guerra in un'giorno,two_sicilies,1815.0,0.0,0.0,0.0,0.0,,4.0,6.0,0.0,1.0,0.0,two_sicilies,,,due consigli di guerra in ungiorno
+regio,1.0,turin,60.0,Sogner,Privazione genera desiderio,sardinia,1816.0,0.0,0.0,0.0,0.0,,2.0,6.0,0.0,1.0,0.0,sardinia,,,privazione genera desiderio
+,0.0,florence,60.0,Sogner,Le Avventure di gilotto,gd_tuscany,1814.0,0.0,0.0,0.0,8.0,6.0,3.0,6.0,0.0,1.0,0.0,gd_tuscany,,,le avventure di gilotto
+,0.0,naples,60.0,Sogner,Amore per finzione,two_sicilies,1814.0,0.0,0.0,0.0,0.0,,2.0,6.0,0.0,1.0,0.0,two_sicilies,,,amore per finzione
+,0.0,livorno,60.0,Sogner,La vedova bizzarra,gd_tuscany,1809.0,0.0,0.0,0.0,4.0,6.0,2.0,6.0,0.0,1.0,0.0,gd_tuscany,,,la vedova bizzarra
+,0.0,padova,60.0,Sogner,Maria Stuarda,venetia,1816.0,0.0,0.0,0.0,15.0,9.0,17.0,6.0,0.0,1.0,0.0,venetia,,,maria stuarda
+,0.0,bergamo,61.0,Soliva,Testa di bronzo ossia la capanna Solitaria,lombardy,1816.0,0.0,0.0,0.0,2.0,1.0,15.0,2.0,0.0,0.0,0.0,,,,testa di bronzo ossia la capanna solitaria
+,0.0,bergamo,61.0,Soliva,Zingara delle Asturie,lombardy,1817.0,0.0,0.0,0.0,8.0,6.0,2.0,2.0,0.0,0.0,0.0,lombardy,,,zingara delle asturie
+,0.0,bergamo,61.0,Soliva,Giulia e Sesto Pompeo,lombardy,1818.0,0.0,0.0,0.0,4.0,3.0,15.0,2.0,0.0,0.0,0.0,lombardy,,,giulia e sesto pompeo
+la scala,1.0,milan,62.0,Stuntz,Elvira e Lucindo,lombardy,1821.0,0.0,0.0,0.0,,,,,,,,,0.0,,elvira e lucindo
+,0.0,bergamo,62.0,Stuntz,Rappresaglia,lombardy,1819.0,0.0,0.0,0.0,14.0,7.0,9.0,1.0,0.0,0.0,0.0,,,,rappresaglia
+,0.0,bergamo,62.0,Stuntz,La rappresaglia,lombardy,1819.0,0.0,0.0,0.0,12.0,6.0,11.0,1.0,0.0,1.0,0.0,lombardy,,,la rappresaglia
+,0.0,rome,64.0,Tadolini,Credulo deluso,papal_state,1820.0,0.0,0.0,0.0,2.0,6.0,2.0,4.0,0.0,0.0,0.0,papal_state,,,credulo deluso
+,0.0,padova,64.0,Tadolini,Fata Alcina,venetia,1814.0,0.0,0.0,0.0,8.0,6.0,11.0,4.0,0.0,0.0,0.0,venetia,,,fata alcina
+duse,1.0,rome,64.0,Tadolini,Finto mulinaro,papal_state,1820.0,0.0,0.0,0.0,2.0,6.0,2.0,4.0,0.0,0.0,0.0,papal_state,,,finto mulinaro
+,0.0,bologna,64.0,Tadolini,Principessa di Navarra,papal_state,1816.0,0.0,0.0,0.0,2.0,2.0,2.0,4.0,0.0,0.0,0.0,papal_state,,,principessa di navarra
+,0.0,naples,65.0,Tritto,Zelinda e Rodrigo,two_sicilies,1812.0,0.0,0.0,0.0,2.0,2.0,2.0,3.0,0.0,0.0,0.0,two_sicilies,,,zelinda e rodrigo
+,0.0,naples,65.0,Tritto,Trionfo di Trajano,two_sicilies,1818.0,0.0,0.0,0.0,2.0,2.0,3.0,3.0,0.0,0.0,0.0,two_sicilies,,,trionfo di trajano
+,0.0,naples,65.0,Tritto,Parola d'onore,two_sicilies,1815.0,0.0,0.0,0.0,0.0,,2.0,3.0,0.0,0.0,0.0,two_sicilies,,,parola donore
+regio,1.0,turin,66.0,Ubaldi,Siroe re di Persia,sardinia,1810.0,0.0,0.0,0.0,8.0,6.0,15.0,1.0,0.0,0.0,0.0,sardinia,,,siroe re di persia
+,0.0,naples,67.0,Vaccaj,Solitari di Scozia,two_sicilies,1814.0,0.0,0.0,0.0,0.0,,2.0,2.0,0.0,1.0,0.0,two_sicilies,,,solitari di scozia
+,0.0,padova,67.0,Vaccaj,Malvina,venetia,1815.0,0.0,0.0,0.0,15.0,9.0,11.0,2.0,0.0,1.0,0.0,,,,malvina
+,0.0,padova,67.0,Vaccaj,Lupo d'ostenda,venetia,1818.0,0.0,0.0,0.0,4.0,3.0,11.0,2.0,0.0,1.0,0.0,venetia,,,lupo dostenda
+la scala,1.0,milan,68.0,Val. Fioravanti,La capricciosa pentita,lombardy,1802.0,0.0,0.0,0.0,10.0,6.0,11.0,1.0,0.0,0.0,0.0,,,,la capricciosa pentita
+,0.0,venice,68.0,Val. Fioravanti,Il furbo contro al furbo,venetia,1796.0,0.0,0.0,0.0,5.0,5.0,2.0,1.0,0.0,0.0,0.0,,,,il furbo contro al furbo
+,0.0,naples,68.0,Val. Fioravanti,Le cantatrici villane,two_sicilies,1799.0,0.0,0.0,0.0,2.0,6.0,2.0,1.0,0.0,0.0,0.0,two_sicilies,,,le cantatrici villane

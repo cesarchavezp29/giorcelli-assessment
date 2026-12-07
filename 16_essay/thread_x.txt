@@ -1,0 +1,23 @@
+THREAD (3 tweets)
+
+1/
+An honest assessment of Giorcelli's work.
+
+Fable 5.2 and Sol 5.5 did a full review of eleven papers by Professor Michela Giorcelli (published, forthcoming or under R&R). We found problems in the historical setting or in the data of six papers, inputs that match public sources in four, and one effect that survives at half its size.
+
+
+2/   [image: fig\synthesis_panels.png]
+Some inputs reproduce, since the bombs on Italian municipalities are 327,689 tons in the paper and 329,855 when we rebuild them from US Air Force mission records, and STEM freshmen in 1960 are 12,222 in the paper and in the official yearbook.
+
+Some estimates change, because the effect of copyright on opera goes from 2.24 premieres to 1.08 with the rebuilt legal treatment, and the effect of decentralization on nursery pupils goes from 2.39 to 0.69 when 1936 population is held fixed, while the Marshall Plan estimate barely moves, from 9,446 to 9,364.
+
+Some printed numbers cannot be right, such as a standard deviation of 1.58 where the maximum is 1.11 in the AER (2019) paper, applicants admitted above a score of 80 with a mean score of 58.45 in a working paper, and a steel output of 304 plants that is 550 times what China produced in ten years.
+
+
+3/   [image: fig\summary_table.png]
+The table has the main finding and the main limitation of each paper. Official sources do not document the admission exam of the working paper on wartime training or the queue of the TWI paper (JPE 2022), sixteen summary statistics and 96 standard errors repeat across papers with different samples, and the appendix tables of the working paper on the arts fail an accounting identity.
+
+However, in the papers on the Marshall Plan (JEH 2023), fiscal decentralization (EJ 2023), STEM degrees (JEEA 2020) and Darwin (JoEG 2022), the inputs that we rebuilt from public sources agree with the authors' data.
+
+Full audit paper: https://github.com/cesarchavezp29/giorcelli-assessment/blob/main/24_github_doc/audit_documentation.pdf
+For reproduction: https://github.com/cesarchavezp29/giorcelli-assessment

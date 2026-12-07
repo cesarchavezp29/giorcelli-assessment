@@ -1,0 +1,81 @@
+row,title,composer_name,city,state,year,theater
+17,Finto cieco,Andreozzi,naples,two_sicilies,1791.0,san carlo
+27,Piramo e Tisbe,Andreozzi,naples,two_sicilies,1803.0,
+35,Une Folie,Anglais,modena,d_modena,1800.0,comunale
+39,I due savoiardi,Astarita,modena,d_modena,1791.0,comunale
+45,Venere e Adone,Basili,modena,d_modena,1798.0,comunale
+49,La Gierusalemme liberata,Bellini,modena,d_modena,1802.0,comunale
+61,Isola di bellamore,Blasis,naples,two_sicilies,1791.0,
+79,Caccia d'Enrico iv,Brunetti,modena,d_modena,1815.0,comunale
+90,Adele di Lusignano,Carafa,milan,lombardy,1817.0,la scala
+92,Elisabetta in derbyshire,Carafa,venice,venetia,1818.0,la fenice
+108,Demonio,Caselli,parma,d_parma,1805.0,regio
+119,Il Socrate immaginario,Ceracchini,livorno,gd_tuscany,1791.0,goldoni
+138,Semiramide,Cimarosa,naples,two_sicilies,1799.0,san carlo
+145,Il capriccio drammatico,Cimarosa,turin,sardinia,1781.0,regio
+147,Il fanatico burlato,Cimarosa,naples,two_sicilies,1787.0,san carlo
+149,Oreste,Cimarosa,naples,two_sicilies,1783.0,san carlo
+151,Il marito disperato,Cimarosa,naples,two_sicilies,1785.0,
+155,I Due baroni di roccazzurra,Cimarosa,rome,papal_state,1783.0,duse
+163,Giannina e Bernardone,Cimarosa,venice,venetia,1781.0,la fenice
+165,L'apparenza inganna,Cimarosa,naples,two_sicilies,1784.0,san carlo
+177,Begli usi di citta,Coccia,milan,lombardy,1816.0,
+179,Rinaldo d'Asti,Coccia,rome,papal_state,1816.0,duse
+186,Sogno verificato,Coccia,padova,venetia,1812.0,
+193,Poeta fortunato,Coccia,florence,gd_tuscany,1809.0,pergola
+198,Una Follia,Cordella,naples,two_sicilies,1813.0,san carlo
+218,Nozze in villa,Donizetti,mantua,lombardy,1820.0,
+228,Tragedia finisce in commedia,Farinelli,venice,venetia,1804.0,la fenice
+245,Donna di bessarabia,Farinelli,venice,venetia,1819.0,la fenice
+246,Incognita,Farinelli,venice,venetia,1795.0,
+250,Trionfo d'Emilio,Farinelli,venice,venetia,1790.0,
+256,Riti d'Efeso,Farinelli,venice,venetia,1788.0,la fenice
+263,Idomeneo,Federici,milan,lombardy,1806.0,
+268,Sofonisba,Federici,turin,sardinia,1805.0,regio
+270,Oreste in Tauride,Federici,bergamo,lombardy,1804.0,
+272,The Geisha,Fenaroli,bergamo,lombardy,1781.0,
+273,"Niccolò de' Lapi, ossia Il tradimento",Ferrari,mantua,lombardy,1795.0,
+275,Sorpresa,Fighera,milan,lombardy,1793.0,
+292,Chi non risica non rosica,Generali,bergamo,lombardy,1811.0,
+309,Elena e Alfredo,Generali,naples,two_sicilies,1821.0,san carlo
+321,L'idolo cinese,Generali,naples,two_sicilies,1808.0,
+331,La vedova delirante,Generali,rome,papal_state,1811.0,duse
+335,La Maestra,Ghinassi,bergamo,lombardy,1791.0,
+341,Pignattaro,Gnecco,naples,two_sicilies,1799.0,
+356,I Furbi burlati,Grazioli,naples,two_sicilies,1807.0,san carlo
+362,La Festa della riconoscenza o sia il Pellegrino blanco,Grazioli,rome,papal_state,1821.0,duse
+380,Palmerio e Claudia,Lavigna,turin,sardinia,1809.0,regio
+394,Alzira,Manfroce,rome,papal_state,1810.0,duse
+416,Geloso ravveduto,Mercadante,rome,papal_state,1820.0,duse
+424,Adriano in Siria,Migliorucci,naples,two_sicilies,1811.0,
+447,Feudataria,Nicolini,piacenza,d_parma,1812.0,
+449,Conte di Lennos,Nicolini,parma,d_parma,1814.0,
+455,Le Due gemelle,Nicolini,rome,papal_state,1808.0,duse
+466,Artaserse,Nicolini,parma,d_parma,1795.0,regio
+467,I Baccanali di Roma,Nicolini,milan,lombardy,1801.0,
+469,L'eroe di lancastro,Nicolini,turin,sardinia,1821.0,
+470,Reo per amore,Niedermeyer,naples,two_sicilies,1820.0,
+471,Fedeltà e amore alla pruova,Nunzio,turin,sardinia,1800.0,regio
+477,Uomo benefico,Orlandi,turin,sardinia,1808.0,regio
+478,Amor stravagante,Orlandi,milan,lombardy,1802.0,
+480,Sposa contrastata,Orlandi,rome,papal_state,1804.0,duse
+484,Furbi alle nozze,Orlandi,rome,papal_state,1802.0,duse
+492,Podesta di chioggia,Orlandi,bergamo,lombardy,1801.0,riccardi
+493,Nozze chimeriche ossia Bietolino fiorone,Orlandi,bergamo,lombardy,1805.0,
+500,Antigona,Orlandi,bologna,papal_state,1818.0,comunale
+510,La gioventu di Enrico v,Pacini,rome,papal_state,1820.0,
+513,Matrimonio per procura,Pacini,bergamo,lombardy,1815.0,
+514,Falegname di livonia,Pacini,milan,lombardy,1819.0,la scala
+556,La forza dei simpatici,Pavesi,verona,venetia,1803.0,
+563,Agatina,Pavesi,milan,lombardy,1814.0,
+565,Il Trionfo in Emilia,Pavesi,milan,lombardy,1805.0,la scala
+571,Etelinda,Pellegrini,milan,lombardy,1818.0,
+574,Ajo nell'imbarazzo,Pilotti,bologna,papal_state,1810.0,
+581,Le nozze senza Sposa,Pucitta,parma,d_parma,1800.0,regio
+601,Finte Amazzoni,Raimondi,milan,lombardy,1821.0,la scala
+623,Adelaide di Borgogna,Rossini,rome,papal_state,1818.0,
+645,L'inganno felice,Rossini,venice,venetia,1812.0,
+660,Elvira e Lucindo,Stuntz,milan,lombardy,1821.0,la scala
+662,La rappresaglia,Stuntz,bergamo,lombardy,1819.0,
+663,Credulo deluso,Tadolini,rome,papal_state,1820.0,
+668,Trionfo di Trajano,Tritto,naples,two_sicilies,1818.0,

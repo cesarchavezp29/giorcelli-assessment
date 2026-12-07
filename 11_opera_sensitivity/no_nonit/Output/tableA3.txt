@@ -1,0 +1,18 @@
+	(1)	(2)	(3)	(4)
+VARIABLES	Col 1	Col 2	Col 3	Col 4
+				
+copyright_post1801	2.190***	2.132**	2.155***	2.257***
+	(0.664)	(0.867)	(0.564)	(0.642)
+copyright		0.393		
+		(0.485)		
+				
+Observations	320	320	320	320
+R-squared	0.793	0.708	0.793	0.812
+State FE	YES	NO	YES	YES
+Year FE	YES	YES	YES	YES
+Linear Pre-Trend	NO	NO	YES	NO
+State-Specific Pre-Trend	NO	NO	NO	YES
+Poisson	NO	NO	NO	NO
+Pre-Period Mean	1.319	1.319	1.319	1.319
+Robust standard errors in parentheses				
+*** p<0.01, ** p<0.05, * p<0.1				

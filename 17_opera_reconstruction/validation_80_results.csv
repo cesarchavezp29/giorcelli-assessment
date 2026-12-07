@@ -1,0 +1,81 @@
+row,title,composer_name,city,state,year,theater,found,c_year,c_city,year_exact,year_pm1,city_match,state_match
+17,Finto cieco,Andreozzi,naples,two_sicilies,1791.0,san carlo,1,1791.0,naples,1,1,1,1
+27,Piramo e Tisbe,Andreozzi,naples,two_sicilies,1803.0,,1,1803.0,naples,1,1,1,1
+35,Une Folie,Anglais,modena,d_modena,1800.0,comunale,0,,,0,0,0,0
+39,I due savoiardi,Astarita,modena,d_modena,1791.0,comunale,0,,,0,0,0,0
+45,Venere e Adone,Basili,modena,d_modena,1798.0,comunale,0,,,0,0,0,0
+49,La Gierusalemme liberata,Bellini,modena,d_modena,1802.0,comunale,0,,,0,0,0,0
+61,Isola di bellamore,Blasis,naples,two_sicilies,1791.0,,1,1791.0,naples,1,1,1,1
+79,Caccia d'Enrico iv,Brunetti,modena,d_modena,1815.0,comunale,0,,,0,0,0,0
+90,Adele di Lusignano,Carafa,milan,lombardy,1817.0,la scala,1,1817.0,milan,1,1,1,1
+92,Elisabetta in derbyshire,Carafa,venice,venetia,1818.0,la fenice,1,1818.0,venice,1,1,1,1
+108,Demonio,Caselli,parma,d_parma,1805.0,regio,0,,,0,0,0,0
+119,Il Socrate immaginario,Ceracchini,livorno,gd_tuscany,1791.0,goldoni,0,,,0,0,0,0
+138,Semiramide,Cimarosa,naples,two_sicilies,1799.0,san carlo,0,,,0,0,0,0
+145,Il capriccio drammatico,Cimarosa,turin,sardinia,1781.0,regio,1,1781.0,? Torino o Londra,1,1,0,0
+147,Il fanatico burlato,Cimarosa,naples,two_sicilies,1787.0,san carlo,1,1787.0,naples,1,1,1,1
+149,Oreste,Cimarosa,naples,two_sicilies,1783.0,san carlo,1,1783.0,naples,1,1,1,1
+151,Il marito disperato,Cimarosa,naples,two_sicilies,1785.0,,1,1785.0,naples,1,1,1,1
+155,I Due baroni di roccazzurra,Cimarosa,rome,papal_state,1783.0,duse,1,1783.0,rome,1,1,1,1
+163,Giannina e Bernardone,Cimarosa,venice,venetia,1781.0,la fenice,1,1781.0,venice,1,1,1,1
+165,L'apparenza inganna,Cimarosa,naples,two_sicilies,1784.0,san carlo,1,1784.0,naples,1,1,1,1
+177,Begli usi di citta,Coccia,milan,lombardy,1816.0,,1,1815.0,milan,0,1,1,1
+179,Rinaldo d'Asti,Coccia,rome,papal_state,1816.0,duse,1,1816.0,rome,1,1,1,1
+186,Sogno verificato,Coccia,padova,venetia,1812.0,,1,1812.0,venice,1,1,0,1
+193,Poeta fortunato,Coccia,florence,gd_tuscany,1809.0,pergola,1,1808.0,florence,0,1,1,1
+198,Una Follia,Cordella,naples,two_sicilies,1813.0,san carlo,1,1812.0,naples,0,1,1,1
+218,Nozze in villa,Donizetti,mantua,lombardy,1820.0,,1,1820.0,mantua,1,1,1,1
+228,Tragedia finisce in commedia,Farinelli,venice,venetia,1804.0,la fenice,1,1804.0,venice,1,1,1,1
+245,Donna di bessarabia,Farinelli,venice,venetia,1819.0,la fenice,1,1817.0,venice,0,0,1,1
+246,Incognita,Farinelli,venice,venetia,1795.0,,1,1809.0,venice,0,0,1,1
+250,Trionfo d'Emilio,Farinelli,venice,venetia,1790.0,,0,,,0,0,0,0
+256,Riti d'Efeso,Farinelli,venice,venetia,1788.0,la fenice,1,1803.0,venice,0,0,1,1
+263,Idomeneo,Federici,milan,lombardy,1806.0,,1,1806.0,milan,1,1,1,1
+268,Sofonisba,Federici,turin,sardinia,1805.0,regio,1,1805.0,turin,1,1,1,1
+270,Oreste in Tauride,Federici,bergamo,lombardy,1804.0,,1,1804.0,milan,1,1,0,1
+272,The Geisha,Fenaroli,bergamo,lombardy,1781.0,,0,,,0,0,0,0
+273,"Niccolò de' Lapi, ossia Il tradimento",Ferrari,mantua,lombardy,1795.0,,0,,,0,0,0,0
+275,Sorpresa,Fighera,milan,lombardy,1793.0,,0,,,0,0,0,0
+292,Chi non risica non rosica,Generali,bergamo,lombardy,1811.0,,1,1811.0,milan,1,1,0,1
+309,Elena e Alfredo,Generali,naples,two_sicilies,1821.0,san carlo,1,1821.0,naples,1,1,1,1
+321,L'idolo cinese,Generali,naples,two_sicilies,1808.0,,1,1808.0,naples,1,1,1,1
+331,La vedova delirante,Generali,rome,papal_state,1811.0,duse,1,1811.0,rome,1,1,1,1
+335,La Maestra,Ghinassi,bergamo,lombardy,1791.0,,0,,,0,0,0,0
+341,Pignattaro,Gnecco,naples,two_sicilies,1799.0,,0,,,0,0,0,0
+356,I Furbi burlati,Grazioli,naples,two_sicilies,1807.0,san carlo,1,1807.0,naples,1,1,1,1
+362,La Festa della riconoscenza o sia il Pellegrino blanco,Grazioli,rome,papal_state,1821.0,duse,1,1821.0,rome,1,1,1,1
+380,Palmerio e Claudia,Lavigna,turin,sardinia,1809.0,regio,1,1809.0,turin,1,1,1,1
+394,Alzira,Manfroce,rome,papal_state,1810.0,duse,1,1810.0,rome,1,1,1,1
+416,Geloso ravveduto,Mercadante,rome,papal_state,1820.0,duse,1,1820.0,rome,1,1,1,1
+424,Adriano in Siria,Migliorucci,naples,two_sicilies,1811.0,,0,,,0,0,0,0
+447,Feudataria,Nicolini,piacenza,d_parma,1812.0,,1,1812.0,piacenza,1,1,1,1
+449,Conte di Lennos,Nicolini,parma,d_parma,1814.0,,1,1820.0,trieste,0,0,0,0
+455,Le Due gemelle,Nicolini,rome,papal_state,1808.0,duse,1,1808.0,rome,1,1,1,1
+466,Artaserse,Nicolini,parma,d_parma,1795.0,regio,1,1795.0,venice,1,1,0,0
+467,I Baccanali di Roma,Nicolini,milan,lombardy,1801.0,,1,1801.0,milan,1,1,1,1
+469,L'eroe di lancastro,Nicolini,turin,sardinia,1821.0,,1,1821.0,turin,1,1,1,1
+470,Reo per amore,Niedermeyer,naples,two_sicilies,1820.0,,1,1821.0,naples,0,1,1,1
+471,Fedeltà e amore alla pruova,Nunzio,turin,sardinia,1800.0,regio,0,,,0,0,0,0
+477,Uomo benefico,Orlandi,turin,sardinia,1808.0,regio,1,1808.0,turin,1,1,1,1
+478,Amor stravagante,Orlandi,milan,lombardy,1802.0,,1,1802.0,milan,1,1,1,1
+480,Sposa contrastata,Orlandi,rome,papal_state,1804.0,duse,1,1803.0,rome,0,1,1,1
+484,Furbi alle nozze,Orlandi,rome,papal_state,1802.0,duse,1,1802.0,rome,1,1,1,1
+492,Podesta di chioggia,Orlandi,bergamo,lombardy,1801.0,riccardi,1,1801.0,milan,1,1,0,1
+493,Nozze chimeriche ossia Bietolino fiorone,Orlandi,bergamo,lombardy,1805.0,,1,1804.0,milan,0,1,0,1
+500,Antigona,Orlandi,bologna,papal_state,1818.0,comunale,0,,,0,0,0,0
+510,La gioventu di Enrico v,Pacini,rome,papal_state,1820.0,,1,1820.0,rome,1,1,1,1
+513,Matrimonio per procura,Pacini,bergamo,lombardy,1815.0,,1,1817.0,milan,0,0,0,1
+514,Falegname di livonia,Pacini,milan,lombardy,1819.0,la scala,1,1819.0,milan,1,1,1,1
+556,La forza dei simpatici,Pavesi,verona,venetia,1803.0,,1,1803.0,verona,1,1,1,1
+563,Agatina,Pavesi,milan,lombardy,1814.0,,1,1814.0,milan,1,1,1,1
+565,Il Trionfo in Emilia,Pavesi,milan,lombardy,1805.0,la scala,1,1805.0,milan,1,1,1,1
+571,Etelinda,Pellegrini,milan,lombardy,1818.0,,0,,,0,0,0,0
+574,Ajo nell'imbarazzo,Pilotti,bologna,papal_state,1810.0,,0,,,0,0,0,0
+581,Le nozze senza Sposa,Pucitta,parma,d_parma,1800.0,regio,1,1800.0,parma,1,1,1,1
+601,Finte Amazzoni,Raimondi,milan,lombardy,1821.0,la scala,1,1823.0,milan,0,0,1,1
+623,Adelaide di Borgogna,Rossini,rome,papal_state,1818.0,,1,1817.0,rome,0,1,1,1
+645,L'inganno felice,Rossini,venice,venetia,1812.0,,1,1812.0,venice,1,1,1,1
+660,Elvira e Lucindo,Stuntz,milan,lombardy,1821.0,la scala,1,1821.0,milan,1,1,1,1
+662,La rappresaglia,Stuntz,bergamo,lombardy,1819.0,,1,1819.0,milan,1,1,0,1
+663,Credulo deluso,Tadolini,rome,papal_state,1820.0,,1,1820.0,rome,1,1,1,1
+668,Trionfo di Trajano,Tritto,naples,two_sicilies,1818.0,,0,,,0,0,0,0

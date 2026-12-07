@@ -1,0 +1,33 @@
+Collective: SD 0.0246 binary range [0.0234,0.0255] OK
+NoPartisan: SD 0.0167 binary range [0.0158,0.0187] OK
+Vulnerable: SD 0.0135 binary range [0.0122,0.0158] OK
+IndiscHC: SD 0.0208 binary range [0.0187,0.0212] OK
+Single: SD 0.0220 binary range [0.0212,0.0234] OK
+SelectHC: SD 0.0216 binary range [0.0212,0.0234] OK
+Treated*Day0: SD 0.0351 binary range [0.0339,0.0353] OK
+Elite: SD 0.2493 binary range [0.2492,0.2494] OK
+Bombing: SD 0.0324 binary range [0.0324,0.0339] OK
+Composite: SD 0.1153 binary range [0.1152,0.1156] OK
+Division number {'sd_upper_bound': 147.6405, 'sd_printed_min': 90.53625, 'possible': True}
+Dist. to Enemy {'sd_upper_bound': 342.4331, 'sd_printed_min': 237.56145, 'possible': True}
+No. Sub-units {'sd_upper_bound': 1.0387, 'sd_printed_min': 0.50295, 'possible': True}
+No. Sub-units integer-valued: min SD 0.4541 <= 0.5030 OK
+Table 3 (402,591 obs) as subset of Table 1 (2,330,790 obs): totals
+  Composite: subset total 20,975 <= Table1 total 31,466: True
+  Sub-units: subset total 433,711 <= Table1 total 677,794: True
+  Elite: subset total 108,700 <= Table1 total 155,231: True
+  Div No.: subset total 42,093,822 <= Table1 total 74,039,084: True
+  Dist. Enemy: subset total 190,459,723 <= Table1 total 270,330,851: True
+Text claims: 0.0081/0.0006 = 13.5 (13-fold); 0.0031/0.0003 = 10.3 (10-fold); 0.0058/0.0004 = 14.5 (14.5-fold)
+  0.1344/0.0521 = 2.58 (more than twice); 0.2314/1.0773 = 0.215 (~20%)
+  18/5300 = 0.34 % (0.34%); hand-coded indiscriminate share 4/(4+5) = 0.44 (45/55%); 73+22.7+3.9 = 99.60000000000001
+A.1 balance p-values (normal):
+   0.359
+   0.165
+   0.424
+   0.525
+   0.134
+   0.157
+   0.708
+   1.0
+A.2: 5 of 10 cross-sectional differences significant at 1% (reported as such; imbalance disclosed)

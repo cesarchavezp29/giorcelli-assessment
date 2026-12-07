@@ -1,0 +1,18 @@
+	(1)	(2)	(3)	(4)	(5)	(6)
+VARIABLES	RC State+Year FE	RC Year FE	RC Poisson	SC State+Year FE	SC Year FE	SC Poisson
+						
+copyright_post1801	0.933***	0.929***	0.714***	10.512***	10.456***	4.373***
+	(0.118)	(0.119)	(0.110)	(0.646)	(0.662)	(0.834)
+copyright		0.053			0.884*	
+		(0.095)			(0.514)	
+						
+Observations	299	299	299	299	299	299
+R-squared	0.783	0.775		0.880	0.861	
+State FE	YES	NO	YES	YES	NO	YES
+Year FE	YES	YES	YES	YES	YES	YES
+Linear Pre-Trend	NO	NO	NO	NO	NO	NO
+State-Specific Pre-Trend	NO	NO	NO	NO	NO	NO
+Poisson	NO	NO	YES	NO	NO	YES
+Pre-Period Mean	0.616	0.616	0.616	1.386	1.386	1.386
+Robust standard errors in parentheses						
+*** p<0.01, ** p<0.05, * p<0.1						

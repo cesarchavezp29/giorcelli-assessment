@@ -1,0 +1,39 @@
+Table 1: 18 coefficients checked, 0 star mismatches
+Table 2 col4 diff: coef 0.195 se 0.25 t=0.78 p_norm=0.4354 p_t(77)=0.4378 printed '***'  <-- MISMATCH
+Table 2: 36 coefficients checked, 1 star mismatches
+
+-- slope-difference identity and |SE1-SE2| <= SE(diff) <= SE1+SE2 --
+Table 1 Adapt pre: post 0.002 - pre 0.177 = -0.175 vs printed diff -0.115 (MISMATCH); SE diff 0.019 in [0.005,0.021]? OK
+Table 2 col4: post 0.173 - pre -0.022 = 0.195 vs printed diff 0.195 (OK); SE diff 0.25 in [0.012,0.028]? VIOLATES
+16 of 18 identities pass
+Table 3: 32 coefficients checked, 0 star mismatches
+Table A10: 32 coefficients checked, 0 star mismatches
+Table 3 vs A10 coefficient mismatches: []
+Table A2: 48 coefficients checked, 0 star mismatches
+Average of six A2 slopes vs Table 3 col 3 (OLS linear in y => exact identity):
+  decade 0: mean 0.1423 vs printed 0.142  diff +0.0003
+  decade 1: mean 0.0667 vs printed 0.067  diff -0.0003
+  decade 2: mean 0.0597 vs printed 0.060  diff -0.0003
+  decade 3: mean -0.0282 vs printed -0.028  diff -0.0002
+  decade 4: mean 0.3118 vs printed 0.312  diff -0.0002
+  decade 5: mean 0.2192 vs printed 0.219  diff +0.0002
+  decade 6: mean 0.5122 vs printed 0.512  diff +0.0002
+  decade 7: mean 0.2728 vs printed 0.273  diff -0.0002
+Table A8: 12 coefficients checked, 0 star mismatches
+Table 1 vs A8 coefficient mismatches: [('Adapt pre', '0.177', '0.117')]
+Table A9: 24 coefficients checked, 0 star mismatches
+Table 2 vs A9 coefficient mismatches: []
+Table 4 cols1-2: 6 coefficients checked, 0 star mismatches
+Table 4 col3: 6 coefficients checked, 0 star mismatches
+Fully interacted pooled OLS must reproduce separate fits exactly:
+  D x ln(Year): 0.405-0.042 = 0.363 (printed 0.363); SE sqrt(.010^2+.035^2)=0.0364 (printed 0.036)
+  D x kink: 1.723-(-0.021) = 1.744 (printed 1.744); SE 0.0941 (printed 0.095)
+  constant: should equal col1 9.482 (printed 4.886); SE printed 0.038 = col1 SE 0.038
+  1(Darwinian): should be 2.011-9.482 = -7.471 (printed -4.668); SE sqrt(.038^2+.129^2)=0.1345 (printed 0.134)
+  printed const + D = 0.218 vs col2 constant 2.011
+
+Full-sample frequency (Table 1) vs non-fiction/fiction (Table 2):
+  NS Avg1820-59: full 0.2 outside [0.0005,0.0250] from non-fiction 0.02 / fiction 0.001
+  Surv Avg1860-99: full 2.9 outside [2.9500,3.0500] from non-fiction 3.0 / fiction 3.0
+Table 3 full vs nonfic/fic avg frequencies: 4.352 in [2.16,4.44], 6.30 in [2.75,6.49], 18.10 in [4.31,19.39] -> OK
+Obs: (6+99)*80 = 8400 (text 8,400)

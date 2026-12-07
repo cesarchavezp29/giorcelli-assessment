@@ -1,0 +1,97 @@
+jur,right,effective_from,effective_to,status,law,block,evidence,inspected_by,source
+CIS_LOMB,pub,1781-01-01,1801-05-08,U,none,,SCHOLARLY,agent,Treccani; paper app. B (Foa): 1801 law first acknowledgment in Italy
+CIS_LOMB,perf,1781-01-01,1801-05-08,U,none,,SCHOLARLY,agent,same
+CIS_LOMB,pub,1801-05-09,1814-04-25,P,cis1801,,LEGAL,paper transcription,Legge 19 fiorile IX art. 1 (Raccolta 1801 n. 144 via paper app. B pp. 34-35)
+CIS_LOMB,perf,1801-05-09,1814-04-25,P,cis1801,,LEGAL,paper transcription,Legge 19 fiorile IX art. 7 (Cisalpine authors only)
+CIS_LOMB,pub,1814-04-26,1820-12-31,R,unknown,LV_RESTORATION,UNRESOLVED,agent,paper app. p. 37 (Bassi 2000): French laws lost their strength; Moscati 2020 p. 166 (ABGB)
+CIS_LOMB,perf,1814-04-26,1820-12-31,R,unknown,LV_RESTORATION,UNRESOLVED,agent,same
+CIS_EMILIA,pub,1781-01-01,1801-05-08,U,none,,SCHOLARLY,agent,as CIS_LOMB
+CIS_EMILIA,perf,1781-01-01,1801-05-08,U,none,,SCHOLARLY,agent,as CIS_LOMB
+CIS_EMILIA,pub,1801-05-09,1814-02-28,P,cis1801,,LEGAL+SECONDARY,agent+us,law scope Territorio Cisalpino; paper app. B pp. 37-38 lists Panaro-Modena; Lombardia Beni Culturali institutional history (checked by co-author)
+CIS_EMILIA,perf,1801-05-09,1814-02-28,P,cis1801,,LEGAL+SECONDARY,agent+us,same
+CIS_EMILIA,pub,1814-03-01,1815-12-31,R,unknown,RESTORATION_TRANSITION,UNRESOLVED,agent,Este restoration 1814; no repeal instrument found
+CIS_EMILIA,perf,1814-03-01,1815-12-31,R,unknown,RESTORATION_TRANSITION,UNRESOLVED,agent,same
+CIS_EMILIA,pub,1816-01-01,1820-12-31,U,none,,SCHOLARLY,agent,first post-Restoration act: convention 19 Dec 1840 (Kawohl)
+CIS_EMILIA,perf,1816-01-01,1820-12-31,U,none,,SCHOLARLY,agent,same
+CIS_LEGATIONS,pub,1781-01-01,1801-05-08,U,none,,SCHOLARLY,agent,as CIS_LOMB
+CIS_LEGATIONS,perf,1781-01-01,1801-05-08,U,none,,SCHOLARLY,agent,as CIS_LOMB
+CIS_LEGATIONS,pub,1801-05-09,1814-02-28,P,cis1801,,LEGAL+SECONDARY,agent+us,law scope; paper app. B pp. 37-38 lists Reno-Legazioni di Bologna Ferrara e Romagna
+CIS_LEGATIONS,perf,1801-05-09,1814-02-28,P,cis1801,,LEGAL+SECONDARY,agent+us,same
+CIS_LEGATIONS,pub,1814-03-01,1815-12-31,R,unknown,RESTORATION_TRANSITION,UNRESOLVED,agent,Legations returned to the Pope 1815
+CIS_LEGATIONS,perf,1814-03-01,1815-12-31,R,unknown,RESTORATION_TRANSITION,UNRESOLVED,agent,same
+CIS_LEGATIONS,pub,1816-01-01,1820-12-31,U,none,,SCHOLARLY,agent,papal edict 23 Sept 1826 first (Treccani; Moscati 2020 p. 167)
+CIS_LEGATIONS,perf,1816-01-01,1820-12-31,U,none,,SCHOLARLY,agent,same
+CIS_POLESINE,pub,1781-01-01,1801-05-08,U,none,,SCHOLARLY,agent,as CIS_LOMB
+CIS_POLESINE,perf,1781-01-01,1801-05-08,U,none,,SCHOLARLY,agent,as CIS_LOMB
+CIS_POLESINE,pub,1801-05-09,1814-04-25,P,cis1801,,SECONDARY,agent+us,Polesine Cisalpine after Luneville (it.wikipedia Basso Po); paper app. B lists Polesine-Rovigo
+CIS_POLESINE,perf,1801-05-09,1814-04-25,P,cis1801,,SECONDARY,agent+us,same
+CIS_POLESINE,pub,1814-04-26,1820-12-31,R,unknown,LV_RESTORATION,UNRESOLVED,agent,as CIS_LOMB
+CIS_POLESINE,perf,1814-04-26,1820-12-31,R,unknown,LV_RESTORATION,UNRESOLVED,agent,as CIS_LOMB
+VERONA,pub,1781-01-01,1801-05-08,U,none,,SCHOLARLY,agent,as CIS_LOMB
+VERONA,perf,1781-01-01,1801-05-08,U,none,,SCHOLARLY,agent,as CIS_LOMB
+VERONA,pub,1801-05-09,1806-12-31,R,cis1801,VERONA_SPLIT,UNRESOLVED,agent,city split at the Adige 1801-1805 (west Cisalpine); east part reunited 1806
+VERONA,perf,1801-05-09,1806-12-31,R,cis1801,VERONA_SPLIT,UNRESOLVED,agent,same
+VERONA,pub,1807-01-01,1814-04-25,P,cis1801,,LEGAL,agent+co-author,1801 law plus decree 27 June 1806 (Lombardia Beni Culturali rec. 300482)
+VERONA,perf,1807-01-01,1814-04-25,P,cis1801,,LEGAL,agent+co-author,same
+VERONA,pub,1814-04-26,1820-12-31,R,unknown,LV_RESTORATION,UNRESOLVED,agent,as CIS_LOMB
+VERONA,perf,1814-04-26,1820-12-31,R,unknown,LV_RESTORATION,UNRESOLVED,agent,as CIS_LOMB
+VEN_AUSTRIA,pub,1781-01-01,1801-05-08,U,none,,SCHOLARLY,agent,as CIS_LOMB
+VEN_AUSTRIA,perf,1781-01-01,1801-05-08,U,none,,SCHOLARLY,agent,as CIS_LOMB
+VEN_AUSTRIA,pub,1801-05-09,1806-06-26,R,austria,AUSTRIAN_VENETIA,UNRESOLVED,agent,Austrian rule 1798-1805; no author-right statute found; absence not established
+VEN_AUSTRIA,perf,1801-05-09,1806-06-26,R,austria,AUSTRIAN_VENETIA,UNRESOLVED,agent,same
+VEN_AUSTRIA,pub,1806-06-27,1806-12-31,R,cis1801,VEN1806_EFFECTIVE,UNRESOLVED,agent,decree dated 27 June 1806; publication/effective date not verified
+VEN_AUSTRIA,perf,1806-06-27,1806-12-31,R,cis1801,VEN1806_EFFECTIVE,UNRESOLVED,agent,same
+VEN_AUSTRIA,pub,1807-01-01,1814-04-25,P,cis1801,,LEGAL,agent+co-author,decree 27 June 1806 extends 19 fiorile IX to the Venetian departments (rec. 300482; Bollettino delle leggi 1806 parte II)
+VEN_AUSTRIA,perf,1807-01-01,1814-04-25,P,cis1801,,LEGAL,agent+co-author,same
+VEN_AUSTRIA,pub,1814-04-26,1820-12-31,R,unknown,LV_RESTORATION,UNRESOLVED,agent,as CIS_LOMB
+VEN_AUSTRIA,perf,1814-04-26,1820-12-31,R,unknown,LV_RESTORATION,UNRESOLVED,agent,as CIS_LOMB
+PIEDMONT,pub,1781-01-01,1801-09-30,U,none,,SCHOLARLY,agent,privileges only (Moscati 2020; Fubelli thesis p. 15)
+PIEDMONT,perf,1781-01-01,1801-09-30,U,none,,SCHOLARLY,agent,same
+PIEDMONT,pub,1801-10-01,1814-05-20,P,fr1793,,SCHOLARLY,agent,Moscati 2020 pp. 123-125 citing Bulletin des actes Turin 1801 pp. 97-101; same statement in Fubelli thesis
+PIEDMONT,perf,1801-10-01,1814-05-20,R,fr1791,FRENCH_PERF_PIEDMONT,UNRESOLVED,agent,1791 performance law not separately documented for Piedmont
+PIEDMONT,pub,1814-05-21,1820-12-31,U,none,,SCHOLARLY,agent,next statute Regie Patenti 28 Feb 1826 (Moscati 2020 p. 125)
+PIEDMONT,perf,1814-05-21,1820-12-31,U,none,,SCHOLARLY,agent,same
+LIGURIA,pub,1781-01-01,1805-06-30,U,none,,SCHOLARLY,agent,no statute before French annexation
+LIGURIA,perf,1781-01-01,1805-06-30,U,none,,SCHOLARLY,agent,same
+LIGURIA,pub,1805-07-01,1814-04-30,R,fr1793,FRENCH_ANNEX_LIGURIA,UNRESOLVED,agent,annexed to France June 1805; publication of French author-right laws not documented
+LIGURIA,perf,1805-07-01,1814-04-30,R,fr1791,FRENCH_ANNEX_LIGURIA,UNRESOLVED,agent,same
+LIGURIA,pub,1814-05-01,1820-12-31,U,none,,SCHOLARLY,agent,Sardinian rule; next statute 1826
+LIGURIA,perf,1814-05-01,1820-12-31,U,none,,SCHOLARLY,agent,same
+PARMA,pub,1781-01-01,1808-05-23,U,none,,SCHOLARLY,agent,no statute before annexation
+PARMA,perf,1781-01-01,1808-05-23,U,none,,SCHOLARLY,agent,same
+PARMA,pub,1808-05-24,1814-04-30,R,fr1793,FRENCH_ANNEX_PARMA,UNRESOLVED,agent,senatus-consulte 24 May 1808; no publication record found
+PARMA,perf,1808-05-24,1814-04-30,R,fr1791,FRENCH_ANNEX_PARMA,UNRESOLVED,agent,same
+PARMA,pub,1814-05-01,1820-12-31,U,none,,SCHOLARLY,agent,first statute 22 Dec 1840 (Treccani; paper)
+PARMA,perf,1814-05-01,1820-12-31,U,none,,SCHOLARLY,agent,same
+TUSCANY,pub,1781-01-01,1808-12-31,U,none,,SCHOLARLY,agent,no statute before annexation
+TUSCANY,perf,1781-01-01,1808-12-31,U,none,,SCHOLARLY,agent,same
+TUSCANY,pub,1809-01-01,1814-02-28,R,fr1793,FRENCH_ANNEX_TUSCANY,UNRESOLVED,agent,senatus-consulte 24 May 1808 art. 3 (quoted by Kinard 2021) orders French laws published before 1 Jan 1809
+TUSCANY,perf,1809-01-01,1814-02-28,R,fr1791,FRENCH_ANNEX_TUSCANY,UNRESOLVED,agent,same
+TUSCANY,pub,1814-03-01,1820-12-31,U,none,,SCHOLARLY,agent,no statute until 1840 (Moscati 2020 p. 167)
+TUSCANY,perf,1814-03-01,1820-12-31,U,none,,SCHOLARLY,agent,same
+ROME,pub,1781-01-01,1809-06-09,U,none,,SCHOLARLY,agent,no statute before annexation
+ROME,perf,1781-01-01,1809-06-09,U,none,,SCHOLARLY,agent,same
+ROME,pub,1809-06-10,1814-01-31,R,fr1793,FRENCH_ANNEX_ROME,UNRESOLVED,agent,Consulta straordinaria 1809-1810 applied French codes; author-right laws not documented
+ROME,perf,1809-06-10,1814-01-31,R,fr1791,FRENCH_ANNEX_ROME,UNRESOLVED,agent,same
+ROME,pub,1814-02-01,1820-12-31,U,none,,SCHOLARLY,agent,papal edict 23 Sept 1826 first
+ROME,perf,1814-02-01,1820-12-31,U,none,,SCHOLARLY,agent,same
+MARCHE,pub,1781-01-01,1808-04-01,U,none,,SCHOLARLY,agent,no statute before annexation to the Kingdom of Italy
+MARCHE,perf,1781-01-01,1808-04-01,U,none,,SCHOLARLY,agent,same
+MARCHE,pub,1808-04-02,1815-12-31,R,cis1801,MARCHE_EXTENSION,UNRESOLVED,agent,Kingdom of Italy from April 1808; extension decree of the 1801 law not found
+MARCHE,perf,1808-04-02,1815-12-31,R,cis1801,MARCHE_EXTENSION,UNRESOLVED,agent,same
+MARCHE,pub,1816-01-01,1820-12-31,U,none,,SCHOLARLY,agent,papal edict 1826 first
+MARCHE,perf,1816-01-01,1820-12-31,U,none,,SCHOLARLY,agent,same
+NAPLES,pub,1781-01-01,1820-12-31,U,none,,SCHOLARLY,agent,full author-right law 5 Feb 1828 (Treccani; Moscati 2014)
+NAPLES,perf,1781-01-01,1811-11-06,U,none,,SCHOLARLY,agent,same
+NAPLES,perf,1811-11-07,1820-12-31,P,nap1811,,SCHOLARLY,agent,Norme e prescrizioni per li Teatri e Spettacoli 7 Nov 1811 (Moscati 2014 citing Petitti Repertorio VI 1859 pp. 12-17); content not read from the primary text
+SICILY,pub,1781-01-01,1820-12-31,U,none,,SCHOLARLY,agent,first statute 5 Feb 1828
+SICILY,perf,1781-01-01,1816-12-07,U,none,,SCHOLARLY,agent,Bourbon Sicily outside Murat's kingdom
+SICILY,perf,1816-12-08,1820-12-31,R,nap1811,SICILY_1811,UNRESOLVED,agent,extension of the 1811 regulation to Sicily after 1816 not documented
+SARDINIA_ISLAND,pub,1781-01-01,1820-12-31,U,none,,SCHOLARLY,agent,never French; first statute 1826
+SARDINIA_ISLAND,perf,1781-01-01,1820-12-31,U,none,,SCHOLARLY,agent,same
+NIZZA,pub,1781-01-01,1793-07-18,U,none,,SCHOLARLY,us,before the French law of 19 July 1793
+NIZZA,perf,1781-01-01,1793-07-18,U,none,,SCHOLARLY,us,same
+NIZZA,pub,1793-07-19,1814-04-30,R,fr1793,FRENCH_NIZZA,UNRESOLVED,us,French department of Alpes-Maritimes from 1793; publication of author-right laws not documented
+NIZZA,perf,1793-07-19,1814-04-30,R,fr1791,FRENCH_NIZZA,UNRESOLVED,us,same
+NIZZA,pub,1814-05-01,1820-12-31,U,none,,SCHOLARLY,us,Sardinian rule; next statute 1826
+NIZZA,perf,1814-05-01,1820-12-31,U,none,,SCHOLARLY,us,same

@@ -1,0 +1,139 @@
+composers with more records than tot_operas: 44 of 194
+                 records   tot  tot_min
+composer_name                          
+Generali              42  36.0     36.0
+Farinelli             36  33.0     33.0
+Rossini               32  29.0     29.0
+Nicolini              30  25.0     25.0
+Orlandi               24  13.0     13.0
+Pavesi                21  18.0     18.0
+Raimondi              19  17.0     17.0
+Pucitta               18  15.0     15.0
+Pacini                17  13.0     13.0
+Gnecco                14  12.0     12.0
+Cordella              10   9.0      9.0
+Guglielmi              9   7.0      7.0
+Lavigna                9   4.0      4.0
+Grazioli               9   8.0      8.0
+Mercadante             8   5.0      5.0
+Casella                7   6.0      6.0
+Paisiello              6   5.0      5.0
+Paér                   6   5.0      5.0
+Blasis                 5   4.0      4.0
+Mellara                5   4.0      4.0
+Paganini               4   2.0      2.0
+Morlacchi              4   3.0      3.0
+Val. Fioravanti        3   1.0      1.0
+Soliva                 3   2.0      2.0
+Vaccaj                 3   2.0      2.0
+Stuntz                 3   1.0      1.0
+Celli                  3   1.0      1.0
+Accorimboni            2   1.0      1.0
+Bellini                2   1.0      1.0
+Batini                 2   1.0      1.0
+composers whose tot_operas varies across their records: 3
+one-off composers: n = 160  pooled within-city Spearman rho(year, alphabet) = 0.567
+  permutation p (within-city shuffles): 0.0
+multi-opera composers: n = 497  pooled within-city rho = 0.33
+one-off records per city-year: max 2 | share city-years with exactly 1: 0.974
+         city   year composer_name                              title  tot_operas lang_flag
+     florence 1781.0        Boroni        Fete champetre et guerriere         1.0   french?
+     florence 1796.0     Cristiani                          La Poupée         1.0   french?
+       modena 1783.0    Alessandri              Les Folies amoureuses         1.0   french?
+       modena 1789.0        Aloisi                      Mosè al Sinai         1.0   french?
+       modena 1793.0        Batini                   Jobin et Nanette         1.0   french?
+       modena 1800.0       Anglais                          Une Folie         1.0   french?
+       modena 1812.0       Bigatti          Les Rendez-vous bourgeois         1.0   french?
+        parma 1782.0     Antonelli                     Die Albigenser         1.0   german?
+        parma 1783.0         Baini                        Pan y Toros         1.0  spanish?
+        parma 1786.0         Capua                          Die Vogel         1.0   german?
+        parma 1787.0      Bringeri               Die Eroberung Trojas         1.0   german?
+        parma 1804.0       Capuzzi                  Die heimliche Ehe         1.0   german?
+        parma 1806.0        Cercià                Intrigue au chateau         1.0   french?
+        parma 1808.0       Calcara               Orpheus aus Thracien         1.0   german?
+        parma 1817.0        Crispi                            Félicie         1.0   french?
+reggio_emilia 1787.0       Anfossi La Rotisserie de la Reine Pédauque         1.0   french?
+reggio_emilia 1801.0       Anglais        Et eventyr i Rosenborg Have         1.0   french?
+reggio_emilia 1809.0     Angeletti                Des Kaisers Dichter         1.0   german?
+         rome 1790.0      Mariotti                Die ersten Menschen         1.0   german?
+        turin 1789.0          Masi                Nachtigall und Rabe         1.0   german?
+       verona 1799.0         Perla                   Helena und Paris         2.0   german?
+flagged non-Italian titles: 21 | among tot_operas==1: 20
+records sharing a normalized title: 76
+                         tnorm          city   year  composer_name
+          adelaide di borgogna          rome 1818.0        Rossini
+          adelaide di borgogna        rovigo 1819.0       Generali
+              adriano in siria         milan 1815.0      Farinelli
+              adriano in siria        naples 1811.0    Migliorucci
+                        alzira          rome 1810.0       Manfroce
+                        alzira         genoa 1797.0       Nicolini
+                     andromeca       palermo 1815.0       Raimondi
+                     andromeca        naples 1798.0      Paisiello
+                     andromeca         genoa 1804.0         Pavesi
+             angelica e medoro         milan 1811.0       Nicolini
+             angelica e medoro        venice 1783.0      Andreozzi
+             annibale in capua         milan 1810.0      Farinelli
+             annibale in capua        naples 1809.0       Cordella
+                     artaserse         turin 1784.0       Cimarosa
+                     artaserse         parma 1795.0       Nicolini
+          carnevale di venezia         turin 1819.0      Brambilla
+          carnevale di venezia         turin 1786.0      Magherini
+          carnevale di venezia         milan 1812.0          Bojle
+             ciro in babilonia       ferrara 1812.0        Rossini
+             ciro in babilonia          rome 1820.0       Raimondi
+                     coriolano         turin 1806.0        Lavigna
+                     coriolano       bergamo 1808.0       Nicolini
+                     disertore         milan 1800.0 Leali Molciera
+                     disertore          rome 1808.0          Fiodo
+                don chisciotte        padova 1810.0          Miari
+                don chisciotte         milan 1805.0       Generali
+                don chisciotte       vicenza 1785.0     Insanguine
+        duello per complimento        venice 1795.0      Farinelli
+        duello per complimento       bergamo 1807.0        Pucitta
+                      etelinda        venice 1817.0         Coccia
+                      etelinda         milan 1818.0     Pellegrini
+          falegname di livonia          rome 1819.0      Donizetti
+          falegname di livonia         milan 1819.0         Pacini
+              geloso ravveduto        naples 1785.0         Blasis
+              geloso ravveduto          rome 1820.0     Mercadante
+            gioventu denrico v        naples 1821.0        Carlini
+            gioventu denrico v          rome 1821.0         Pacini
+           i baccanali di roma         milan 1801.0       Nicolini
+           i baccanali di roma        venice 1816.0       Generali
+       i filosofi in derisione      florence 1793.0         Gnecco
+       i filosofi in derisione         parma 1802.0     Boccherini
+                     i vampiri reggio_emilia 1794.0         Batini
+                     i vampiri          rome 1801.0          Palma
+                      idomeneo        venice 1796.0      Farinelli
+                      idomeneo         milan 1806.0       Federici
+              il servo padrone         turin 1813.0       Generali
+              il servo padrone       bologna 1808.0         Pavesi
+         la casa dellastrologo reggio_emilia 1811.0    Benedettoni
+         la casa dellastrologo         milan 1812.0       Nicolini
+   la contessa di colle erboso         turin 1813.0       Generali
+   la contessa di colle erboso      florence 1818.0      Meyerbeer
+               la rappresaglia          rome 1818.0       Cordella
+               la rappresaglia       bergamo 1819.0         Stuntz
+la rosa bianca e la rosa rossa        rovigo 1798.0         Parisa
+la rosa bianca e la rosa rossa         turin 1818.0       Generali
+                      lauretta        padova 1803.0        Pucitta
+                      lauretta          rome 1812.0       Bonfichi
+                 maria stuarda        padova 1816.0         Sogner
+                 maria stuarda       bologna 1821.0     Mercadante
+                 maria stuarda      florence 1813.0        Casella
+                piramo e tisbe        naples 1803.0      Andreozzi
+                piramo e tisbe        naples 1812.0       Manfroce
+            rodrigo di valenza       bergamo 1817.0       Generali
+            rodrigo di valenza         milan 1814.0        Orlandi
+         scipione in cartagine          rome 1820.0     Mercadante
+         scipione in cartagine         turin 1815.0      Farinelli
+                     sofonisba       bologna 1805.0           Paér
+                     sofonisba         turin 1805.0       Federici
+             sposa contrastata          rome 1804.0        Orlandi
+             sposa contrastata         turin 1797.0          Palma
+                      virginia          rome 1809.0       Federici
+                      virginia       bergamo 1812.0        Casella
+                      virginia          rome 1785.0      Andreozzi
+                      virginia          rome 1798.0       Federici
+                         zaira       bergamo 1803.0       Federici
+                         zaira       bergamo 1806.0       Federici

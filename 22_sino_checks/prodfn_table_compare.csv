@@ -1,0 +1,121 @@
+sino_sector,twi_sector,method,coef,sino_value,twi_value,value_equal,sino_se,twi_se,se_equal
+I. Steel,I. Food,GNR,beta_l,0.25,0.26,0,0.02,0.02,1
+I. Steel,I. Food,GNR,beta_k,0.24,0.25,0,0.03,0.03,1
+I. Steel,I. Food,GNR,beta_m,0.52,0.49,0,0.05,0.05,1
+I. Steel,I. Food,LP,beta_l,0.33,0.32,0,0.04,0.04,1
+I. Steel,I. Food,LP,beta_k,0.22,0.20,0,0.02,0.02,1
+I. Steel,I. Food,LP,beta_m,0.50,0.51,0,0.03,0.03,1
+I. Steel,I. Food,OP,beta_l,0.31,0.33,0,0.03,0.03,1
+I. Steel,I. Food,OP,beta_k,0.20,0.18,0,0.01,0.01,1
+I. Steel,I. Food,OP,beta_m,0.50,0.53,0,0.05,0.05,1
+I. Steel,I. Food,OLS,beta_l,0.21,0.20,0,0.01,0.01,1
+I. Steel,I. Food,OLS,beta_k,0.22,0.15,0,0.02,0.02,1
+I. Steel,I. Food,OLS,beta_m,0.52,0.65,0,0.05,0.05,1
+I. Steel,I. Food,Shares,beta_l,0.24,0.24,1,,,
+I. Steel,I. Food,Shares,beta_k,0.26,0.26,1,,,
+I. Steel,I. Food,Shares,beta_m,0.50,0.50,1,,,
+II. Electricity,II. Textile,GNR,beta_l,0.21,0.22,0,0.01,0.01,1
+II. Electricity,II. Textile,GNR,beta_k,0.26,0.25,0,0.03,0.03,1
+II. Electricity,II. Textile,GNR,beta_m,0.51,0.55,0,0.06,0.06,1
+II. Electricity,II. Textile,LP,beta_l,0.21,0.31,0,0.02,0.02,1
+II. Electricity,II. Textile,LP,beta_k,0.26,0.16,0,0.01,0.01,1
+II. Electricity,II. Textile,LP,beta_m,0.52,0.54,0,0.05,0.05,1
+II. Electricity,II. Textile,OP,beta_l,0.20,0.30,0,0.03,0.03,1
+II. Electricity,II. Textile,OP,beta_k,0.28,0.18,0,0.04,0.04,1
+II. Electricity,II. Textile,OP,beta_m,0.53,0.53,1,0.05,0.05,1
+II. Electricity,II. Textile,OLS,beta_l,0.19,0.18,0,0.03,0.03,1
+II. Electricity,II. Textile,OLS,beta_k,0.30,0.20,0,0.02,0.02,1
+II. Electricity,II. Textile,OLS,beta_m,0.52,0.62,0,0.06,0.06,1
+II. Electricity,II. Textile,Shares,beta_l,0.20,0.20,1,,,
+II. Electricity,II. Textile,Shares,beta_k,0.26,0.26,1,,,
+II. Electricity,II. Textile,Shares,beta_m,0.51,0.57,0,,,
+III.Machinery,III.Wood,GNR,beta_l,0.22,0.21,0,0.02,0.02,1
+III.Machinery,III.Wood,GNR,beta_k,0.19,0.18,0,0.01,0.01,1
+III.Machinery,III.Wood,GNR,beta_m,0.60,0.63,0,0.04,0.04,1
+III.Machinery,III.Wood,LP,beta_l,0.21,0.30,0,0.01,0.01,1
+III.Machinery,III.Wood,LP,beta_k,0.18,0.15,0,0.02,0.02,1
+III.Machinery,III.Wood,LP,beta_m,0.60,0.60,1,0.03,0.03,1
+III.Machinery,III.Wood,OP,beta_l,0.21,0.31,0,0.02,0.02,1
+III.Machinery,III.Wood,OP,beta_k,0.19,0.16,0,0.01,0.01,1
+III.Machinery,III.Wood,OP,beta_m,0.57,0.57,1,0.04,0.04,1
+III.Machinery,III.Wood,OLS,beta_l,0.22,0.15,0,0.02,0.02,1
+III.Machinery,III.Wood,OLS,beta_k,0.19,0.16,0,0.01,0.01,1
+III.Machinery,III.Wood,OLS,beta_m,0.59,0.69,0,0.05,0.05,1
+III.Machinery,III.Wood,Shares,beta_l,0.20,0.20,1,,,
+III.Machinery,III.Wood,Shares,beta_k,0.22,0.22,1,,,
+III.Machinery,III.Wood,Shares,beta_m,0.60,0.60,1,,,
+IV. Coal,IV. Paper,GNR,beta_l,0.22,0.22,1,0.03,0.03,1
+IV. Coal,IV. Paper,GNR,beta_k,0.28,0.28,1,0.03,0.03,1
+IV. Coal,IV. Paper,GNR,beta_m,0.51,0.51,1,0.06,0.06,1
+IV. Coal,IV. Paper,LP,beta_l,0.22,0.31,0,0.02,0.02,1
+IV. Coal,IV. Paper,LP,beta_k,0.24,0.14,0,0.01,0.01,1
+IV. Coal,IV. Paper,LP,beta_m,0.51,0.51,1,0.04,0.04,1
+IV. Coal,IV. Paper,OP,beta_l,0.22,0.32,0,0.02,0.02,1
+IV. Coal,IV. Paper,OP,beta_k,0.25,0.21,0,0.02,0.02,1
+IV. Coal,IV. Paper,OP,beta_m,0.50,0.49,0,0.03,0.03,1
+IV. Coal,IV. Paper,OLS,beta_l,0.20,0.17,0,0.02,0.02,1
+IV. Coal,IV. Paper,OLS,beta_k,0.25,0.21,0,0.03,0.03,1
+IV. Coal,IV. Paper,OLS,beta_m,0.52,0.62,0,0.06,0.06,1
+IV. Coal,IV. Paper,Shares,beta_l,0.21,0.21,1,,,
+IV. Coal,IV. Paper,Shares,beta_k,0.26,0.26,1,,,
+IV. Coal,IV. Paper,Shares,beta_m,0.51,0.54,0,,,
+V. Nonferrous Metals,V. Machinery,GNR,beta_l,0.31,0.31,1,0.02,0.02,1
+V. Nonferrous Metals,V. Machinery,GNR,beta_k,0.20,0.20,1,0.04,0.04,1
+V. Nonferrous Metals,V. Machinery,GNR,beta_m,0.52,0.52,1,0.03,0.03,1
+V. Nonferrous Metals,V. Machinery,LP,beta_l,0.32,0.38,0,0.02,0.02,1
+V. Nonferrous Metals,V. Machinery,LP,beta_k,0.22,0.15,0,0.01,0.01,1
+V. Nonferrous Metals,V. Machinery,LP,beta_m,0.50,0.50,1,0.04,0.04,1
+V. Nonferrous Metals,V. Machinery,OP,beta_l,0.32,0.35,0,0.03,0.03,1
+V. Nonferrous Metals,V. Machinery,OP,beta_k,0.21,0.17,0,0.02,0.02,1
+V. Nonferrous Metals,V. Machinery,OP,beta_m,0.51,0.51,1,0.03,0.03,1
+V. Nonferrous Metals,V. Machinery,OLS,beta_l,0.35,0.25,0,0.02,0.02,1
+V. Nonferrous Metals,V. Machinery,OLS,beta_k,0.20,0.15,0,0.01,0.01,1
+V. Nonferrous Metals,V. Machinery,OLS,beta_m,0.50,0.60,0,0.06,0.06,1
+V. Nonferrous Metals,V. Machinery,Shares,beta_l,0.31,0.29,0,,,
+V. Nonferrous Metals,V. Machinery,Shares,beta_k,0.22,0.22,1,,,
+V. Nonferrous Metals,V. Machinery,Shares,beta_m,0.52,0.55,0,,,
+VI. Chemicals and Pharma,VI. Metals,GNR,beta_l,0.21,0.21,1,0.01,0.01,1
+VI. Chemicals and Pharma,VI. Metals,GNR,beta_k,0.19,0.19,1,0.02,0.02,1
+VI. Chemicals and Pharma,VI. Metals,GNR,beta_m,0.61,0.61,1,0.04,0.04,1
+VI. Chemicals and Pharma,VI. Metals,LP,beta_l,0.19,0.29,0,0.02,0.02,1
+VI. Chemicals and Pharma,VI. Metals,LP,beta_k,0.20,0.14,0,0.02,0.02,1
+VI. Chemicals and Pharma,VI. Metals,LP,beta_m,0.59,0.59,1,0.04,0.04,1
+VI. Chemicals and Pharma,VI. Metals,OP,beta_l,0.22,0.27,0,0.03,0.03,1
+VI. Chemicals and Pharma,VI. Metals,OP,beta_k,0.20,0.16,0,0.01,0.01,1
+VI. Chemicals and Pharma,VI. Metals,OP,beta_m,0.60,0.55,0,0.06,0.06,1
+VI. Chemicals and Pharma,VI. Metals,OLS,beta_l,0.20,0.18,0,0.03,0.03,1
+VI. Chemicals and Pharma,VI. Metals,OLS,beta_k,0.19,0.15,0,0.02,0.02,1
+VI. Chemicals and Pharma,VI. Metals,OLS,beta_m,0.61,0.67,0,0.04,0.04,1
+VI. Chemicals and Pharma,VI. Metals,Shares,beta_l,0.19,0.19,1,,,
+VI. Chemicals and Pharma,VI. Metals,Shares,beta_k,0.22,0.22,1,,,
+VI. Chemicals and Pharma,VI. Metals,Shares,beta_m,0.58,0.58,1,,,
+VII. Oil,VII. Chemicals,GNR,beta_l,0.21,0.21,1,0.01,0.01,1
+VII. Oil,VII. Chemicals,GNR,beta_k,0.20,0.15,0,0.02,0.02,1
+VII. Oil,VII. Chemicals,GNR,beta_m,0.63,0.63,1,0.05,0.05,1
+VII. Oil,VII. Chemicals,LP,beta_l,0.20,0.30,0,0.04,0.04,1
+VII. Oil,VII. Chemicals,LP,beta_k,0.21,0.14,0,0.02,0.02,1
+VII. Oil,VII. Chemicals,LP,beta_m,0.59,0.59,1,0.05,0.05,1
+VII. Oil,VII. Chemicals,OP,beta_l,0.21,0.28,0,0.03,0.03,1
+VII. Oil,VII. Chemicals,OP,beta_k,0.25,0.15,0,0.02,0.02,1
+VII. Oil,VII. Chemicals,OP,beta_m,0.62,0.60,0,0.06,0.06,1
+VII. Oil,VII. Chemicals,OLS,beta_l,0.22,0.18,0,0.04,0.04,1
+VII. Oil,VII. Chemicals,OLS,beta_k,0.21,0.11,0,0.02,0.02,1
+VII. Oil,VII. Chemicals,OLS,beta_m,0.62,0.72,0,0.04,0.04,1
+VII. Oil,VII. Chemicals,Shares,beta_l,0.20,0.17,0,,,
+VII. Oil,VII. Chemicals,Shares,beta_k,0.21,0.15,0,,,
+VII. Oil,VII. Chemicals,Shares,beta_m,0.683,0.68,0,,,
+VIII. Light Industry,VIII. Construction,GNR,beta_l,0.20,0.20,1,0.03,0.03,1
+VIII. Light Industry,VIII. Construction,GNR,beta_k,0.21,0.31,0,0.04,0.04,1
+VIII. Light Industry,VIII. Construction,GNR,beta_m,0.52,0.52,1,0.05,0.05,1
+VIII. Light Industry,VIII. Construction,LP,beta_l,0.20,0.30,0,0.02,0.02,1
+VIII. Light Industry,VIII. Construction,LP,beta_k,0.20,0.20,1,0.02,0.02,1
+VIII. Light Industry,VIII. Construction,LP,beta_m,0.51,0.51,1,0.05,0.05,1
+VIII. Light Industry,VIII. Construction,OP,beta_l,0.19,0.28,0,0.03,0.03,1
+VIII. Light Industry,VIII. Construction,OP,beta_k,0.17,0.17,1,0.02,0.02,1
+VIII. Light Industry,VIII. Construction,OP,beta_m,0.52,0.52,1,0.04,0.04,1
+VIII. Light Industry,VIII. Construction,OLS,beta_l,0.20,0.17,0,0.02,0.02,1
+VIII. Light Industry,VIII. Construction,OLS,beta_k,0.20,0.20,1,0.01,0.01,1
+VIII. Light Industry,VIII. Construction,OLS,beta_m,0.52,0.65,0,0.06,0.06,1
+VIII. Light Industry,VIII. Construction,Shares,beta_l,0.20,0.20,1,,,
+VIII. Light Industry,VIII. Construction,Shares,beta_k,0.21,0.22,0,,,
+VIII. Light Industry,VIII. Construction,Shares,beta_m,0.51,0.61,0,,,

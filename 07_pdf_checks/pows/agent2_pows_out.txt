@@ -1,0 +1,63 @@
+== Table A.1 panel (a) ==
+sum 18383 printed 18,383
+  NSW: 39.504 vs 39.504
+  VIC: 38.465 vs 38.465
+  WA: 12.805 vs 12.805
+  Other: 3.275 vs 3.275
+  SA: 2.241 vs 2.241
+  TAS: 1.920 vs 1.920
+  QLD: 1.790 vs 1.790
+== Table 1 panel (a) vs A.1 panel (b) ==
+  Age: N 7031+11238=18269 vs T1 18269 (diff 0); wmean 29.437 vs 29.437; pooled SD 6.061 vs 6.061
+  Unmarried: N 6957+11278=18235 vs T1 18261 (diff 26); wmean 0.612 vs 0.612; pooled SD 0.488 vs 0.487
+     -> the 26 extra obs would need mean 0.685
+  Captured: N 7000+11057=18057 vs T1 18083 (diff 26); wmean 0.998 vs 0.998; pooled SD 0.042 vs 0.042
+     -> the 26 extra obs would need mean 0.998
+  EmpAgri: N 7071+11313=18384 vs T1 18411 (diff 27); wmean 0.474 vs 0.474; pooled SD 0.499 vs 0.499
+     -> the 27 extra obs would need mean 0.473
+  Weight: N 6821+10676=17497 vs T1 17522 (diff 25); wmean 64.795 vs 64.799; pooled SD 7.231 vs 7.236
+     -> the 25 extra obs would need mean 67.440
+  Height: N 6957+10714=17671 vs T1 17697 (diff 26); wmean 167.389 vs 167.386; pooled SD 7.496 vs 7.497
+     -> the 26 extra obs would need mean 165.351
+Binary SDs:
+  Unm T1: printed 0.487, binary range (0.48719272163568544, 0.48742256849887167)
+  Capt T1: printed 0.042, binary range (0.038701845317661576, 0.04993884173060567)
+  Emp T1: printed 0.499, binary range (0.4993108164573318, 0.4993628883445777)
+  Unm VIC: printed 0.490, binary range (0.4894, 0.4896)
+  Unm oth: printed 0.486, binary range (0.4858, 0.486)
+  Capt VIC: printed 0.040, binary range (0.0387, 0.0499)
+  Capt oth: printed 0.044, binary range (0.0387, 0.0499)
+  Emp VIC: printed 0.500, binary range (0.4998, 0.4999)
+  Emp oth: printed 0.497, binary range (0.4974, 0.4975)
+Other-states N for Employed in Agriculture 11,313 vs panel (a) other-states count 11312
+== Table 1 panel (b) ==
+  At least one tractor: printed SD 0.391; if 0/1 parish indicator SD would be (0.4489, 0.4494); [0,1]-bounded max 0.4494
+  Two or more: printed SD 0.442; if 0/1 parish indicator SD would be (0.4971, 0.4972); [0,1]-bounded max 0.4972
+  maize acres: nonneg max-SD m*sqrt(n)=686.22 >= 68.178; implied minimum of the max obs = 294.2
+  potato acres: nonneg max-SD m*sqrt(n)=1234.88 >= 161.989; implied minimum of the max obs = 900.6
+  grape acres: nonneg max-SD m*sqrt(n)=1052.07 >= 605.922; implied minimum of the max obs = 14320.6
+  beet acres: nonneg max-SD m*sqrt(n)=52.42 >= 20.195; implied minimum of the max obs = 320.0
+  maize %: nonneg max-SD m*sqrt(n)=3.77 >= 0.323; implied minimum of the max obs = 1.2
+  potato %: nonneg max-SD m*sqrt(n)=8.77 >= 0.995; implied minimum of the max obs = 4.8
+  grapes %: nonneg max-SD m*sqrt(n)=3.07 >= 1.367; implied minimum of the max obs = 25.0
+  beet %: nonneg max-SD m*sqrt(n)=0.16 >= 0.066; implied minimum of the max obs = 1.1
+  tractors/100ha: nonneg max-SD m*sqrt(n)=4.63 >= 0.515; implied minimum of the max obs = 2.5
+  workers/100ha: nonneg max-SD m*sqrt(n)=37.18 >= 3.717; implied minimum of the max obs = 16.1
+  wheat% vs acres ratio of means: 6.87 vs 5.825; maize 0.071 potato 0.128 grapes 0.109 beet 0.0054
+  text: beet 0.008% of area pre-war; Table 1 beet % all-years mean 0.004
+  277 parishes with >=1 POW /1680 = 0.165 /1360 = 0.204 (text: 19% of all parishes)
+== sample sizes: 1,680 parishes x 5 = 8,400 (App. C); Table 3 N 6,800 = 1,360 x 5; Table 2a 2,720 = 1,360 x 2; Table 2b 1,360 ==
+== Table 1 overall means vs Table 3 'Mean D.V.' (est. sample, 1,360 parishes) ==
+  All grains: Table1 mean 1125.312 over 8,400 obs -> est.-sample all-year mean <= 1390.1 (if excluded 320 parishes were all zero); control mean 1947.631, 1939 mean 1626.271
+  All grains/worker: Table1 mean 30.889 over 8,400 obs -> est.-sample all-year mean <= 38.2 (if excluded 320 parishes were all zero); control mean 57.069, 1939 mean 54.729
+  Total prod: Table1 mean 1357.081 over 8,400 obs -> est.-sample all-year mean <= 1676.4 (if excluded 320 parishes were all zero); control mean 2001.541, 1939 mean 1938.436
+  Total prod/worker: Table1 mean 34.395 over 8,400 obs -> est.-sample all-year mean <= 42.5 (if excluded 320 parishes were all zero); control mean 58.593, 1939 mean 61.374
+Control post-period mean implied (all grains):  1585.3
+== text vs Table 3 ==
+  prod/worker static: 11.631/57.069 = 20.4% (text ~20%)
+  total prod 1944: 546.171/2001.541 = 27.3% (text ~27%)
+  total prod/worker 1944: 23.125/58.593 = 39.5% (text ~40%)
+  total prod/worker 1950: 10.357/58.593 = 17.7% (text ~18%)
+  grains/worker 1950: 11.605/57.069 = 20.3% (text ?)
+text 18,432/25,727 = 71.6 % (text 71%)
+A.5 col2 1.883/(1.128) t= 1.67 unstarred; SEs clustered at ~45 POW camps (t_44 p~0.10)

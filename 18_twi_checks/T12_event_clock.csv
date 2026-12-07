@@ -1,0 +1,9 @@
+,0
+first_year_constant,True
+trained_before_application,0
+untrained,5519
+untrained_imputed_equals_first_trained_in_cell,4639
+untrained_in_cells_without_trained,560
+untrained_imputed_minus_first_trained_dist,"{0.0: 4639, nan: 560, -1.0: 295, 1.0: 13, -2.0: 12}"
+treat_post_matches,True
+untrained_only_cells_first_year_minus_app_year,"{0: 556, 1: 4}"

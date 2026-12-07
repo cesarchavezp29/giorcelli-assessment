@@ -1,0 +1,15 @@
+\documentclass[10pt]{article}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage[margin=0.8in,landscape]{geometry}
+\usepackage{booktabs,longtable,array}
+\usepackage[hidelinks]{hyperref}
+\title{Findings ledger\\[4pt]\large An honest assessment of Giorcelli's work}
+\author{Carlos Chavez}
+\date{December 2026}
+\begin{document}
+\maketitle
+\noindent One row per finding. Category 1 is arithmetically impossible as printed, 2 contradicted by an independent primary source, 3 unverifiable or of unresolved provenance, 4 sensitive to specification or anomalous without being impossible, 5 presentation or typographical, and a null result is a check that passed. The file \texttt{findings\_ledger.csv} is the authoritative version and also holds the calculation behind each entry.
+
+\input{tables/ledger.tex}
+\end{document}

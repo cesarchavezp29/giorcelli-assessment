@@ -1,0 +1,25 @@
+city,state,adoption_year,first_year_after_end,treated_years,paper_premieres_1781_1820,corago_premieres_1781_1820
+Ancona,papal_state,,,0,3,5
+Bergamo,lombardy,1801.0,1814.0,13,52,7
+Bologna,papal_state,1801.0,1814.0,13,13,33
+Brescia,lombardy,1801.0,1814.0,13,8,9
+Ferrara,papal_state,1801.0,1814.0,13,6,6
+Firenze,gd_tuscany,1811.0,1814.0,3,41,230
+Genova,sardinia,1811.0,1814.0,3,12,43
+Livorno,gd_tuscany,1811.0,1814.0,3,7,33
+Mantova,lombardy,1801.0,1814.0,13,4,12
+Messina,two_sicilies,,,0,1,8
+Milano,lombardy,1801.0,1814.0,13,60,204
+Modena,d_modena,1801.0,1814.0,13,26,12
+Napoli,two_sicilies,1812.0,,9,127,459
+Padova,venetia,1807.0,1814.0,7,35,42
+Palermo,two_sicilies,,,0,3,44
+Parma,d_parma,1811.0,1814.0,3,40,38
+Piacenza,d_parma,1811.0,1814.0,3,1,8
+Reggio Emilia,d_modena,1801.0,1814.0,13,14,1
+Roma,papal_state,,,0,69,274
+Rovigo,venetia,1801.0,1814.0,13,3,2
+Torino,sardinia,1802.0,1814.0,12,49,74
+Venezia,venetia,1807.0,1814.0,7,73,425
+Verona,venetia,1807.0,1814.0,7,6,12
+Vicenza,venetia,1807.0,1814.0,7,4,12

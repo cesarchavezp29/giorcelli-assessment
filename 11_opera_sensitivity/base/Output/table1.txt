@@ -1,0 +1,8 @@
+Table 1: New Operas Per State and Year, 1781-1820
+
+	All Years			Pre (1781-1800)			Post (1801-1820)		
+	Copyright	No Copyright	Diff	Copyright	No Copyright	Diff	Copyright	No Copyright	Diff
+New Operas	3.063	1.717	1.346	1.575	1.350	0.225	4.550	2.083	2.467
+Annals (Loewenberg)	0.362	0.121	0.242	0.125	0.083	0.042	0.600	0.158	0.442
+Met Opera	0.362	0.108	0.254	0.100	0.067	0.033	0.625	0.150	0.475
+Amazon	0.225	0.087	0.138	0.025	0.025	0.000	0.425	0.150	0.275

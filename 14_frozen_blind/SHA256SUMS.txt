@@ -1,0 +1,4 @@
+b886744c2dc78d04cce860c7e970b5c9398c05c8a84f045dbcdeba1e47c039f6 *REPORT.md
+23b86ff62c68a9b975dbaf1194afaa79b4364a999d9a0748c430be8b01e0f797 *findings_ledger.csv
+32e68159efe0d52ce45f4d73f2be6efa373f60fa4c19152358ded0f48119a0a7 *summary_table.csv
+frozen 2026-12-06T03:32:04Z before reading the AER 2019 retraction notice or any published comment

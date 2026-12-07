@@ -1,0 +1,11 @@
+outcome,check,b,se,rank
+operas,baseline HC1,2.242,0.403,
+operas,state-clustered (8 clusters),2.242,0.993,
+operas,drop lombardy,1.117,0.626,
+operas,drop venetia,3.367,0.374,
+operas,placebo: rank of true pair among 28 assignments (1 = largest),2.242,,2.0
+corago,baseline HC1,2.825,0.973,
+corago,state-clustered (8 clusters),2.825,3.119,
+corago,drop lombardy,-0.725,1.459,
+corago,drop venetia,6.375,0.719,
+corago,placebo: rank of true pair among 28 assignments (1 = largest),2.825,,6.0

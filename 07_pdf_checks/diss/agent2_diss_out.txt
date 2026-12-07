@@ -1,0 +1,9 @@
+Eligible firms | 6,065 | 6,065 (Table 1 title, Table 5 identity) | match
+Panel window | 5 years before to 15 after | 5 years before to 15 after (Table 3 notes; 21 obs/firm) | match
+Treated provinces | five provinces, one per region | five pilot regions (Table A.18) | match
+Mgmt TFPR, year 1 | 11 percent | 15.0 percent (Table 3 col 9, b=0.140; exp-1=15.0); col 11 unbalanced b=0.109 (11.5%); Lee bound 0.099 | MISMATCH vs headline
+Mgmt TFPR, year 15 | 37 percent | 49.3 percent (col 9 b=0.401); col 11 b=0.373 (x100=37.3, exp-1=45.2); Lee bound 0.281 (32.4) | MISMATCH vs headline
+Tech TFPR, 10 years | 11 percent | 11.5 percent (col 9 b=0.109) | consistent
+Complementarity, 15 years | additional 14.5 percent | 12.1 percent (0.622-0.401-0.107=0.114 -> 12.1); col 11: 0.668-0.373-0.120=0.175 | MISMATCH
+Adoption of US practices | >90 percent within three years, still 15 years later | 95 and 97 percent within three years (AER p.148 text; Table A.23) | consistent
+logged

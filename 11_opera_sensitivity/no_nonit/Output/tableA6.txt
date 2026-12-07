@@ -1,0 +1,16 @@
+	(1)	(2)	(3)	(4)	(5)	(6)	(7)	(8)
+VARIABLES	OLS No Venice	Poisson No Venice	OLS No Milan	Poisson No Milan	OLS No Both	Poisson No Both	OLS No Venetia	Poisson No Venetia
+								
+copyright_post1801	2.068***	2.008***	1.038***	0.654**	0.915***	1.519***	3.300***	2.029***
+	(0.313)	(0.235)	(0.362)	(0.311)	(0.246)	(0.284)	(0.376)	(0.217)
+								
+Observations	320	320	320	320	320	320	280	280
+R-squared	0.802		0.768		0.776		0.826	
+State FE	YES	YES	YES	YES	YES	YES	YES	YES
+Year FE	YES	YES	YES	YES	YES	YES	YES	YES
+Linear Pre-Trend	NO	NO	NO	NO	NO	NO	NO	NO
+State-Specific Pre-Trend	NO	NO	NO	NO	NO	NO	NO	NO
+Poisson	NO	YES	NO	YES	NO	YES	NO	YES
+Pre-Period Mean	1.106	1.106	1.275	1.275	1.063	1.063	1.214	1.214
+Robust standard errors in parentheses								
+*** p<0.01, ** p<0.05, * p<0.1								

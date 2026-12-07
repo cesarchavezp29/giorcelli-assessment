@@ -1,0 +1,38 @@
+N sum: 46473 (note: 46,473)
+Male               diff=+0.241 printed=.241 ok=True  iid binary t=35.35 p=0.0000 stars printed '***'  GRIM(n=869)=True
+Academic           diff=-0.089 printed=-.089 ok=True  iid binary t=5.57 p=0.0000 stars printed '***'  GRIM(n=869)=True
+Industrial         diff=+0.290 printed=.290 ok=True  iid binary t=17.66 p=0.0000 stars printed '***'  GRIM(n=869)=True
+Home schooled      diff=-0.059 printed=-.059 ok=True  iid binary t=8.40 p=0.0000 stars printed '***'  GRIM(n=869)=True
+Nonrepeater        diff=+0.029 printed=.028 ok=True  iid binary t=4.24 p=0.0000 stars printed '***'  GRIM(n=869)=True
+Enrolled           diff=+0.085 printed=.084 ok=True  iid binary t=5.21 p=0.0000 stars printed '***'  GRIM(n=869)=False
+Enrolled STEM      diff=+0.298 printed=.299 ok=True  iid binary t=17.47 p=0.0000 stars printed '***'  GRIM(n=869)=True
+Univ degree        diff=+0.136 printed=.136 ok=True  iid binary t=7.96 p=0.0000 stars printed '***'  GRIM(n=869)=True
+Univ STEM degree   diff=+0.267 printed=.267 ok=True  iid binary t=16.05 p=0.0000 stars printed '***'  GRIM(n=869)=True
+Private employees  diff=+0.051 printed=.051 ok=True  iid binary t=6.05 p=0.0000 stars printed '***'  GRIM(n=869)=True
+Researchers        diff=+0.011 printed=.011 ok=True  iid binary t=2.03 p=0.0427 stars printed '**'  GRIM(n=869)=True
+Manufacturing(a)   diff=+0.317 printed=.317 ok=True  iid binary t=24.93 p=0.0000 stars printed '***'  inventor-n range consistent with stars: 50-869
+R&D(a)             diff=+0.014 printed=.014 ok=True  iid binary t=2.74 p=0.0061 stars printed '**'  inventor-n range consistent with stars: 443-766
+Managers(a)        diff=+0.264 printed=.264 ok=True  iid binary t=15.54 p=0.0000 stars printed '***'  inventor-n range consistent with stars: 50-869
+HSWC(a)            diff=+0.055 printed=.055 ok=True  iid binary t=3.96 p=0.0001 stars printed '***'  inventor-n range consistent with stars: 366-869
+HS exit score      diff=+0.261 printed=.261 ok=True
+Score HS peers     diff=+0.009 printed=.009 ok=True
+GRIM number of patents 4.010, n=869: True ; fields 1.478: True
+Birth year: SE needed for p>0.01 (two-sided): 0.33193570929419985 -> SD of birth year among inventors needed if noninventor term negligible: 9.785068360820748
+Birth year: SE needed for p<0.05: 0.4362244897959184 -> SD 12.859377083572493
+With SD=4.6 (uniform 16 cohorts) iid t = 5.479212844304802
+T2 B col8 Ind x 1960     t=1.76 p=0.078 printed stars '*'
+T2 B col7 LT             t=1.27 p=0.203 printed stars ''
+T2 A col4 1960           t=0.99 p=0.325 printed stars ''
+A18 A col4 1959          t=1.65 p=0.099 printed stars '*'
+A18 A col2 1959          t=1.38 p=0.166 printed stars ''
+A18 B col1 LT            t=3.00 p=0.003 printed stars '**'
+A18 B col7 LT            t=1.00 p=0.317 printed stars '*'
+A15 mother public emp    t=1.44 p=0.150 printed stars ''
+A15 mother blue collar   t=1.36 p=0.174 printed stars ''
+A15 father HS            t=1.48 p=0.139 printed stars ''
+A3 ind other peers       t=1.42 p=0.155 printed stars ''
+A3 ind top home          t=1.42 p=0.157 printed stars ''
+A18 B col1 t range under rounding: 1.6666666666666667 7.0 -> stars from none to *** possible
+A3 col3/col6 = pre - post all ok: True
+A3 implied p-values: [np.float64(0.495), np.float64(0.247), np.float64(0.157), np.float64(0.58), np.float64(0.553), np.float64(0.155), np.float64(0.559), np.float64(0.326), np.float64(0.73), np.float64(0.683), np.float64(0.897), np.float64(0.844), np.float64(0.683), np.float64(0.303), np.float64(0.681), np.float64(0.764)]  min 0.155  KS 0.599
+A15 implied p-values (excl. 0/0 cell): [np.float64(0.783), np.float64(0.267), np.float64(0.139), np.float64(0.691), np.float64(0.806), np.float64(0.731), np.float64(0.547), np.float64(0.723), np.float64(0.174), np.float64(0.963), np.float64(0.819), np.float64(0.695), np.float64(0.15), np.float64(0.201), np.float64(0.218), np.float64(0.332), np.float64(0.154)]  min 0.139  KS 0.707

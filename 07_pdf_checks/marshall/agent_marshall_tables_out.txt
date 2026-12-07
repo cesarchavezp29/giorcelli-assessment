@@ -1,0 +1,51 @@
+T1 firms <=10 + >10: before 703 vs 704 ; after 789 vs 863 (gap 74 )
+T1 text shares: 44308/57722 = 0.7676102699144174 ; 38212/74332 = 0.514072001291503 ; 82520/1045 provinces = 78.96650717703349
+T2A c1           t=5.75 p_norm=0.0000 p_t(df=77)=0.0000 printed '***'
+T2A c3           t=5.00 p_norm=0.0000 p_t(df=77)=0.0000 printed '***'
+T2A c4           t=5.81 p_norm=0.0000 p_t(df=77)=0.0000 printed '***'
+T2A c5           t=1.62 p_norm=0.1049 p_t(df=77)=0.1090 printed ''
+T2A c6           t=2.09 p_norm=0.0366 p_t(df=77)=0.0399 printed '**'
+T2A c7           t=0.37 p_norm=0.7101 p_t(df=77)=0.7111 printed ''
+T2B c1           t=6.79 p_norm=0.0000 p_t(df=77)=0.0000 printed '***'
+T2B c3           t=2.00 p_norm=0.0455 p_t(df=77)=0.0490 printed '**'
+T2B c4           t=5.11 p_norm=0.0000 p_t(df=77)=0.0000 printed '***'
+T2B c5           t=2.29 p_norm=0.0218 p_t(df=77)=0.0245 printed '**'
+T2B c6           t=0.40 p_norm=0.6916 p_t(df=77)=0.6927 printed ''
+T2B c7           t=1.58 p_norm=0.1148 p_t(df=77)=0.1189 printed ''
+T4 popdens c1    t=1.99 p_norm=0.0468 p_t(df=77)=0.0504 printed '*'
+T4 blue c1       t=2.00 p_norm=0.0455 p_t(df=77)=0.0490 printed '*'
+T4 gothic c2     t=1.97 p_norm=0.0490 p_t(df=77)=0.0526 printed '*'
+T4 tractors c2   t=2.30 p_norm=0.0214 p_t(df=77)=0.0242 printed '**'
+T4 mountains c1  t=1.94 p_norm=0.0527 p_t(df=77)=0.0564 printed '*'
+T2 text: 5232.004*1681 = 8794998.724  share of mean 0.20877004573120975 ; 10108.637*1681 = 16992618.797000002  share 0.2157908252973375
+T3 N sum: 81
+T3 transport   weighted=0.5268 (+-0.005) printed=0.52 ok=True
+T3 hygiene     weighted=0.1551 (+-0.005) printed=0.15 ok=True
+T3 buildings   weighted=0.3206 (+-0.005) printed=0.32 ok=True
+T3 new 48-52   weighted=0.4844 (+-0.005) printed=0.48 ok=True
+T3 new 48      weighted=0.4328 (+-0.005) printed=0.43 ok=True
+T3 new 49      weighted=0.4088 (+-0.005) printed=0.41 ok=True
+T3 new 50      weighted=0.5169 (+-0.005) printed=0.52 ok=True
+T3 new 51      weighted=0.4700 (+-0.005) printed=0.47 ok=True
+T3 new 52      weighted=0.6106 (+-0.005) printed=0.61 ok=True
+T3 newT 48-52  weighted=0.4686 (+-0.005) printed=0.47 ok=True
+T3 newT 48     weighted=0.4172 (+-0.005) printed=0.42 ok=True
+T3 newT 49     weighted=0.3953 (+-0.005) printed=0.39 ok=True
+T3 newT 50     weighted=0.5011 (+-0.005) printed=0.5 ok=True
+T3 newT 51     weighted=0.4575 (+-0.005) printed=0.46 ok=True
+T3 newT 52     weighted=0.5925 (+-0.005) printed=0.59 ok=True
+T3 quintile 1 shares sum: 0.99
+T3 quintile 2 shares sum: 1.0
+T3 quintile 3 shares sum: 1.0
+T3 quintile 4 shares sum: 1.01
+T3 quintile 5 shares sum: 1.01
+T3 text: 96% = 0.9625
+A2 GRIM projects 48-52  mean 77.04: n=79 True  n=81 True
+A2 GRIM projects 1948   mean 5.716: n=79 False  n=81 True
+A2 GRIM projects 1949   mean 21.79: n=79 False  n=81 True
+A2 GRIM projects 1950   mean 23.04: n=79 True  n=81 True
+A2 GRIM transp 48-52    mean 37.80: n=79 True  n=81 True
+A2 GRIM transp 1948     mean 3.778: n=79 False  n=81 True
+A2 GRIM transp 1949     mean 9.654: n=79 False  n=81 True
+A2 GRIM transp 1950     mean 11.80: n=79 True  n=81 True
+A3 text check: grants-for-transport coef col2 -1570.916 m per $M; 22 km implies sigma = 14.00456803546466 $M; text says $15M -> 15*1570.916 = 23563.739999999998 m; SD dep var 22,095 m

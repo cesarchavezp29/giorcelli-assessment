@@ -1,0 +1,71 @@
+== Table 1 (p.12): SD vs bounds from mean/min/max/N ==
+  Panel A Approval year: SD 1.48; feasible [0.328, 2.265] -> OK
+  Panel A Start year: SD 1.11; feasible [0.303, 2.494] -> OK
+  Panel A Expected length: SD 1.39; feasible [0.364, 2.990] -> OK
+  Panel A Exp. delivery year: SD 3.06; feasible [0.547, 4.473] -> OK
+  Panel A Exp. arrival experts: SD 2.77; feasible [0.484, 3.997] -> OK
+  Panel A Planned investment: SD 224.14; feasible [230.306, 1156.158] -> SD TOO SMALL
+  Panel A Actual investment: SD 215.89; feasible [229.662, 1105.997] -> SD TOO SMALL
+  Panel A Exp. equipment value: SD 49.76; feasible [93.980, 478.872] -> SD TOO SMALL
+  Panel A Number of workers: SD 14.1; feasible [2.876, 20.929] -> OK
+  Panel A Number of plants: SD 1.57; feasible [1.269, 9.472] -> OK
+  Panel B Approval year: SD 1.56; feasible [0.859, 2.421] -> OK
+  Panel B Start year: SD 0.69; feasible [0.868, 2.391] -> SD TOO SMALL
+  Panel B Expected length: SD 0.72; feasible [0.715, 1.845] -> OK
+  Panel B Exp. delivery year: SD 2.96; feasible [1.520, 4.440] -> OK
+  Panel B Exp. arrival experts: SD 2.85; feasible [1.309, 4.071] -> OK
+  Panel B Planned investment: SD 361.29; feasible [594.607, 1231.554] -> SD TOO SMALL
+  Panel B Actual investment: SD 343.76; feasible [591.483, 1204.409] -> SD TOO SMALL
+  Panel B Exp. equipment value: SD 36.78; feasible [218.466, 579.087] -> SD TOO SMALL
+  Panel B Number of workers: SD 11.38; feasible [6.542, 19.693] -> OK
+  Panel B Number of plants: SD 1.33; feasible [2.628, 8.116] -> SD TOO SMALL
+== GRIM (integer years / counts, unweighted) ==
+  Panel A Approval year mean 1953.42 N 139: GRIM pass
+  Panel A Start year mean 1955.22 N 139: GRIM pass
+  Panel A Expected length mean 5.64 N 139: GRIM pass
+  Panel A Number of plants mean 8.69 N 139: GRIM pass
+  Panel B Approval year mean 1953.67 N 20: GRIM FAIL
+  Panel B Start year mean 1955.41 N 20: GRIM FAIL
+  Panel B Expected length mean 6.12 N 20: GRIM FAIL
+  Panel B Number of plants mean 15.20 N 20: GRIM pass
+  20 x 15.20 = 304.0 plants (text: 304 plants)
+== Panel B (20 steel clusters) is a subset of Panel A (139): between-group variance alone ==
+  Exp. equipment value: Panel A SD >= 81.12 from steel subset alone (printed 49.76) IMPOSSIBLE
+  Number of plants: Panel A SD >= 2.53 from steel subset alone (printed 1.57) IMPOSSIBLE
+  Planned investment: Panel A SD >= 148.30 from steel subset alone (printed 224.14) ok
+  Actual investment: Panel A SD >= 144.03 from steel subset alone (printed 215.89) ok
+  Approval year: Panel A SD >= 0.59 from steel subset alone (printed 1.48) ok
+  Start year: Panel A SD >= 0.27 from steel subset alone (printed 1.11) ok
+  Expected length: Panel A SD >= 0.32 from steel subset alone (printed 1.39) ok
+  Number of workers: Panel A SD >= 4.95 from steel subset alone (printed 14.1) ok
+Impossible Table 1 cells: [('A', 'Planned investment', '224.14', 230.306), ('A', 'Actual investment', '215.89', 229.662), ('A', 'Exp. equipment value', '49.76', 93.98), ('B', 'Start year', '0.69', 0.868), ('B', 'Planned investment', '361.29', 594.607), ('B', 'Actual investment', '343.76', 591.483), ('B', 'Exp. equipment value', '36.78', 218.466), ('B', 'Number of plants', '1.33', 2.628)]
+
+== Table 2 (p.19) balance: Welch t-test p-values (unclustered) vs printed ==
+  Exp. equipment value: 1-2 t=-0.05 p=0.959 (printed 0.506); 2-3 t=-0.10 p=0.920 (printed 0.496); joint p~0.987 (printed 0.572)
+  Exp. arrival capital: 1-2 t=-0.25 p=0.800 (printed 0.731); 2-3 t=+0.76 p=0.449 (printed 0.61); joint p~0.738 (printed 0.581)
+  Exp. arrival experts: 1-2 t=-0.53 p=0.594 (printed 0.689); 2-3 t=+1.46 p=0.145 (printed 0.572); joint p~0.350 (printed 0.532)
+  Share existing plants: 1-2 t=-0.60 p=0.550 (printed 0.646); 2-3 t=-1.65 p=0.098 (printed 0.661); joint p~0.062 (printed 0.615)
+  Dist coal: 1-2 t=-0.72 p=0.474 (printed 0.663); 2-3 t=+0.56 p=0.576 (printed 0.56); joint p~0.780 (printed 0.549)
+  Dist coke: 1-2 t=-0.17 p=0.867 (printed 0.504); 2-3 t=+0.94 p=0.345 (printed 0.556); joint p~0.577 (printed 0.499)
+  Output: 1-2 t=-0.79 p=0.432 (printed 0.689); 2-3 t=+0.47 p=0.638 (printed 0.623); joint p~0.770 (printed 0.655)
+  log TFPQ: 1-2 t=-1.06 p=0.290 (printed 0.578); 2-3 t=+0.48 p=0.630 (printed 0.651); joint p~0.451 (printed 0.678)
+  Crude steel: 1-2 t=+0.33 p=0.744 (printed 0.569); 2-3 t=-0.90 p=0.366 (printed 0.486); joint p~0.650 (printed 0.642)
+  Pig iron: 1-2 t=-2.20 p=0.027 (printed 0.254); 2-3 t=+0.80 p=0.425 (printed 0.761); joint p~0.076 (printed 0.555)
+  Capital stock: 1-2 t=-0.23 p=0.822 (printed 0.608); 2-3 t=-0.20 p=0.838 (printed 0.624); joint p~0.904 (printed 0.516)
+  Employees: 1-2 t=-0.86 p=0.392 (printed 0.453); 2-3 t=+1.48 p=0.139 (printed 0.532); joint p~0.416 (printed 0.492)
+  Engineers: 1-2 t=+3.02 p=0.003 (printed 0.801); 2-3 t=-1.43 p=0.154 (printed 0.853); joint p~0.014 (printed 0.827)
+  HS technicians: 1-2 t=-1.49 p=0.137 (printed 0.497); 2-3 t=+1.03 p=0.305 (printed 0.563); joint p~0.322 (printed 0.647)
+  Unskilled: 1-2 t=-0.30 p=0.762 (printed 0.578); 2-3 t=+0.17 p=0.863 (printed 0.489); joint p~0.956 (printed 0.542)
+  printed p-values: n=45, min 0.254, max 0.853, below 0.25: 0; KS D=0.442, p~4.79e-08 (ignores strong dependence across the 45 tests)
+  P(all 45 > 0.25) under independent uniform = 2.4e-06; for 15 joint tests only: 0.013
+  Employees = engineers + HS technicians + unskilled? KH: 0.38+0.51+2.60 = 3.49 vs 3.49; Capital:  3.57 vs 3.60; No transfer: 3.51 vs 3.44
+  Share existing plants: if plant-level 0/1, SD would be [0.271, 0.286, 0.325] vs printed 0.12, 0.11, 0.15
+
+== Table 3 (p.26) ==
+  Pig iron Physical capital*Year5 -0.106*** (0.047): t= 2.26 p_norm= 0.0241
+  exp(0.055)-1 = 5.7%
+  exp(0.209)-1 = 23.2%
+  exp(-0.048)-1 = -4.7%
+  exp(-0.189)-1 = -17.2%
+  exp(-0.075)-1 = -7.2%
+  exp(-0.178)-1 = -16.3%

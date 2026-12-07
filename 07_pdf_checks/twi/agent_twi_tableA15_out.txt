@@ -1,0 +1,41 @@
+Plants             SDub=1.4964    ok=True  SDlb=0.0198    ok=True  col5 recomputed=-3.47 printed=-3.47 ok=True
+Employees          SDub=352.5145  ok=True  SDlb=4.6416    ok=True  col5 recomputed=-420.06 printed=-420.06 ok=True
+Foundation year    SDub=7.0003    ok=True  SDlb=0.0922    ok=True  col5 recomputed=-8.00 printed=-8.01 ok=True
+Agriculture        SDub=0.1838    ok=True  SDlb=0.009     ok=True  col5 recomputed=0.00 printed=0.01 ok=True  binSD[0.156,0.184] printed 0.17
+Manufacturing      SDub=0.3521    ok=True  SDlb=0.0081    ok=True  col5 recomputed=0.00 printed=-0.01 ok=True  binSD[0.342,0.352] printed 0.35
+Transportation     SDub=0.2932    ok=True  SDlb=0.0085    ok=True  col5 recomputed=0.00 printed=0.01 ok=True  binSD[0.279,0.293] printed 0.29
+Services           SDub=0.1561    ok=True  SDlb=0.0091    ok=True  col5 recomputed=0.00 printed=0.01 ok=True  binSD[0.122,0.156] printed 0.15
+Sales              SDub=0.055     ok=True  SDlb=0.0006    ok=True  col5 recomputed=-101.78 printed=-101.78 ok=True
+Current assets     SDub=0.5448    ok=True  SDlb=0.007     ok=True  col5 recomputed=-17.22 printed=-17.22 ok=True
+Total assets       SDub=0.7246    ok=True  SDlb=0.0094    ok=True  col5 recomputed=-60.81 printed=-60.81 ok=True
+TFP                SDub=0.7221    ok=True  SDlb=0.0095    ok=True  col5 recomputed=0.22 printed=0.22 ok=True
+ROA                SDub=0.025     ok=True  SDlb=0.0002    ok=True  col5 recomputed=0.04 printed=0.04 ok=True
+Inventory          SDub=0.2846    ok=True  SDlb=0.0036    ok=True  col5 recomputed=-14.83 printed=-14.83 ok=True
+Injuries           SDub=0.5771    ok=True  SDlb=0.0079    ok=True  col5 recomputed=-9.52 printed=-9.52 ok=True
+Repairs            SDub=0.455     ok=True  SDlb=0.0059    ok=True  col5 recomputed=-14.02 printed=-14.02 ok=True
+Bonus              SDub=1.3551    ok=True  SDlb=0.0177    ok=True  col5 recomputed=-6.02 printed=-6.02 ok=True
+Share AA           SDub=0.02      ok=True  SDlb=0.0001    ok=True  col5 recomputed=-0.01 printed=-0.01 ok=True
+Share women        SDub=0.015     ok=True  SDlb=0.0001    ok=True  col5 recomputed=-0.01 printed=-0.01 ok=True
+Years educ         SDub=4.0002    ok=True  SDlb=0.0527    ok=True  col5 recomputed=-1.51 printed=-1.51 ok=True
+Age workforce      SDub=19.0008   ok=True  SDlb=0.2502    ok=True  col5 recomputed=-5.96 printed=-5.96 ok=True
+Share drafted      SDub=0.1766    ok=True  SDlb=0.0023    ok=True  col5 recomputed=-0.03 printed=-0.03 ok=True
+Switched 2-digit   SDub=0.4988    ok=True  SDlb=0.0066    ok=True  col5 recomputed=-0.03 printed=-0.02 ok=True  binSD[0.498,0.499] printed 0.50
+Switched 1-digit   SDub=0.4785    ok=True  SDlb=0.0069    ok=True  col5 recomputed=-0.02 printed=-0.02 ok=True  binSD[0.475,0.479] printed 0.48
+No. contracts      SDub=15.189    ok=True  SDlb=1.1277    ok=True  col5 recomputed=1.22 printed=1.22 ok=True
+Value contracts    SDub=841.3561  ok=True  SDlb=360.8381  ok=False  col5 recomputed=-6.85 printed=-6.85 ok=True
+Sector col5 diffs sum (must be 0 up to rounding +-0.02 for four half-units): 0.02
+--- TWI Table 1 SD lower bounds (N=11575) ---
+Employees {'sd_lower_bound': 95.3412, 'sd_printed_max': 378.53499999999997, 'possible': True}
+Sales {'sd_lower_bound': 21.5456, 'sd_printed_max': 77.125, 'possible': True}
+Current assets {'sd_lower_bound': 1.421, 'sd_printed_max': 8.025, 'possible': True}
+Total assets {'sd_lower_bound': 7.7846, 'sd_printed_max': 25.794999999999998, 'possible': True}
+Inventory {'sd_lower_bound': 1.5426, 'sd_printed_max': 6.245, 'possible': True}
+Injuries {'sd_lower_bound': 1.2049, 'sd_printed_max': 5.095, 'possible': True}
+Repairs {'sd_lower_bound': 1.9646, 'sd_printed_max': 7.265, 'possible': True}
+Bonus {'sd_lower_bound': 1.0255, 'sd_printed_max': 3.975, 'possible': True}
+No. contracts {'sd_lower_bound': 1.4066, 'sd_printed_max': 2.6149999999999998, 'possible': True}
+Value contracts {'sd_lower_bound': 252.1041, 'sd_printed_max': 293.015, 'possible': True}
+Plants {'sd_lower_bound': 0.079, 'sd_printed_max': 1.9049999999999998, 'possible': True}
+Foundation {'sd_lower_bound': 0.1794, 'sd_printed_max': 3.735, 'possible': True}
+Age {'sd_lower_bound': 0.1165, 'sd_printed_max': 3.5349999999999997, 'possible': True}
+Educ {'sd_lower_bound': 0.046, 'sd_printed_max': 1.365, 'possible': True}

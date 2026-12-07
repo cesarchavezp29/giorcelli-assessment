@@ -1,0 +1,555 @@
+city,region,y1300,y1400,y1500,y1600,y1700,y1800,y1861
+Acqui,1,0,0,0,0,0,0,7
+Alba,1,5,0,0,0,0,0,6
+Alessandria,1,16,10,6,14,12,19,27
+Aosta,1,0,0,0,0,0,0,6
+Asti,1,10,5,8,9,12,15,20
+Biella,1,0,0,0,0,0,0,8
+Bra,1,0,0,0,0,7,8,9
+Carignano,1,0,0,0,0,0,5,5
+Casale Monferrato,1,0,0,7,10,10,16,17
+Castellazzo Bormida,1,0,0,0,0,0,0,5
+Castelnuovo Scrivia,1,0,0,0,0,0,0,5
+Chieri,1,9,6,6,7,5,7,10
+Chivasso,1,0,0,0,0,0,0,5
+Cuneo,1,5,0,5,7,7,10,13
+Fossano,1,0,0,0,5,5,6,7
+Galliate,1,0,0,0,0,0,0,7
+Ivrea,1,0,0,0,0,5,6,6
+Moncalieri,1,0,0,0,0,0,0,5
+Mondovì,1,5,0,10,11,7,10,11
+Nizza,1,0,7,12,16,15,20,30
+Novara,1,6,5,7,8,8,12,14
+Pinerolo,1,6,0,0,5,5,8,11
+Saluzzo,1,0,0,0,0,0,7,10
+Savigliano,1,0,0,0,0,0,0,5
+Torino,1,7,0,6,22,44,61,181
+Tortona,1,5,0,5,5,5,8,7
+Trino,1,0,0,0,0,0,0,7
+Valenza,1,0,0,0,0,0,5,7
+Vercelli,1,10,0,6,7,6,10,19
+Abbiategrasso,2,0,0,0,0,0,0,5
+Bergamo,2,12,8,15,24,22,36,25
+Borgo (Stradella),2,0,0,0,0,0,0,5
+Brescia,2,45,30,48,40,35,38,40
+Busto Arsizio,2,0,0,0,0,0,6,10
+Caravaggio,2,0,0,0,0,0,0,5
+Casalpusterlengo,2,0,0,0,0,0,0,5
+Codogno,2,0,0,0,0,0,0,9
+Como,2,12,6,10,12,9,15,12
+Crema,2,9,6,9,11,7,9,8
+Cremona,2,45,30,40,40,22,25,31
+Garlasco,2,0,0,0,0,0,0,5
+Lodi,2,8,7,8,14,14,16,18
+Magenta,2,0,0,0,0,0,0,5
+Mantova,2,30,20,28,31,24,25,28
+Milano,2,150,100,100,120,109,124,196
+Monza,2,9,0,0,9,6,6,16
+Pavia,2,20,10,16,25,23,25,29
+San Colombano al Lambro,2,0,0,0,0,0,0,5
+Saronno,2,0,0,0,0,0,0,5
+Sant'Angelo Lodigiano,2,0,0,0,0,0,0,7
+Seregno,2,0,0,0,0,0,0,5
+Soresina,2,0,0,0,0,0,0,7
+Treviglio,2,0,0,0,6,5,5,5
+Varese,2,0,0,0,0,0,0,5
+Viadana,2,0,0,0,0,0,0,5
+Vigevano,2,5,6,10,8,9,12,14
+Voghera,2,5,0,5,5,0,9,10
+Adria,3,0,0,0,0,0,8,11
+Bassano,3,5,0,5,7,7,10,12
+Belluno,3,0,0,0,5,0,0,14
+Bolzano,3,0,0,0,0,0,8,10
+Chioggia,3,10,5,6,9,10,19,20
+Conegliano,3,0,0,0,5,0,0,5
+Feltre,3,0,0,0,0,0,0,5
+Gorizia,3,0,0,0,5,7,10,11
+Monselice,3,6,0,0,0,0,0,0
+Padova,3,40,18,27,36,38,45,46
+Rovereto,3,0,0,0,0,0,8,9
+Rovigno,3,0,0,0,0,0,0,9
+Rovigo,3,0,0,0,0,5,6,8
+Trento,3,5,0,0,0,0,7,16
+Treviso,3,15,8,10,13,9,11,22
+Trieste,3,6,9,6,5,6,24,66
+Udine,3,6,7,13,14,13,15,24
+Venezia,3,110,85,102,140,138,135,114
+Verona,3,40,20,37,49,36,53,56
+Vicenza,3,20,19,20,36,26,30,28
+Chiavari,4,0,0,0,0,0,7,7
+Genova,4,60,50,70,65,64,76,128
+Oneglia,4,0,0,0,0,0,0,8
+Porto Maurizio,4,0,0,0,0,0,0,6
+San Remo,4,0,0,0,0,0,5,7
+Savona,4,14,7,14,10,7,7,11
+Sestri Ponente,4,0,0,0,0,0,0,6
+Spezia,4,0,0,0,0,0,0,5
+Bagnacavallo,5,0,0,0,5,0,5,0
+Bologna,5,50,35,55,63,63,68,90
+Carpi,5,0,0,0,0,0,0,5
+Cento,5,0,0,0,5,0,0,5
+Cesena,5,7,7,5,7,6,7,8
+Comacchio,5,0,0,0,0,5,0,6
+Faenza,5,10,7,10,12,11,15,17
+Ferrara,5,12,20,30,33,27,30,28
+Forlì,5,14,9,7,11,12,16,18
+Imola,5,11,5,5,6,6,8,11
+Lugo,5,0,0,0,7,6,8,8
+Modena,5,19,10,15,18,20,22,32
+Novi,5,0,0,0,0,0,6,9
+Parma,5,25,15,18,23,25,34,47
+Piacenza,5,23,20,25,33,30,28,39
+Ravenna,5,12,7,7,8,8,10,19
+Reggio Emilia,5,13,7,10,11,15,18,21
+Rimini,5,14,9,8,8,8,13,17
+Arezzo,6,18,0,6,8,7,8,11
+Carrara,6,0,0,0,0,0,0,7
+Colle Valdelsa,6,6,0,0,0,0,0,0
+Cortona,6,12,0,5,5,0,5,0
+Empoli,6,0,0,0,0,0,0,6
+Firenze,6,110,37,50,75,72,81,114
+Grosseto,6,5,0,0,0,0,0,0
+Livorno,6,0,0,0,3,22,53,84
+Lucca,6,25,8,18,24,24,23,22
+Massa,6,0,0,0,0,0,0,5
+Massa Marittima,6,9,0,0,0,0,0,0
+Montalcino,6,5,0,0,0,0,0,0
+Montepulciano,6,6,0,0,0,0,0,0
+Pescia,6,0,0,0,0,0,0,5
+Pisa,6,30,7,8,15,13,15,34
+Pistoia,6,12,0,5,8,8,9,12
+Pontedera,6,0,0,0,0,0,0,6
+Prato,6,13,0,6,6,6,8,12
+San Gimignano,6,8,0,0,0,0,0,0
+San Miniato,6,5,0,0,0,0,0,0
+Siena,6,50,14,20,19,16,18,22
+Viareggio,6,0,0,0,0,0,0,8
+Volterra,6,11,0,0,6,5,6,6
+Amelia,7,5,0,0,0,0,5,0
+Assisi,7,9,0,0,0,0,5,0
+Camerino,7,13,5,6,5,0,5,5
+Cascia,7,5,0,0,0,0,0,0
+Città di Castello,7,5,0,0,5,5,6,6
+Foligno,7,9,5,5,5,6,7,8
+Gubbio,7,18,7,5,6,5,5,6
+Narni,7,10,5,6,6,0,0,0
+Norcia,7,5,0,0,5,0,0,0
+Orvieto,7,16,7,8,7,6,7,8
+Perugia,7,25,20,13,20,16,16,15
+Spoleto,7,17,6,10,8,0,6,7
+Terni,7,5,0,0,5,5,7,9
+Todi,7,10,5,5,0,0,0,0
+Ancona,8,25,10,15,10,9,15,32
+Ascoli Piceno,8,25,10,5,7,8,12,11
+Cingoli,8,5,0,0,5,7,9,9
+Corridonia,8,5,0,0,0,0,0,0
+Fabriano,8,13,5,8,10,7,8,6
+Fano,8,20,6,5,6,0,7,7
+Fermo,8,19,7,7,8,8,11,8
+Fossombrone,8,5,0,0,0,5,5,0
+Jesi,8,6,0,0,0,5,5,11
+Macerata,8,7,5,6,6,10,12,10
+Osimo,8,8,0,0,6,7,10,5
+Pesaro,8,6,6,6,7,7,10,11
+Recanati,8,17,7,7,7,7,7,6
+San Elpidio,8,5,0,0,0,5,6,6
+San Severino (Marche),8,13,6,5,0,0,0,0
+Senigallia,8,0,0,0,5,6,8,10
+Tolentino,8,5,0,0,0,5,6,0
+Treia,8,5,0,0,0,0,0,0
+Urbino,8,10,6,5,0,5,6,6
+Alatri,9,5,0,0,7,8,8,9
+Anagni,9,7,0,0,0,0,6,7
+Arpino,9,0,0,0,0,0,0,6
+Borgo di Gaeta,9,0,0,0,0,0,8,10
+Cassino,9,0,0,0,0,0,0,6
+Civitavecchia,9,0,0,0,0,0,9,10
+Corneto,9,10,5,7,0,0,0,0
+Ferentino,9,5,0,0,0,0,7,8
+Gaeta,9,7,5,5,5,5,5,5
+Leonessa,9,0,0,0,0,0,5,6
+Montefiascone,9,0,0,0,0,0,5,6
+Orte,9,5,0,0,0,0,0,0
+Pontecorvo,9,0,0,0,5,0,6,7
+Rieti,9,7,5,6,6,7,9,10
+Roma,9,30,30,55,98,140,153,188
+Sezze,9,5,0,5,0,5,6,7
+Sora,9,0,0,0,0,0,7,10
+Subiaco,9,0,0,0,0,0,5,7
+Tivoli,9,7,5,5,0,5,6,7
+Tuscania,9,5,0,0,0,0,0,0
+Velletri,9,7,0,6,5,10,11,13
+Veroli,9,0,0,0,0,7,9,0
+Viterbo,9,19,6,12,10,12,13,15
+Agnone,10,0,0,0,0,0,7,9
+Atri,10,5,0,0,5,5,5,0
+Campobasso,10,0,0,0,0,0,6,13
+Casacalenda,10,0,0,0,0,0,0,6
+Chieti,10,8,0,6,10,9,13,13
+Civitanova,10,5,0,0,0,0,0,0
+Isernia,10,5,0,0,0,0,6,7
+Lanciano,10,10,5,6,8,5,12,10
+L'Aquila,10,20,7,6,9,8,13,13
+Larino,10,0,0,0,0,0,0,6
+Ortona,10,8,0,0,0,0,0,9
+Penne,10,5,0,0,0,5,8,5
+Popoli,10,0,0,0,0,0,0,6
+Pratola Peligna,10,0,0,0,0,0,0,6
+Riccia,10,0,0,0,0,0,0,8
+Sulmona,10,10,5,0,5,0,5,13
+Teramo,10,6,0,0,0,0,5,10
+Vasto,10,0,0,0,0,0,5,9
+Acerra,11,0,0,0,0,0,6,11
+Afragola,11,0,0,0,0,0,12,16
+Airola,11,0,0,0,0,0,0,5
+Amalfi,11,6,0,0,0,0,0,0
+Angri,11,0,0,0,0,0,5,7
+Ariano,11,0,0,5,8,0,10,13
+Arzano,11,0,0,0,0,0,0,5
+Avellino,11,0,0,0,0,8,11,13
+Aversa,11,10,6,12,6,8,14,16
+Barra,11,0,0,0,0,0,0,7
+Benevento,11,0,0,0,7,8,14,16
+Bisaccia,11,0,0,0,0,0,0,5
+Bovino,11,0,0,0,0,0,0,6
+Buccino,11,0,0,0,0,0,0,5
+Caivano,11,0,0,0,0,0,5,9
+Calitri,11,0,0,0,0,0,0,6
+Campagna,11,0,0,0,0,0,7,9
+Campanaro,11,0,0,0,0,0,0,5
+Capua,11,9,8,15,6,6,7,13
+Caserta,11,0,0,0,6,5,5,11
+Casoria,11,0,0,0,0,0,0,7
+Castellammare di Stabia,11,0,0,0,0,0,6,15
+Cerreto Sannita,11,0,0,0,0,0,5,5
+Colle Sannita,11,0,0,0,0,0,0,5
+Eboli,11,0,0,0,0,0,0,7
+Fondi,11,0,0,0,0,0,5,6
+Frattamaggiore,11,0,0,0,0,0,8,11
+Giuliano in Campania,11,0,0,0,0,0,8,11
+Gragnano,11,0,0,0,0,0,5,7
+Itri,11,0,0,0,0,0,5,6
+Lacedonia,11,0,0,0,0,0,0,6
+Largo del Mercato,11,0,0,0,0,0,0,6
+Maddaloni,11,0,0,0,0,0,10,18
+Marcianise,11,0,0,0,0,0,0,9
+Meta,11,0,0,0,0,0,0,6
+Mola (Formia),11,0,0,0,0,0,8,8
+Montella,11,0,0,0,0,0,0,7
+Montesarchio,11,0,0,0,0,0,5,5
+Napoli,11,33,30,150,280,220,320,419
+Nocera,11,0,0,0,0,0,7,6
+Nola,11,0,0,0,0,0,8,8
+Orsara Danno Irpina,11,0,0,0,0,0,0,5
+Padula,11,0,0,0,0,0,0,7
+Pagani,11,0,0,0,0,0,9,11
+Palma Campania,11,0,0,0,0,0,7,6
+Piedimonte,11,0,0,0,0,0,0,8
+Pomigliano d'Arco,11,0,0,0,0,0,5,8
+Portici,11,0,0,0,0,0,5,11
+Pozzuoli,11,0,0,0,5,5,9,10
+Ravello,11,6,0,0,0,0,0,0
+Resina,11,0,0,0,0,0,8,11
+Sala Consilina,11,0,0,0,0,0,0,7
+Salerno,11,13,0,6,11,8,9,21
+Sant'Antimo,11,0,0,0,0,0,0,8
+San Bartolomeo,11,0,0,0,0,0,5,7
+San Giovanni a Tedduccio,11,0,0,0,0,0,0,6
+San Gregorio Magno,11,0,0,0,0,0,0,5
+Santa Maria a Vico,11,0,0,0,0,0,0,5
+Santa Maria Capua Vetere,11,0,0,0,0,0,8,10
+Sant'Antimo,11,0,0,0,0,0,0,8
+Sarno,11,0,0,0,0,0,11,9
+Sassano,11,0,0,0,0,0,0,5
+Scafati,11,0,0,0,0,0,0,7
+Secondigliano,11,0,0,0,0,0,0,6
+Sessa Aurunca,11,6,7,6,7,0,0,5
+Sora,11,0,0,0,0,0,0,9
+Teano,11,0,0,0,0,0,0,5
+Teggiano,11,0,0,0,0,0,0,6
+Torre Annunziata,11,0,0,0,0,10,14,15
+Torre del Greco,11,0,0,0,0,5,6,5
+Acquaviva,12,0,0,0,5,7,8,7
+Altamura,12,0,0,6,12,12,18,17
+Andria,12,7,0,5,14,7,14,30
+Apricena,12,0,0,0,0,0,0,5
+Ascoli Satriano,12,0,0,0,0,0,0,5
+Bari,12,13,6,6,15,14,18,33
+Barletta,12,17,5,6,14,9,16,26
+Bisceglie,12,7,0,0,10,10,11,16
+Bitonto,12,12,0,6,12,10,15,22
+Brindisi,12,13,0,0,9,8,6,8
+Candela,12,0,0,0,0,0,0,6
+Canosa,12,0,0,0,0,0,0,13
+Carpino,12,0,0,0,0,0,0,6
+Canosa,12,0,0,0,0,0,0,13
+Casamassima,12,0,0,0,0,0,0,6
+Castellana,12,0,0,0,0,0,0,9
+Castellaneta,12,0,0,0,0,0,0,6
+Ceglie Messapico,12,0,0,0,0,0,0,11
+Cerignola,12,0,0,0,0,0,6,17
+Conversano,12,0,5,0,0,0,8,10
+Corato,12,0,0,0,7,0,10,25
+Fasano,12,0,0,0,0,0,8,11
+Foggia,12,7,0,0,5,8,17,32
+Francavilla,12,0,0,0,0,0,11,15
+Galatina,12,0,0,0,0,0,0,8
+Galatone,12,0,0,0,0,0,0,5
+Gallipoli,12,0,0,5,6,7,13,7
+Gioia del colle,12,0,0,0,0,0,9,7
+Giovinazzo,12,5,0,9,9,5,5,9
+Gravina,12,7,5,9,12,10,8,14
+Grottaglie,12,0,0,0,0,0,0,8
+Grumo Appula,12,0,0,0,0,0,0,6
+Laterza,12,0,0,0,0,0,0,5
+Latiano,12,0,0,0,0,0,0,5
+Lecce,12,7,6,15,36,20,20,18
+Lucera,12,17,0,0,7,6,9,14
+Manduria,12,0,0,0,0,0,0,7
+Maglie,12,0,0,0,0,0,0,5
+Manfredonia,12,5,0,0,0,0,5,7
+Martina Franca,12,0,0,5,9,8,14,13
+Massafra,12,0,0,0,0,0,9,9
+Minervino Murge,12,0,0,0,0,0,7,13
+Modugno,12,0,0,0,0,0,0,7
+Mola di Bari,12,0,0,0,0,0,0,13
+Molfetta,12,7,0,0,5,8,12,24
+Monopoli,12,11,0,5,12,10,17,12
+Monte Sant' Angelo,12,0,0,0,0,0,9,15
+Nardò,12,5,0,5,7,7,8,8
+Noci,12,0,0,0,0,0,0,8
+Noicataro,12,0,0,0,0,0,0,7
+Oria,12,0,0,0,0,0,0,6
+Ostuni,12,0,0,0,9,7,8,15
+Paolo del Colle,12,0,0,0,0,0,0,8
+Piazza,12,0,0,0,0,0,0,6
+Putignano,12,0,0,0,7,7,9,9
+Ruvo,12,0,0,0,6,7,6,12
+Roseto Valfortore,12,0,0,0,0,0,0,6
+San Giovanni Rotondo,12,6,0,0,0,0,0,7
+San Marco in Lamis,12,0,0,0,0,0,9,15
+San Nicandro,12,0,0,0,0,0,0,8
+San Severo,12,0,0,0,0,0,18,17
+Sant'Agata di Puglia,12,0,0,0,0,0,0,5
+Santerano in Colle,12,0,0,0,0,0,0,10
+San Vito dei Normanni,12,0,0,0,0,0,0,5
+Spinazzola,12,0,0,0,0,0,5,10
+Taranto,12,10,6,10,15,12,17,19
+Terlizzi,12,0,0,0,0,5,10,18
+Toritto,12,0,0,0,0,0,0,5
+Torre Maggiore,12,0,0,0,0,0,0,7
+Trani,12,15,0,0,5,0,14,22
+Triggiano,12,0,0,0,0,0,0,6
+Troia,12,0,0,0,0,0,0,5
+Vico del Gargano,12,0,0,0,0,0,7,8
+Vieste,12,9,0,0,0,0,5,5
+Avigliano,13,0,0,0,0,0,9,9
+Bagnara Calabra,13,0,0,0,0,0,6,0
+Belcastro,13,6,0,0,0,0,0,0
+Bella,13,0,0,0,0,0,6,5
+Bernalda,13,0,0,0,0,0,0,6
+Bisignano,13,5,0,5,6,0,0,0
+Calvello,13,0,0,0,0,0,6,5
+Cassano al Ionio,13,0,0,0,0,0,0,7
+Castrovillari,13,0,0,0,0,0,0,8
+Catanzaro,13,5,0,5,10,10,12,17
+Cinquefrondi,13,0,0,0,0,0,0,5
+Cittanova,13,0,0,0,0,0,0,11
+Corigliano,13,0,0,0,6,7,8,11
+Cosenza,13,0,0,5,10,8,9,12
+Crotone,13,8,0,0,0,0,5,6
+Ferrandina,13,0,0,0,0,0,0,6
+Forenza,13,0,0,0,0,0,0,6
+Gerace,13,0,0,0,0,0,0,5
+Grassano,13,0,0,0,0,0,0,5
+Irsina (Montepeloso),13,5,0,0,0,0,5,5
+Lavello,13,0,0,0,0,0,0,5
+Laurenzana,13,0,0,0,0,0,7,7
+Lauria,13,0,0,0,5,0,8,9
+Lavello,13,0,0,0,0,0,0,5
+Longobucco,13,0,0,0,0,0,0,5
+Lungro,13,0,0,0,0,0,0,5
+Mammola,13,0,0,0,0,0,5,7
+Maratea,13,0,0,0,0,0,0,5
+Marsico Nuovo,13,0,0,0,0,0,7,6
+Matera,13,9,0,8,15,10,12,14
+Melfi,13,15,0,8,10,9,8,10
+Moliterno,13,0,0,0,0,0,0,6
+Monteleone (Vibo V.),13,7,0,0,5,11,8,8
+Montescaglioso,13,0,0,0,0,0,5,7
+Morano Calabro,13,0,0,0,0,0,8,8
+Mormanno,13,0,0,0,0,0,6,5
+Muro Lucano,13,0,0,0,0,0,0,8
+Nicastro,13,0,0,0,0,0,7,9
+Palazzo San Gervasio,13,0,0,0,0,0,0,7
+Palmi,13,0,0,0,0,0,6,9
+Paola,13,0,0,0,0,0,0,7
+Pietragalla,13,0,0,0,0,0,0,5
+Pisticci,13,0,0,0,5,5,6,6
+Piazza,13,0,0,0,0,0,0,5
+Pizzo,13,0,0,0,0,0,5,6
+Polistena,13,0,0,0,0,0,0,7
+Potenza,13,6,0,0,6,5,7,15
+Reggio Calabria,13,0,0,6,7,7,9,16
+Rionero in Vulture,13,0,0,0,0,0,8,12
+Rossano,13,5,0,5,8,7,7,11
+Sanbiase,13,0,0,0,0,0,0,5
+San Giovanni in Fiore,13,0,0,0,0,0,5,9
+San Fele,13,0,0,0,0,0,6,9
+Santa Eufemia,13,0,0,0,0,0,0,6
+Stigliano,13,0,0,0,0,0,0,5
+Strongoli,13,5,0,0,0,0,0,0
+Tricarico,13,0,0,0,0,0,0,6
+Trinitapoli,13,0,0,0,0,0,0,6
+Tropea,13,0,0,10,16,8,8,0
+Viggianello,13,0,0,0,0,0,0,5
+Viggiano,13,0,0,0,0,0,0,5
+Venosa,13,7,0,0,5,5,6,7
+Acireale,14,0,0,0,14,12,15,35
+Adernò,14,0,0,0,6,5,7,13
+Agira,14,0,0,0,0,0,0,11
+Agrigento,14,8,5,8,10,11,18,16
+Aidone,14,0,0,0,0,0,0,5
+Alcamo,14,0,0,5,8,7,13,20
+Alia,14,0,0,0,0,0,0,5
+Aragona,14,0,0,0,0,0,6,8
+Augusta,14,0,0,0,0,7,10,9
+Avola,14,0,0,0,0,6,7,11
+Barrafranca,14,0,0,0,0,0,6,9
+Belpasso,14,0,0,0,0,0,5,7
+Biancavilla,14,0,0,0,0,0,7,9
+Bisacquino,14,0,0,0,0,0,7,9
+Bivona,14,0,0,6,8,0,0,0
+Borgetto,14,0,0,0,0,0,0,6
+Bronte,14,0,0,0,7,9,9,12
+Burgio,14,0,0,0,0,0,6,5
+Caccamo,14,0,0,5,8,7,6,7
+Calascibetta,14,0,0,0,5,0,5,5
+Calatafimi,14,0,0,0,5,6,10,9
+Caltabellotta,14,5,0,5,5,0,5,6
+Caltagirone,14,6,5,10,12,11,20,22
+Caltanissetta,14,0,0,5,9,13,16,20
+Caltavuturo,14,0,0,0,0,0,0,5
+Cammarata,14,0,0,5,8,7,8,5
+Campobello,14,0,0,0,0,0,0,5
+Campobello di Licata,14,0,0,0,0,0,0,6
+Canicattì,14,0,0,0,0,8,16,20
+Canicattini,14,0,0,0,0,0,0,5
+Carini,14,0,0,0,0,0,7,13
+Castelbuono,14,0,0,0,5,7,8,8
+Castellammare del Golfo,14,0,0,0,0,0,6,9
+Casteltermini,14,0,0,0,0,0,6,7
+Castelvetrano,14,0,0,5,11,10,15,18
+Castrogiovanni (Enna),14,6,0,8,17,9,11,14
+Castronovo di Sicilia,14,5,0,5,5,0,6,0
+Castroreale,14,0,0,0,10,11,11,13
+Catania,14,10,6,14,15,16,45,65
+Cattolica Eraclea,14,0,0,0,0,5,7,6
+Cefalù,14,7,0,0,5,7,9,11
+Chiaramonte Gulfi,14,0,0,0,5,5,7,9
+Chiusa Sclafani,14,0,0,0,5,5,6,7
+Ciminna,14,0,0,0,6,7,6,5
+Cinisi,14,0,0,0,0,0,6,7
+Comiso,14,0,0,0,5,5,11,16
+Corleone,14,18,5,6,7,7,12,15
+Erice,14,6,0,6,0,0,0,0
+Favara,14,0,0,0,0,5,8,13
+Florida,14,0,0,0,0,0,0,7
+Gangi,14,0,0,0,0,6,9,11
+Giarre,14,0,0,0,0,0,0,6
+Gibellina,14,0,0,0,0,5,5,5
+Grammichele,14,0,0,0,0,0,8,10
+Grotte,14,0,0,0,0,0,0,6
+Lentini,14,0,0,10,7,0,5,9
+Leonforte,14,0,0,0,0,6,10,12
+Lercara,14,0,0,0,0,0,5,9
+Licata,14,6,0,6,7,9,11,14
+Licodia Eubea,14,0,0,0,0,5,7,6
+Linguaglossa,14,0,0,0,0,0,0,8
+Lipari,14,0,0,0,0,0,0,5
+Marineo,14,0,0,0,0,0,0,8
+Marsala,14,6,0,0,8,14,21,18
+Mazzara,14,7,0,5,7,7,8,10
+Mazzarino,14,0,0,0,6,8,11,11
+Menfi,14,0,0,0,0,0,0,10
+Messina,14,40,15,28,75,50,55,62
+Mezzoiuso,14,0,0,0,0,0,0,6
+Milazzo,14,5,0,0,5,6,6,7
+Militello Val Catania,14,0,0,0,6,6,7,10
+Mineo,14,0,0,7,7,5,8,9
+Misilmeri,14,0,0,0,0,0,6,7
+Misterbianco,14,0,0,0,0,0,0,6
+Mistretta,14,0,0,0,6,7,11,10
+Modica,14,0,0,0,18,18,20,27
+Monreale,14,0,0,5,7,6,13,12
+Montemaggiore,14,0,0,0,0,5,6,6
+Monterosso Aleno,14,0,0,0,0,0,0,5
+Mussomeli,14,0,0,0,6,6,9,8
+Naro,14,5,0,5,6,8,11,10
+Nicosia,14,6,5,9,20,11,12,14
+Niscemi,14,0,0,0,0,0,7,9
+Noto,14,5,5,10,8,7,11,13
+Palagonia,14,0,0,0,0,0,0,5
+Palazzo Adriano,14,0,0,0,0,0,5,5
+Palazzolo Acreide,14,0,0,0,6,6,9,9
+Palermo,14,50,20,50,105,110,135,168
+Palma di Montechiaro,14,0,0,0,0,0,7,11
+Partanna,14,0,0,0,5,7,11,12
+Partinico,14,0,0,0,0,0,10,19
+Paternò,14,5,0,0,6,6,10,14
+Patti,14,5,0,5,6,5,7,0
+Piana,14,0,0,0,0,0,5,7
+Pietraperzia,14,0,0,0,0,0,8,10
+Piazza Armerina,14,8,6,12,16,8,12,20
+Polizzi,14,10,5,7,7,0,0,5
+Prizzi,14,0,0,0,0,0,7,11
+Racalmuto,14,0,0,0,0,0,8,10
+Raffadali,14,0,0,0,0,0,5,6
+Ragusa,14,7,0,7,9,9,17,22
+Randazzo,14,6,5,6,7,0,0,7
+Ravanusa,14,0,0,0,0,0,6,7
+Regalbuto,14,0,0,0,0,0,6,9
+Ribeira,14,0,0,0,0,0,0,6
+Riesi,14,0,0,0,0,0,0,9
+Riposto,14,0,0,0,0,0,0,5
+Salemi,14,5,0,5,7,7,12,11
+Sambuca di Sicilia,14,0,0,0,6,5,9,9
+San Cataldo,14,0,0,0,0,0,8,13
+San Fratello,14,0,0,0,0,0,0,7
+Santa Caterina,14,0,0,0,0,0,6,6
+Santa Margherita di Belice,14,0,0,0,0,0,0,7
+Santa Ninfa,14,0,0,0,0,0,0,6
+Santo Stefano Quisquino,14,0,0,0,0,0,0,5
+Sciacca,14,6,6,10,9,8,11,14
+Scicli,14,0,0,10,10,9,10,10
+Scordia,14,0,0,0,0,0,0,7
+Serradifalco,14,0,0,0,0,0,0,6
+Siculiana,14,0,0,0,0,0,0,6
+Siracusa,14,7,6,10,12,17,16,17
+Sortino,14,0,0,0,7,6,6,8
+Spaccafurno,14,0,0,0,0,8,8,7
+Taormina,14,5,0,0,5,0,0,0
+Termini,14,0,0,0,9,7,14,26
+Terranova di Sicilia,14,8,0,0,0,0,0,14
+Terrasini,14,0,0,0,0,0,0,6
+Trapani,14,15,9,13,17,17,24,26
+Troina,14,0,0,0,5,7,7,8
+Valguarnera,14,0,0,0,0,0,0,9
+Valle d'Olmo,14,0,0,0,0,0,0,7
+Villarosa,14,0,0,0,0,0,0,6
+Vittoria,14,0,0,0,0,5,10,10
+Vizzini,14,0,0,6,10,9,9,13
+Ajaccio,15,0,0,0,0,5,6,12
+Alghero,15,5,0,0,0,5,6,8
+Bastia,15,0,0,0,0,5,9,15
+Bonorva,15,0,0,0,0,0,0,5
+Bosa,15,5,0,0,0,0,5,6
+Cagliari,15,10,6,6,10,17,20,28
+Iglesias,15,7,0,0,0,5,5,5
+Nuoro,15,0,0,0,0,0,0,5
+Oristano,15,5,0,0,0,0,5,6
+Ozieri,15,0,0,0,0,0,0,7
+Quarto Sant'Elena,15,0,0,0,0,0,0,6
+Sassari,15,15,14,12,14,14,17,25
+Tempio Pausania,15,0,0,0,0,0,0,5
+Villacidro,15,0,0,0,0,0,0,5

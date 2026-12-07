@@ -1,0 +1,7 @@
+TWI productivity 6% within 1 yr, 27% cumulative after 10 yrs | JPE TWI p.? line 127: '6% increase within 1 year... 27% increase' | match
+TWI ~11,000 war contractors | JPE: 11,575 applicant firms | consistent ('around')
+ESMWT 0.025 percent of WWII spending; ~1.8 million trained; 40% of 1940 college population | ESMWT WP p.7: same three numbers | match
+ESMWT trained ... 'in a mere six years' | ESMWT WP p.7: 'Over a five years' | mismatch (5 vs 6 years)
+Managers' training lasted 18 months; science courses three months | ESMWT WP: 18-month MBA-style; three-month-long courses | match
+Firm productivity up to 7 percent in the 18 months after | ESMWT WP: 7.7 percent higher one and a half year after (VA 8.0) | consistent (7.7 described as 'up to 7')
+J-R taught 'make improvements methodically by assigning workers ... best use of machines'; J-I 'reduce production disruptions' | JPE TWI: J-I standard procedures; J-R manage and motivate workers; J-M improvements to processes | descriptions differ

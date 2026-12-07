@@ -1,0 +1,13 @@
+paper,journal,version_checked,cells_sd_bound,cells_binary,cells_subgroup,cells_grim,cells_core_total,cat1_violations,violations_per_100,ambiguous_cells,ambiguous_fails
+AizerEliFerrieLlerasMuney2016,AER 2016,NBER w20103 (2014),0,0,0,0,0,0,,0,0
+BleakleyFerrie2016,QJE 2016,NBER w19348,0,31,13,0,44,0,0.0,0,0
+HornbeckKeniston2017,AER 2017,NBER w20467,0,0,0,0,0,0,,0,0
+Xu2018,AER 2018,"Job market paper, Jan 2017 (IGIER Bocconi)",0,14,0,2,16,2,12.5,29,11
+Juhasz2018,AER 2018,CEP Discussion Paper 1322 (2014),0,0,0,0,0,0,,0,0
+CantoniDittmarYuchtman2018,QJE 2018,NBER w23934,0,2,0,1,3,0,0.0,0,0
+MitchenerRichardson2019,JPE 2019,NBER w22074,0,0,0,0,0,0,,0,0
+DellOlken2020,REStud 2020,NBER w24009 (2017),0,0,0,0,0,0,,0,0
+AgerBursztynLeuchtVoth2022,REStud 2022,published version on author site; NBER w22992 also checked,0,0,0,0,0,0,,0,0
+AnejaXu2022,QJE 2022,NBER w27798 (rev. Aug 2021),0,3,0,0,3,1,33.3,0,0
+CarlsonCorreiaLuck2022,JPE 2022,AEA 2020 conference version (Nov 2019),0,8,0,0,8,0,0.0,0,0
+GrossSampat2023,AER 2023,NBER w27375,0,0,0,0,0,0,,0,0

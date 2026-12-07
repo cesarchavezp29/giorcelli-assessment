@@ -1,0 +1,9 @@
+,0
+firms,11575
+trained,6056
+combos_mutually_exclusive,True
+combo_sum_equals_treatment,True
+share_one_module,0.24339498579502106
+share_two_modules,0.6164134740829468
+share_three_modules,0.14019154012203217
+first_stage_first_any_equals_trained,6056

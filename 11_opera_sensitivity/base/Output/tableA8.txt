@@ -1,0 +1,18 @@
+	(1)	(2)	(3)	(4)	(5)	(6)	(7)	(8)	(9)	(10)	(11)	(12)	(13)	(14)	(15)	(16)	(17)	(18)
+VARIABLES	A1 Year FE Count	A2 Year FE Share	A3 LinPre Count	A4 LinPre Share	A5 StatePre Count	A6 StatePre Share	B1 Year FE Count	B2 Year FE Share	B3 LinPre Count	B4 LinPre Share	B5 StatePre Count	B6 StatePre Share	C1 Year FE Count	C2 Year FE Share	C3 LinPre Count	C4 LinPre Share	C5 StatePre Count	C6 StatePre Share
+																		
+copyright_post1801	0.401***	0.101**	0.462***	0.055	0.436***	0.042	0.442***	0.099**	0.495***	0.078	0.471***	0.068	0.275**	0.067**	0.301**	0.051	0.283**	0.045
+	(0.153)	(0.047)	(0.153)	(0.057)	(0.156)	(0.058)	(0.145)	(0.044)	(0.147)	(0.054)	(0.150)	(0.055)	(0.130)	(0.033)	(0.131)	(0.032)	(0.134)	(0.033)
+copyright	0.041	-0.015					0.033	-0.004					-0.000	-0.014				
+	(0.067)	(0.035)					(0.052)	(0.031)					(0.028)	(0.014)				
+																		
+Observations	320	320	320	320	320	320	320	320	320	320	320	320	320	320	320	320	320	320
+R-squared	0.297	0.217	0.343	0.247	0.360	0.291	0.320	0.242	0.371	0.274	0.378	0.285	0.299	0.224	0.360	0.297	0.373	0.305
+State FE	NO	NO	YES	YES	YES	YES	NO	NO	YES	YES	YES	YES	NO	NO	YES	YES	YES	YES
+Year FE	YES	YES	YES	YES	YES	YES	YES	YES	YES	YES	YES	YES	YES	YES	YES	YES	YES	YES
+Linear Pre-Trend	NO	NO	YES	YES	NO	NO	NO	NO	YES	YES	NO	NO	NO	NO	YES	YES	NO	NO
+State-Specific Pre-Trend	NO	NO	NO	NO	YES	YES	NO	NO	NO	NO	YES	YES	NO	NO	NO	NO	YES	YES
+Poisson	NO	NO	NO	NO	NO	NO	NO	NO	NO	NO	NO	NO	NO	NO	NO	NO	NO	NO
+Pre-Period Mean	0.094	0.055	0.094	0.055	0.094	0.055	0.075	0.042	0.075	0.042	0.075	0.042	0.025	0.016	0.025	0.016	0.025	0.016
+Robust standard errors in parentheses																		
+*** p<0.01, ** p<0.05, * p<0.1																		

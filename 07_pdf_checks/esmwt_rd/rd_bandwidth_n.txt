@@ -1,0 +1,36 @@
+fit N = 1711 + 46342*bw
+A14  all        bw=1.00 N=  47571 fitted=    48054 resid=   -483
+A14  all        bw=2.00 N=  94403 fitted=    94396 resid=      7
+T2   PlantMgr   bw=2.15 N= 101372 fitted=   101347 resid=     25
+T2   GenMgr     bw=2.31 N= 110753 fitted=   108762 resid=   1991
+A20  GenMgr     bw=2.35 N= 110753 fitted=   110616 resid=    137
+A20  TopExec    bw=2.43 N= 114485 fitted=   114323 resid=    162
+T3   Innov      bw=2.46 N= 115887 fitted=   115713 resid=    174
+T2   TopExec    bw=2.48 N= 115414 fitted=   116640 resid=  -1226
+T3   SBIC       bw=2.49 N= 117222 fitted=   117104 resid=    118
+A21  Innov      bw=2.49 N= 117222 fitted=   117104 resid=    118
+T3   Consult    bw=2.51 N= 118143 fitted=   118030 resid=    113
+A21  SBIC       bw=2.53 N= 119054 fitted=   118957 resid=     97
+T2   CEO        bw=2.56 N= 120432 fitted=   120348 resid=     84
+A21  Consult    bw=2.57 N= 120876 fitted=   120811 resid=     65
+A20  PlantMgr   bw=2.59 N= 121851 fitted=   121738 resid=    113
+A20  CEO        bw=2.60 N= 122304 fitted=   122201 resid=    103
+A21  Founder    bw=2.64 N= 124172 fitted=   124055 resid=    117
+T3   Founder    bw=2.65 N= 124579 fitted=   124518 resid=     61
+T2   Promotion  bw=2.69 N= 124579 fitted=   126372 resid=  -1793
+T3   Owner      bw=2.71 N= 127362 fitted=   127299 resid=     63
+A21  Owner      bw=2.72 N= 127813 fitted=   127762 resid=     51
+A20  Promotion  bw=2.73 N= 128267 fitted=   128226 resid=     41
+A14  all        bw=3.00 N= 140599 fitted=   140738 resid=   -139
+
+Sharp vs fuzzy, same outcome:
+Promotion  sharp 0.256 (bw 2.69, N 124579) fuzzy 0.257 (bw 2.73, N 128267) expected fuzzy if FS=0.97: 0.264
+PlantMgr   sharp 0.201 (bw 2.15, N 101372) fuzzy 0.203 (bw 2.59, N 121851) expected fuzzy if FS=0.97: 0.207
+GenMgr     sharp 0.168 (bw 2.31, N 110753) fuzzy 0.165 (bw 2.35, N 110753) expected fuzzy if FS=0.97: 0.173
+TopExec    sharp 0.037 (bw 2.48, N 115414) fuzzy 0.038 (bw 2.43, N 114485) expected fuzzy if FS=0.97: 0.038
+CEO        sharp 0.024 (bw 2.56, N 120432) fuzzy 0.022 (bw 2.6, N 122304) expected fuzzy if FS=0.97: 0.025
+Owner      sharp 0.109 (bw 2.71, N 127362) fuzzy 0.109 (bw 2.72, N 127813) expected fuzzy if FS=0.97: 0.112
+Founder    sharp 0.098 (bw 2.65, N 124579) fuzzy 0.098 (bw 2.64, N 124172) expected fuzzy if FS=0.97: 0.101
+Innov      sharp 0.038 (bw 2.46, N 115887) fuzzy 0.038 (bw 2.49, N 117222) expected fuzzy if FS=0.97: 0.039
+Consult    sharp 0.055 (bw 2.51, N 118143) fuzzy 0.055 (bw 2.57, N 120876) expected fuzzy if FS=0.97: 0.057
+SBIC       sharp 0.029 (bw 2.49, N 117222) fuzzy 0.029 (bw 2.53, N 119054) expected fuzzy if FS=0.97: 0.030

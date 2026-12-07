@@ -1,0 +1,20 @@
+PAPER S24 paper 2.242 t_cr1 2.26 p_rad 0.055 p_webb 0.054 eff_cl 3.43 loo 1.12 3.37
+PAPER S24 corago 2.708 t_cr1 0.83 p_rad 0.688 p_webb 0.651 eff_cl 3.43 loo -1.02 6.43
+PAPER CITY24 paper 0.368 t_cr1 1.35 p_rad 0.305 p_webb 0.267 eff_cl 4.48 loo 0.08 0.73
+PAPER CITY24 corago 0.981 t_cr1 1.23 p_rad 0.406 p_webb 0.384 eff_cl 4.48 loo 0.22 1.93
+H1 | low S24 paper 1.039 t_cr1 1.36 p_rad 0.234 p_webb 0.245 eff_cl 6.1 loo 0.58 1.8
+H1 | low S24 corago 1.775 t_cr1 0.93 p_rad 0.414 p_webb 0.405 eff_cl 6.1 loo 0.41 3.07
+H1 | low CITY24 paper 0.163 t_cr1 0.85 p_rad 0.461 p_webb 0.465 eff_cl 6.72 loo 0.03 0.32
+H1 | low CITY24 corago 0.643 t_cr1 1.11 p_rad 0.328 p_webb 0.331 eff_cl 6.72 loo 0.3 1.21
+H2 | low S24 paper 1.078 t_cr1 1.37 p_rad 0.344 p_webb 0.336 eff_cl 5.96 loo 0.25 1.63
+H2 | low S24 corago 1.543 t_cr1 1.19 p_rad 0.25 p_webb 0.246 eff_cl 5.96 loo 0.72 2.54
+H2 | low CITY24 paper 0.388 t_cr1 0.96 p_rad 0.719 p_webb 0.694 eff_cl 6.29 loo -0.1 0.55
+H2 | low CITY24 corago 0.31 t_cr1 0.78 p_rad 0.539 p_webb 0.502 eff_cl 6.29 loo 0.11 0.65
+H2_perf | low S24 paper 1.064 t_cr1 1.47 p_rad 0.25 p_webb 0.246 eff_cl 6.36 loo 0.39 1.66
+H2_perf | low S24 corago 1.313 t_cr1 1.09 p_rad 0.32 p_webb 0.331 eff_cl 6.36 loo 0.42 2.16
+H2_perf | low CITY24 paper 0.432 t_cr1 1.11 p_rad 0.539 p_webb 0.551 eff_cl 6.23 loo -0.02 0.6
+H2_perf | low CITY24 corago 0.276 t_cr1 0.69 p_rad 0.562 p_webb 0.537 eff_cl 6.23 loo 0.05 0.6
+H2_noNaples | low S24 paper 0.743 t_cr1 1.13 p_rad 0.344 p_webb 0.323 eff_cl 6.18 loo 0.25 1.26
+H2_noNaples | low S24 corago 1.471 t_cr1 1.02 p_rad 0.383 p_webb 0.371 eff_cl 6.18 loo 0.41 2.63
+H2_noNaples | low CITY24 paper 0.071 t_cr1 0.37 p_rad 0.773 p_webb 0.76 eff_cl 6.97 loo -0.1 0.19
+H2_noNaples | low CITY24 corago 0.496 t_cr1 1.12 p_rad 0.398 p_webb 0.355 eff_cl 6.97 loo 0.26 0.97

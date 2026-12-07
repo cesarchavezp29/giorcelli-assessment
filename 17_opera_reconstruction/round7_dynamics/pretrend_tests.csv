@@ -1,0 +1,61 @@
+treatment,design,outcome,param,test,restrictions,stat_F,p_analytic,p_wcr_rademacher_enum,p_wcr_webb,n,clusters,note
+PAPER,B state S24,paper (C),annual,"T1 HC1 Wald, all annual leads = 0",10,1.7113701262961094,0.07873275949765723,,,320,8,"cluster-robust version not computable: 10 restrictions, covariance rank at most 7"
+PAPER,B state S24,Corago (D),annual,"T1 HC1 Wald, all annual leads = 0",10,1.2493155111463654,0.2603355576243337,,,320,8,"cluster-robust version not computable: 10 restrictions, covariance rank at most 7"
+PAPER,B state S24,paper (C),binned,"T2 cluster Wald, binned leads = 0",2,1.9946205968327486,0.20627954792755676,0.4921875,0.5232523252325233,320,8,
+PAPER,B state S24,Corago (D),binned,"T2 cluster Wald, binned leads = 0",2,0.849964663367073,0.46723794343152575,0.71875,0.692969296929693,320,8,
+PAPER,B state S24,paper (C),collapsed,T3 collapsed lead = 0,1,1.1767259102420669,0.3139642273874103,0.5234375,0.5281528152815281,320,8,
+PAPER,B state S24,Corago (D),collapsed,T3 collapsed lead = 0,1,1.473752585274606,0.2641181283132529,0.390625,0.38373837383738374,320,8,
+PAPER,B city CITY24,paper (C),annual,"T1 HC1 Wald, all annual leads = 0",10,0.7393003659332951,0.6876477365264697,,,960,8,"cluster-robust version not computable: 10 restrictions, covariance rank at most 7"
+PAPER,B city CITY24,Corago (D),annual,"T1 HC1 Wald, all annual leads = 0",10,0.9546493103314674,0.48191329342285916,,,960,8,"cluster-robust version not computable: 10 restrictions, covariance rank at most 7"
+PAPER,B city CITY24,paper (C),binned,"T2 cluster Wald, binned leads = 0",2,1.8086413272978963,0.23269996197440393,0.6015625,0.5948594859485948,960,8,
+PAPER,B city CITY24,Corago (D),binned,"T2 cluster Wald, binned leads = 0",2,0.8699635773673389,0.45979664166851025,0.640625,0.6321632163216322,960,8,
+PAPER,B city CITY24,paper (C),collapsed,T3 collapsed lead = 0,1,0.9706914573022328,0.35732929795853613,0.5390625,0.5575557555755576,960,8,
+PAPER,B city CITY24,Corago (D),collapsed,T3 collapsed lead = 0,1,1.739587497241199,0.22869885108847265,0.3203125,0.3207320732073207,960,8,
+RECON H2 | low,C1 city event time,paper (C),annual,"T1 HC1 Wald, all annual leads = 0",10,1.2300528841747815,0.2676979929469087,,,827,8,"cluster-robust version not computable: 10 restrictions, covariance rank at most 7"
+RECON H2 | low,C1 city event time,Corago (D),annual,"T1 HC1 Wald, all annual leads = 0",10,0.895395314900415,0.5370247411882982,,,827,8,"cluster-robust version not computable: 10 restrictions, covariance rank at most 7"
+RECON H2 | low,C1 city event time,paper (C),binned,"T2 cluster Wald, binned leads = 0",2,3.308691285557738,0.09739023283052531,0.5234375,0.49584958495849585,827,8,
+RECON H2 | low,C1 city event time,Corago (D),binned,"T2 cluster Wald, binned leads = 0",2,0.713381922876821,0.5224325871059683,0.5625,0.5745574557455746,827,8,
+RECON H2 | low,C1 city event time,paper (C),collapsed,T3 collapsed lead = 0,1,0.0031195115401318734,0.9570199990489706,0.984375,0.9678967896789679,827,8,
+RECON H2 | low,C1 city event time,Corago (D),collapsed,T3 collapsed lead = 0,1,0.7797608696758224,0.4065164887923919,0.3828125,0.41274127412741274,827,8,
+RECON H2 | low,"C1b city, post-repeal years kept with indicator",paper (C),binned,"T2 cluster Wald, binned leads = 0",2,4.160083474004667,0.06447938658713068,0.328125,0.30383038303830384,960,8,
+RECON H2 | low,"C1b city, post-repeal years kept with indicator",Corago (D),binned,"T2 cluster Wald, binned leads = 0",2,0.6131812449139362,0.5683497734406076,0.5703125,0.5661566156615662,960,8,
+RECON H2 | low,"C1b city, post-repeal years kept with indicator",paper (C),collapsed,T3 collapsed lead = 0,1,0.13017910208421665,0.7288890017984085,0.765625,0.7798779877987799,960,8,
+RECON H2 | low,"C1b city, post-repeal years kept with indicator",Corago (D),collapsed,T3 collapsed lead = 0,1,1.205475802763761,0.3085547587478771,0.3203125,0.32023202320232025,960,8,
+RECON H2 | low,"C2 stacked, clean controls (never + not yet treated)",paper (C),annual,"T1 HC1 Wald, all annual leads = 0",10,0.828599654926266,0.6009814713199465,,,2270,8,"cluster-robust version not computable: 10 restrictions, covariance rank at most 7"
+RECON H2 | low,"C2 stacked, clean controls (never + not yet treated)",Corago (D),annual,"T1 HC1 Wald, all annual leads = 0",10,0.5327164359638289,0.8680178195578776,,,2270,8,"cluster-robust version not computable: 10 restrictions, covariance rank at most 7"
+RECON H2 | low,"C2 stacked, clean controls (never + not yet treated)",paper (C),binned,"T2 cluster Wald, binned leads = 0",2,2.6282484076169865,0.140786460846377,0.53125,0.49704970497049705,2270,8,
+RECON H2 | low,"C2 stacked, clean controls (never + not yet treated)",Corago (D),binned,"T2 cluster Wald, binned leads = 0",2,0.3735565691538425,0.7012187101741816,0.6953125,0.6875687568756875,2270,8,
+RECON H2 | low,"C2 stacked, clean controls (never + not yet treated)",paper (C),collapsed,T3 collapsed lead = 0,1,0.06946487698423287,0.7997075873884597,0.6796875,0.7284728472847285,2270,8,
+RECON H2 | low,"C2 stacked, clean controls (never + not yet treated)",Corago (D),collapsed,T3 collapsed lead = 0,1,0.10765403917029207,0.7524269256799673,0.765625,0.7633763376337633,2270,8,
+RECON H2 | low,"C2b stacked, never-treated controls only",paper (C),annual,"T1 HC1 Wald, all annual leads = 0",10,0.5908813530367363,0.8224444351809634,,,1467,8,"cluster-robust version not computable: 10 restrictions, covariance rank at most 7"
+RECON H2 | low,"C2b stacked, never-treated controls only",Corago (D),annual,"T1 HC1 Wald, all annual leads = 0",10,0.6558699321287026,0.7659928833347511,,,1467,8,"cluster-robust version not computable: 10 restrictions, covariance rank at most 7"
+RECON H2 | low,"C2b stacked, never-treated controls only",paper (C),binned,"T2 cluster Wald, binned leads = 0",2,10.056555781817876,0.008744105246373281,0.421875,0.34333433343334335,1467,8,
+RECON H2 | low,"C2b stacked, never-treated controls only",Corago (D),binned,"T2 cluster Wald, binned leads = 0",2,0.5620669639674613,0.5937770124715386,0.875,0.8384838483848385,1467,8,
+RECON H2 | low,"C2b stacked, never-treated controls only",paper (C),collapsed,T3 collapsed lead = 0,1,0.12002915198502095,0.73918349486193,0.71875,0.6912691269126913,1467,8,
+RECON H2 | low,"C2b stacked, never-treated controls only",Corago (D),collapsed,T3 collapsed lead = 0,1,0.009345593517920461,0.9256959833650256,0.9375,0.9240924092409241,1467,8,
+RECON H2 | low,C2 cohort 1801,paper (C),binned,"T2 cluster Wald, binned leads = 0",2,5.3123841131036755,0.03948309503629873,0.15625,0.13091309130913092,763,8,
+RECON H2 | low,C2 cohort 1801,Corago (D),binned,"T2 cluster Wald, binned leads = 0",2,0.35936926753015885,0.7102822888576809,0.7421875,0.753975397539754,763,8,
+RECON H2 | low,C2 cohort 1801,paper (C),collapsed,T3 collapsed lead = 0,1,5.121911656344993,0.05805982322170048,0.09375,0.0853085308530853,763,8,
+RECON H2 | low,C2 cohort 1801,Corago (D),collapsed,T3 collapsed lead = 0,1,0.625404268843167,0.45500037357982065,0.4921875,0.46894689468946893,763,8,
+RECON H2 | low,C2 cohort 1802,paper (C),binned,"T2 cluster Wald, binned leads = 0",2,9.250468583996232,0.02087911360942429,0.4375,0.5185518551855186,478,6,
+RECON H2 | low,C2 cohort 1802,Corago (D),binned,"T2 cluster Wald, binned leads = 0",2,16.003296573716394,0.006710073033546424,0.40625,0.5471547154715471,478,6,
+RECON H2 | low,C2 cohort 1802,paper (C),collapsed,T3 collapsed lead = 0,1,0.8964363238291989,0.38721506423733143,0.5625,0.5570557055705571,478,6,
+RECON H2 | low,C2 cohort 1802,Corago (D),collapsed,T3 collapsed lead = 0,1,7.18615013528419,0.04378342785046751,0.40625,0.49014901490149015,478,6,
+RECON H2 | low,C2 cohort 1807,paper (C),binned,"T2 cluster Wald, binned leads = 0",2,595.2614953092979,1.1311759947125925e-06,0.03125,0.0092009200920092,473,6,
+RECON H2 | low,C2 cohort 1807,Corago (D),binned,"T2 cluster Wald, binned leads = 0",2,45.88630921638135,0.0006067974966399353,0.09375,0.0821082108210821,473,6,
+RECON H2 | low,C2 cohort 1807,paper (C),collapsed,T3 collapsed lead = 0,1,0.6451477283447838,0.45831790364387803,0.5,0.5113511351135114,473,6,
+RECON H2 | low,C2 cohort 1807,Corago (D),collapsed,T3 collapsed lead = 0,1,56.16531008255266,0.0006685908004353058,0.125,0.0857085708570857,473,6,
+RECON H2 | low,C2 cohort 1811,paper (C),binned,"T2 cluster Wald, binned leads = 0",2,4.6009773590433305,0.0918001741384005,0.375,0.32813281328132815,356,5,
+RECON H2 | low,C2 cohort 1811,Corago (D),binned,"T2 cluster Wald, binned leads = 0",2,0.5285133357668492,0.6256471841939517,0.875,0.8405840584058406,356,5,
+RECON H2 | low,C2 cohort 1811,paper (C),collapsed,T3 collapsed lead = 0,1,0.0007357668318724254,0.9796593511022967,0.9375,0.9753975397539754,356,5,
+RECON H2 | low,C2 cohort 1811,Corago (D),collapsed,T3 collapsed lead = 0,1,0.040291302779082785,0.8507052551931673,0.875,0.8281828182818282,356,5,
+RECON H2 | low,C2 cohort 1812,paper (C),binned,"T2 cluster Wald, binned leads = 0",2,0.521285578017565,0.6996992406857174,0.5,0.49374937493749377,200,2,
+RECON H2 | low,C2 cohort 1812,Corago (D),binned,"T2 cluster Wald, binned leads = 0",2,9.72481817370864,0.2211348572199382,0.5,0.38593859385938595,200,2,
+RECON H2 | low,C2 cohort 1812,paper (C),collapsed,T3 collapsed lead = 0,1,0.910190707554838,0.5149711376956314,0.5,0.43904390439043905,200,2,
+RECON H2 | low,C2 cohort 1812,Corago (D),collapsed,T3 collapsed lead = 0,1,40.02114098920188,0.09980602457588951,0.5,0.339033903390339,200,2,
+RECON H2 | low,"C3 state, 1781-1810, dose = share treated in 1802",paper (C),annual,"T1 HC1 Wald, all annual leads = 0",10,0.44838558871752976,0.9204677899766489,,,236,8,"cluster-robust version not computable: 10 restrictions, covariance rank at most 7"
+RECON H2 | low,"C3 state, 1781-1810, dose = share treated in 1802",Corago (D),annual,"T1 HC1 Wald, all annual leads = 0",10,1.6105871405045793,0.10664237166857589,,,236,8,"cluster-robust version not computable: 10 restrictions, covariance rank at most 7"
+RECON H2 | low,"C3 state, 1781-1810, dose = share treated in 1802",paper (C),binned,"T2 cluster Wald, binned leads = 0",2,0.6427079247675032,0.5542976690957631,0.578125,0.5693569356935694,236,8,
+RECON H2 | low,"C3 state, 1781-1810, dose = share treated in 1802",Corago (D),binned,"T2 cluster Wald, binned leads = 0",2,1.2185242492633745,0.351492842363257,0.3828125,0.39023902390239024,236,8,
+RECON H2 | low,"C3 state, 1781-1810, dose = share treated in 1802",paper (C),collapsed,T3 collapsed lead = 0,1,1.0383143514956386,0.34213248648296607,0.3203125,0.3215321532153215,236,8,
+RECON H2 | low,"C3 state, 1781-1810, dose = share treated in 1802",Corago (D),collapsed,T3 collapsed lead = 0,1,2.1009331806611145,0.19048637554102177,0.1171875,0.126012601260126,236,8,

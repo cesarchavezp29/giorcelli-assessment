@@ -1,0 +1,4 @@
+e-participation 25%->76%: ratio 3.04 ('tripled' OK)
+phase lengths (end-start): {'P1': 15, 'P2': 32, 'P3 (2002-2012)': 10, 'P3 (2003-2011)': 8, 'P4': 1} text: 'from two to 32 years'
+Rs 210 trillion saved vs stated subsidy burden ~USD 0.9 bn/yr: at any INR/USD rate in 45-75, Rs 210 tn = USD 2.8-4.7 tn, i.e. >3,000 years of the stated annual burden
+logged

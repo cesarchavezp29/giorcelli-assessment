@@ -1,0 +1,2198 @@
+
+  ___  ____  ____  ____  ____ ©
+ /__    /   ____/   /   ____/      17.0
+___/   /   /___/   /   /___/       MP—Parallel Edition
+
+ Statistics and Data Science       Copyright 1985-2021 StataCorp LLC
+                                   StataCorp
+                                   4905 Lakeway Drive
+                                   College Station, Texas 77845 USA
+                                   800-STATA-PC        https://www.stata.com
+                                   979-696-4600        stata@stata.com
+
+Stata license: Unlimited-user 64-core network perpetual
+Serial number: 18461036
+  Licensed to: TEAM BTCR
+               TEAM BTCR
+
+Notes:
+      1. Stata is running in batch mode.
+      2. Unicode is supported; see help unicode_advice.
+      3. More than 2 billion observations are allowed; see help obs_advice.
+      4. Maximum number of variables is set to 10,000; see help set_maxvar.
+
+. do D:\Giorcelli_Audit\11_opera_sensitivity\run_no_oneoff.do 
+
+. clear all
+
+. set more off
+
+. global path "D:/Giorcelli_Audit/11_opera_sensitivity/no_oneoff"
+
+. cd "D:/Giorcelli_Audit/11_opera_sensitivity/no_oneoff"
+D:\Giorcelli_Audit\11_opera_sensitivity\no_oneoff
+
+. global data "${path}/Raw Data"
+
+. global intermediate_data "${path}/Intermediate Data"
+
+. global output "${path}/Output"
+
+. log using "D:/Giorcelli_Audit/11_opera_sensitivity/no_oneoff/state.log", repl
+> ace text
+(file D:/Giorcelli_Audit/11_opera_sensitivity/no_oneoff/state.log not found)
+-------------------------------------------------------------------------------
+      name:  <unnamed>
+       log:  D:/Giorcelli_Audit/11_opera_sensitivity/no_oneoff/state.log
+  log type:  text
+ opened on:   5 Dec 2026, 17:24:31
+
+. do "${path}/Dofiles/GM20_state_level_analysis.do"
+
+. **********Copyright and Creativity: Evidence from Italian Opera in the Napole
+> onic Age
+. **********Authors: Michela Giorcelli (UCLA and NBER) and Petra Moser (NYU-Ste
+> rn, NBER and CEPR)
+. **********Date: September 2026
+. 
+. clear all
+
+. set more off
+
+. 
+. 
+. *----------------------------------------------------------------------------
+> --*
+. * ---------------------------------------------------------------------------
+. * Path setup. No absolute paths are used. Either run main.do from the package
+. * root, or open Stata with the package root as the working directory and run
+. * this file directly.
+. * ---------------------------------------------------------------------------
+. if "$path"=="" global path "`c(pwd)'"
+
+. 
+. global  data "${path}/Raw Data"
+
+. global  intermediate_data "${path}/Intermediate Data"
+
+. global  output  "${path}/Output"
+
+. 
+. *** create the output folders if they do not yet exist
+. cap mkdir "${path}/Intermediate Data"
+
+. cap mkdir "${path}/Output"
+
+. cap mkdir "${output}"
+
+. 
+. *----------------------------------------------------------------------------
+> --*
+. 
+. 
+. ***Load raw data
+. use "${data}/operas_raw_data.dta", clear
+
+. 
+. ***Generate variables for the analysis in the raw data
+. ****Operas count
+. bys state year: gen operas=_N
+
+. 
+. bys state year: gen n=_n
+
+. 
+. ****Quality variables
+. replace annals=0 if annals==.
+(0 real changes made)
+
+. replace amazon=0 if amazon==.
+(0 real changes made)
+
+. replace met=0 if met==.
+(0 real changes made)
+
+. 
+. bys state year: egen operas_annals=total(annals)
+
+. bys state year: egen operas_amazon=total(amazon)
+
+. bys state year: egen operas_met=total(met)
+
+. 
+. ****Excluding Milan
+. cap drop operas_no_milan
+
+. cap drop _temp
+
+. gen _temp = (state == "lombardy" & city != "milan")
+
+. bys year: egen operas_no_milan = total(_temp)
+
+. drop _temp
+
+. 
+. replace operas_no_milan=operas if state~="lombardy"
+(370 real changes made)
+
+. 
+. ****Excluding Venice
+. cap drop operas_novenice
+
+. cap drop _temp
+
+. gen _temp = (state == "venetia" & city != "venice")
+
+. bys year: egen operas_novenice = total(_temp)
+
+. drop _temp
+
+. 
+. replace operas_novenice=operas if state~="venetia"
+(361 real changes made)
+
+. 
+. ****Excluding Milan and Venice
+. gen opera_nomi_nove=operas_no_milan if state=="lombardy"
+(415 missing values generated)
+
+. replace opera_nomi_nove=operas_novenice if state=="venetia"
+(117 real changes made)
+
+. replace opera_nomi_nove=operas if opera_nomi_nove==.
+(298 real changes made)
+
+. 
+. ***Average Repeat Performance (average repeat performance per state and year)
+. gen rc_opera =repeated_performance/years_span
+(101 missing values generated)
+
+. replace rc_opera = 0 if years_span==.
+(101 real changes made)
+
+. bysort state year: egen repeated_count = mean(rc_opera)
+
+. drop rc_opera
+
+. 
+. ***Average Repeat Performance in premiere year
+. bys state year:  egen season_count = mean(season_repeat)
+(20 missing values generated)
+
+. 
+. ***Create state-year level dataset (dropping within state-year duplicates)
+. keep if n==1
+(324 observations deleted)
+
+. 
+. ***Keep only the variables used in the analysis
+. keep operas operas_annals operas_amazon operas_met state year operas_no_milan
+>  operas_novenice opera_nomi_nove repeated_count season_count
+
+. fillin state year
+
+. foreach v of varlist operas operas_annals operas_amazon operas_met operas_no_
+> milan operas_novenice opera_nomi_nove {
+  2.     replace `v' = 0 if _fillin
+  3. }
+(135 real changes made)
+(135 real changes made)
+(135 real changes made)
+(135 real changes made)
+(135 real changes made)
+(135 real changes made)
+(135 real changes made)
+
+. drop _fillin
+
+. count
+  328
+
+. 
+. 
+. ***Create treatment and post variables
+. gen copyright=(state=="lombardy"| state=="venetia")
+
+. gen post1801=(year>=1801)
+
+. gen copyright_post1801=copyright*post1801
+
+. encode state, gen(state1)
+
+. 
+. ***Generate variables for the analysis in the state-year dataset
+. 
+. ***Generate Linear Pre-Trend for Lombardy and Venetia
+. sort state year
+
+. by state: gen linear_pretrend = _n if year<1801 &  (state=="lombardy" | state
+> =="venetia")
+(288 missing values generated)
+
+. replace linear_pretrend=0 if linear_pretrend==.
+(288 real changes made)
+
+. 
+. ***Generate State-Specific Linear Pre-Trend
+. sort state year
+
+. by state: gen trend = _n if year<1801
+(168 missing values generated)
+
+. replace trend=0 if trend==.
+(168 real changes made)
+
+. 
+. local states d_modena d_parma gd_tuscany lombardy papal_state sardinia two_si
+> cilies venetia
+
+. 
+. foreach s of local states {
+  2.     gen pretrend_`s' = trend * (state == "`s'")
+  3. }
+
+. 
+. drop trend
+
+. 
+. 
+. ***Quality shares
+. local variables annals amazon met
+
+. foreach variable of local variables {
+  2. gen share_`variable'=operas_`variable'/operas
+  3. }
+(135 missing values generated)
+(135 missing values generated)
+(135 missing values generated)
+
+. 
+. ***Years of French presence
+. gen french_domination=1801 if state=="lombardy" | state=="venetia"
+(246 missing values generated)
+
+. replace french_domination=1805 if state=="sardinia"
+(41 real changes made)
+
+. replace french_domination=1809 if state=="tuscany"
+(0 real changes made)
+
+. replace french_domination=1812 if state=="papal_state" | state=="two_sicilies
+> "
+(82 real changes made)
+
+. replace french_domination=1805 if french_domination==.
+(123 real changes made)
+
+. 
+. gen years_occupation=year-french_domination
+
+. 
+. ***Save the state-year analysis dataset used by the tables below
+. save "${intermediate_data}/operas_1781_1820.dta", replace
+(file D:/Giorcelli_Audit/11_opera_sensitivity/no_oneoff/Intermediate
+    Data/operas_1781_1820.dta not found)
+file D:/Giorcelli_Audit/11_opera_sensitivity/no_oneoff/Intermediate
+    Data/operas_1781_1820.dta saved
+
+. 
+. 
+. *****************************************************************************
+> ********************************************************************
+. ************************TABLE 1: New Operas Per State and Year across Eight S
+> tates within Italy, 1781–1820***************************************
+. *****************************************************************************
+> ********************************************************************
+. 
+. file open tab1 using "${output}/table1.txt", write replace
+(file D:/Giorcelli_Audit/11_opera_sensitivity/no_oneoff/Output/table1.txt not
+    found)
+
+. file write tab1 "Table 1: New Operas Per State and Year, 1781-1820" _n _n
+
+. file write tab1 _tab "All Years" _tab _tab _tab "Pre (1781-1800)" _tab _tab _
+> tab "Post (1801-1820)" _tab _tab _n
+
+. file write tab1 _tab "Copyright" _tab "No Copyright" _tab "Diff" _tab "Copyri
+> ght" _tab "No Copyright" _tab "Diff" _tab "Copyright" _tab "No Copyright" _ta
+> b "Diff" _n
+
+. 
+. foreach var in operas operas_annals operas_met operas_amazon {
+  2.     if "`var'" == "operas" local label "New Operas"
+  3.     if "`var'" == "operas_annals" local label "Annals (Loewenberg)"
+  4.     if "`var'" == "operas_met" local label "Met Opera"
+  5.     if "`var'" == "operas_amazon" local label "Amazon"
+  6. 
+.     sum `var' if copyright == 1 & year <= 1820
+  7.     local c_all = r(mean)
+  8.     sum `var' if copyright == 0 & year <= 1820
+  9.     local nc_all = r(mean)
+ 10.     local d_all = `c_all' - `nc_all'
+ 11. 
+.     sum `var' if copyright == 1 & year >= 1781 & year <= 1800
+ 12.     local c_pre = r(mean)
+ 13.     sum `var' if copyright == 0 & year >= 1781 & year <= 1800
+ 14.     local nc_pre = r(mean)
+ 15.     local d_pre = `c_pre' - `nc_pre'
+ 16. 
+.     sum `var' if copyright == 1 & year >= 1801 & year <= 1820
+ 17.     local c_post = r(mean)
+ 18.     sum `var' if copyright == 0 & year >= 1801 & year <= 1820
+ 19.     local nc_post = r(mean)
+ 20.     local d_post = `c_post' - `nc_post'
+ 21. 
+.     file write tab1 "`label'" _tab %5.3f (`c_all') _tab %5.3f (`nc_all') _tab
+>  %5.3f (`d_all') _tab %5.3f (`c_pre') _tab %5.3f (`nc_pre') _tab %5.3f (`d_pr
+> e') _tab %5.3f (`c_post') _tab %5.3f (`nc_post') _tab %5.3f (`d_post') _n
+ 22. }
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+      operas |         80      2.6625    2.310919          0          8
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+      operas |        240    1.183333    1.654123          0          8
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+      operas |         40         1.1    1.532553          0          7
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+      operas |        120    .7583333    1.195199          0          7
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+      operas |         40       4.225    1.860349          1          8
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+      operas |        120    1.608333    1.924175          0          8
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+operas_ann~s |         80       .3625     .679608          0          3
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+operas_ann~s |        240    .1166667    .3812188          0          2
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+operas_ann~s |         40        .125    .4043038          0          2
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+operas_ann~s |        120    .0833333    .3063291          0          2
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+operas_ann~s |         40          .6    .8101915          0          3
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+operas_ann~s |        120         .15     .442491          0          2
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+  operas_met |         80       .3625    .6607198          0          3
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+  operas_met |        240    .1041667     .356622          0          2
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+  operas_met |         40          .1    .3038218          0          1
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+  operas_met |        120    .0666667    .2820493          0          2
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+  operas_met |         40        .625    .8066232          0          3
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+  operas_met |        120    .1416667    .4159798          0          2
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+operas_ama~n |         80        .225    .6157223          0          3
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+operas_ama~n |        240       .0875    .3724986          0          3
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+operas_ama~n |         40        .025    .1581139          0          1
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+operas_ama~n |        120        .025    .1567796          0          1
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+operas_ama~n |         40        .425     .812956          0          3
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+operas_ama~n |        120         .15    .4962041          0          3
+
+. file close tab1
+
+. 
+. *****************************************************************************
+> ********************************************************************
+. ************************TABLE 3: Effects of Copyrights on the Creation of New
+>  Operas ************************************************************
+. *****************************************************************************
+> ********************************************************************
+. xtset state1 year
+
+Panel variable: state1 (strongly balanced)
+ Time variable: year, 1781 to 1821
+         Delta: 1 unit
+
+. 
+. ***Column 1: State and Year Fixed Effects
+. reg operas copyright_post1801 i.state1 i.year if year<=1820, nocon robust
+
+Linear regression                               Number of obs     =        320
+                                                F(47, 273)        =      13.49
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.7420
+                                                Root MSE          =     1.3675
+
+------------------------------------------------------------------------------
+             |               Robust
+      operas | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+copyrig~1801 |   2.287324   .4028054     5.68   0.000     1.494324    3.080324
+             |
+      state1 |
+    d_parma  |   .2130282    .165919     1.28   0.200    -.1136152    .5396715
+ gd_tuscany  |   .5130282    .162637     3.15   0.002      .192846    .8332104
+   lombardy  |   1.194366   .2584886     4.62   0.000     .6854819     1.70325
+papal_state  |   1.913028   .2877276     6.65   0.000     1.346581    2.479475
+   sardinia  |   .9880282   .2090704     4.73   0.000     .5764331    1.399623
+two_sicil~s  |   2.988028   .3187459     9.37   0.000     2.360516     3.61554
+    venetia  |   1.669366   .3669093     4.55   0.000     .9470349    2.391697
+             |
+        year |
+       1782  |  -.5598592   .1924512    -2.91   0.004    -.9387362   -.1809821
+       1783  |  -.1848592   .2417887    -0.76   0.445    -.6608666    .2911483
+       1784  |  -.5598592   .2695101    -2.08   0.039    -1.090441    -.029277
+       1785  |  -.5598592   .3204683    -1.75   0.082    -1.190762    .0710442
+       1786  |  -.6848592     .25239    -2.71   0.007    -1.181737   -.1879811
+       1787  |  -.6848592     .25239    -2.71   0.007    -1.181737   -.1879811
+       1788  |  -.5598592   .2100123    -2.67   0.008    -.9733085   -.1464098
+       1789  |  -.9348592   .2772446    -3.37   0.001    -1.480668   -.3890501
+       1790  |  -.5598592   .3628277    -1.54   0.124    -1.274155    .1544367
+       1791  |  -.4348592   .3626266    -1.20   0.231    -1.148759    .2790408
+       1792  |  -.6848592   .3831988    -1.79   0.075    -1.439259     .069541
+       1793  |   .4401408   .7542403     0.58   0.560    -1.044726    1.925007
+       1794  |   .0651408   .6170257     0.11   0.916    -1.149593    1.279874
+       1795  |  -.0598592   .5390809    -0.11   0.912    -1.121143    1.001425
+       1796  |  -.5598592   .5621793    -1.00   0.320    -1.666617    .5468985
+       1797  |   .3151408   .5430429     0.58   0.562    -.7539431    1.384225
+       1798  |  -.1848592   .2933435    -0.63   0.529     -.762362    .3926437
+       1799  |  -.3098592   .3169157    -0.98   0.329    -.9337684    .3140501
+       1800  |   .0651408   .3823751     0.17   0.865    -.6876379    .8179196
+       1801  |  -.0066901   .3782462    -0.02   0.986    -.7513402      .73796
+       1802  |   .7433099   .7055055     1.05   0.293    -.6456129    2.132233
+       1803  |   .2433099   .5886557     0.41   0.680    -.9155717    1.402191
+       1804  |   .7433099   .7329679     1.01   0.311    -.6996778    2.186298
+       1805  |   .7433099   .4050268     1.84   0.068     -.054063    1.540683
+       1806  |  -.5066901   .4925277    -1.03   0.305    -1.476325    .4629451
+       1807  |  -.1316901   .4075101    -0.32   0.747    -.9339518    .6705715
+       1808  |   .6183099   .6309581     0.98   0.328     -.623852    1.860472
+       1809  |   .4933099   .4541112     1.09   0.278     -.400695    1.387315
+       1810  |   .9933099   .5579477     1.78   0.076    -.1051171    2.091737
+       1811  |  -.3816901   .3923905    -0.97   0.332    -1.154186    .3908058
+       1812  |   .9933099   .5454551     1.82   0.070     -.080523    2.067143
+       1813  |   .4933099   .3665635     1.35   0.179    -.2283407     1.21496
+       1814  |   .8683099   .7563802     1.15   0.252    -.6207696    2.357389
+       1815  |    1.11831   .7746343     1.44   0.150    -.4067062    2.643326
+       1816  |    1.24331   .5739673     2.17   0.031     .1133453    2.373274
+       1817  |   .1183099   .4553646     0.26   0.795    -.7781626    1.014782
+       1818  |   .4933099   .4201535     1.17   0.241    -.3338429    1.320463
+       1819  |   .4933099   .5607278     0.88   0.380    -.6105903     1.59721
+       1820  |   .7433099   .7508543     0.99   0.323    -.7348906     2.22151
+------------------------------------------------------------------------------
+
+. sum operas if post1801==0 & year<=1820
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+      operas |        160      .84375    1.291223          0          7
+
+. local premean : di %5.3f r(mean)
+
+. outreg2 using "${output}/table3.xls", replace ctitle("Col 1") keep(copyright_
+> post1801) nocon dec(3) addtext(State FE, YES, Year FE, YES, Linear Pre-Trend,
+>  NO, State-Specific Pre-Trend, NO, Poisson, NO, Pre-Period Mean, `premean')
+D:/Giorcelli_Audit/11_opera_sensitivity/no_oneoff/Output/table3.xls
+dir : seeout
+
+. 
+. ***Column 2: Year Fixed Effects
+. reg operas copyright_post1801 copyright i.year if year<=1820, nocon robust
+
+Linear regression                               Number of obs     =        320
+                                                F(41, 279)        =      10.82
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.6019
+                                                Root MSE          =     1.6804
+
+------------------------------------------------------------------------------
+             |               Robust
+      operas | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+copyrig~1801 |   2.215027   .4324278     5.12   0.000     1.363792    3.066263
+   copyright |   .4016393   .2714058     1.48   0.140    -.1326239    .9359026
+             |
+        year |
+       1782  |   .5245902     .26387     1.99   0.048     .0051612    1.044019
+       1783  |   .8995902   .4803755     1.87   0.062    -.0460304    1.845211
+       1784  |   .5245902   .1805822     2.90   0.004     .1691135    .8800668
+       1785  |   .5245902   .5295686     0.99   0.323    -.5178672    1.567048
+       1786  |   .3995902   .4110988     0.97   0.332    -.4096591    1.208839
+       1787  |   .3995902   .3081677     1.30   0.196    -.2070388    1.006219
+       1788  |   .5245902   .3956342     1.33   0.186     -.254217    1.303397
+       1789  |   .1495902   .2826101     0.53   0.597    -.4067287     .705909
+       1790  |   .5245902   .3920634     1.34   0.182    -.2471879    1.296368
+       1791  |   .6495902    .474474     1.37   0.172    -.2844134    1.583594
+       1792  |   .3995902   .2517207     1.59   0.114    -.0959227    .8951031
+       1793  |    1.52459    .783566     1.95   0.053    -.0178619    3.067042
+       1794  |    1.14959   .8638186     1.33   0.184    -.5508395     2.85002
+       1795  |    1.02459   .5654797     1.81   0.071    -.0885584    2.137739
+       1796  |   .5245902   .4480877     1.17   0.243     -.357472    1.406652
+       1797  |    1.39959   .4486859     3.12   0.002     .5163506     2.28283
+       1798  |   .8995902     .28756     3.13   0.002     .3335273    1.465653
+       1799  |   .7745902   .4934768     1.57   0.118    -.1968204    1.746001
+       1800  |    1.14959   .4877135     2.36   0.019     .1895245    2.109656
+       1801  |   1.095833   .4068527     2.69   0.008     .2949425    1.896724
+       1802  |   1.845833   .9014665     2.05   0.042     .0712937    3.620373
+       1803  |   1.345833   .6911697     1.95   0.053    -.0147363    2.706403
+       1804  |   1.845833   .7088628     2.60   0.010     .4504346    3.241232
+       1805  |   1.845833   .5297008     3.48   0.001     .8031157    2.888551
+       1806  |   .5958333   .3934164     1.51   0.131     -.178608    1.370275
+       1807  |   .9708333   .5524983     1.76   0.080    -.1167612    2.058428
+       1808  |   1.720833   .6564005     2.62   0.009     .4287068     3.01296
+       1809  |   1.595833   .4265407     3.74   0.000     .7561867     2.43548
+       1810  |   2.095833   .6589891     3.18   0.002     .7986112    3.393056
+       1811  |   .7208333   .5090161     1.42   0.158    -.2811665    1.722833
+       1812  |   2.095833   .7202603     2.91   0.004     .6779988    3.513668
+       1813  |   1.595833   .5184926     3.08   0.002      .575179    2.616488
+       1814  |   1.970833   .8881255     2.22   0.027     .2225555    3.719111
+       1815  |   2.220833   1.012505     2.19   0.029     .2277137    4.213953
+       1816  |   2.345833   .8695805     2.70   0.007     .6340613    4.057605
+       1817  |   1.220833   .5485195     2.23   0.027      .141071    2.300596
+       1818  |   1.595833   .7054557     2.26   0.024     .2071416    2.984525
+       1819  |   1.595833   .8598398     1.86   0.065    -.0967639    3.288431
+       1820  |   1.845833   .9870414     1.87   0.063    -.0971608    3.788827
+------------------------------------------------------------------------------
+
+. sum operas if post1801==0 & year<=1820
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+      operas |        160      .84375    1.291223          0          7
+
+. local premean : di %5.3f r(mean)
+
+. outreg2 using "${output}/table3.xls", append ctitle("Col 2") keep(copyright_p
+> ost1801 copyright) nocon dec(3) addtext(State FE, NO, Year FE, YES, Linear Pr
+> e-Trend, NO, State-Specific Pre-Trend, NO, Poisson, NO, Pre-Period Mean, `pre
+> mean')
+D:/Giorcelli_Audit/11_opera_sensitivity/no_oneoff/Output/table3.xls
+dir : seeout
+
+. 
+. ***Column 3: State and Year Fixed Effects + Linear Pre-Trend for Lombardy and
+>  Venetia
+. reg operas copyright_post1801 i.state1 i.year linear_pretrend if year<=1820, 
+> nocon robust
+
+Linear regression                               Number of obs     =        320
+                                                F(48, 272)        =      13.10
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.7422
+                                                Root MSE          =     1.3695
+
+------------------------------------------------------------------------------
+             |               Robust
+      operas | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+copyrig~1801 |   2.481382   .4630309     5.36   0.000     1.569802    3.392962
+             |
+      state1 |
+    d_parma  |   .2205426   .1650512     1.34   0.183    -.1043975    .5454828
+ gd_tuscany  |   .5205426   .1618971     3.22   0.001      .201812    .8392732
+   lombardy  |    1.00657   .3934616     2.56   0.011     .2319532    1.781188
+papal_state  |   1.920543   .2869666     6.69   0.000     1.355585    2.485501
+   sardinia  |   .9955426   .2079516     4.79   0.000     .5861434    1.404942
+two_sicil~s  |   2.995543   .3179736     9.42   0.000     2.369541    3.621545
+    venetia  |    1.48157   .4207495     3.52   0.001     .6532309     2.30991
+             |
+        year |
+       1782  |  -.5269669   .2069359    -2.55   0.011    -.9343666   -.1195672
+       1783  |  -.1566469    .246315    -0.64   0.525    -.6415731    .3282792
+       1784  |   -.536327   .2781649    -1.93   0.055    -1.083957    .0113029
+       1785  |  -.5410071   .3130446    -1.73   0.085    -1.157305    .0752912
+       1786  |  -.6706871   .2450562    -2.74   0.007    -1.153135   -.1882392
+       1787  |  -.6753672   .2466777    -2.74   0.007    -1.161008   -.1897269
+       1788  |  -.5550473    .208174    -2.67   0.008    -.9648843   -.1452102
+       1789  |  -.9347273    .276664    -3.38   0.001    -1.479402   -.3900523
+       1790  |  -.5644074   .3645408    -1.55   0.123    -1.282088    .1532728
+       1791  |  -.4440874   .3633882    -1.22   0.223    -1.159498    .2713236
+       1792  |  -.6987675   .3850225    -1.81   0.071    -1.456771    .0592355
+       1793  |   .4215524   .7438421     0.57   0.571    -1.042867    1.885972
+       1794  |   .0418724   .6260579     0.07   0.947    -1.190663    1.274407
+       1795  |  -.0878077   .5211262    -0.17   0.866    -1.113761    .9381458
+       1796  |  -.5924878   .5496253    -1.08   0.282    -1.674548    .4895727
+       1797  |   .2778322   .5599623     0.50   0.620     -.824579    1.380243
+       1798  |  -.2268479   .3150952    -0.72   0.472    -.8471832    .3934875
+       1799  |  -.3565279   .3423053    -1.04   0.299    -1.030432    .3173766
+       1800  |    .013792   .4056044     0.03   0.973    -.7847311    .8123151
+       1801  |  -.0129522   .3782326    -0.03   0.973    -.7575876    .7316833
+       1802  |   .7370478   .7061545     1.04   0.298    -.6531754    2.127271
+       1803  |   .2370478   .5893888     0.40   0.688    -.9232961    1.397392
+       1804  |   .7370478   .7338998     1.00   0.316    -.7077982    2.181894
+       1805  |   .7370478   .4050884     1.82   0.070    -.0604593    1.534555
+       1806  |  -.5129522   .4930754    -1.04   0.299    -1.483682    .4577772
+       1807  |  -.1379522    .407636    -0.34   0.735    -.9404748    .6645704
+       1808  |   .6120478   .6314413     0.97   0.333    -.6310857    1.855181
+       1809  |   .4870478   .4541928     1.07   0.285    -.4071324    1.381228
+       1810  |   .9870478   .5583404     1.77   0.078    -.1121703    2.086266
+       1811  |  -.3879522   .3926306    -0.99   0.324    -1.160933    .3850291
+       1812  |   .9870478   .5458721     1.81   0.072    -.0876237    2.061719
+       1813  |   .4870478   .3664088     1.33   0.185      -.23431    1.208406
+       1814  |   .8620478   .7574464     1.14   0.256     -.629155    2.353251
+       1815  |   1.112048   .7754874     1.43   0.153    -.4146728    2.638768
+       1816  |   1.237048   .5741931     2.15   0.032     .1066201    2.367476
+       1817  |   .1120478   .4556841     0.25   0.806    -.7850683    1.009164
+       1818  |   .4870478   .4200842     1.16   0.247     -.339982    1.314078
+       1819  |   .4870478    .561049     0.87   0.386    -.6175028    1.591598
+       1820  |   .7370478   .7515973     0.98   0.328    -.7426396    2.216735
+             |
+linear_pre~d |   .0187203   .0351521     0.53   0.595    -.0504846    .0879251
+------------------------------------------------------------------------------
+
+. sum operas if post1801==0 & year<=1820
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+      operas |        160      .84375    1.291223          0          7
+
+. local premean : di %5.3f r(mean)
+
+. outreg2 using "${output}/table3.xls", append ctitle("Col 3") keep(copyright_p
+> ost1801) nocon dec(3) addtext(State FE, YES, Year FE, YES, Linear Pre-Trend, 
+> YES, State-Specific Pre-Trend, NO, Poisson, NO, Pre-Period Mean, `premean')
+D:/Giorcelli_Audit/11_opera_sensitivity/no_oneoff/Output/table3.xls
+dir : seeout
+
+. 
+. ***Column 4: State and Year Fixed Effects + State Specific Pre-Trend
+. reg operas copyright_post1801 i.state1 i.year pretrend_* if year<=1820, nocon
+>  robust
+
+Linear regression                               Number of obs     =        320
+                                                F(55, 265)        =      13.00
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.7690
+                                                Root MSE          =     1.3135
+
+------------------------------------------------------------------------------
+             |               Robust
+      operas | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+copyrig~1801 |   2.442105   .4901469     4.98   0.000     1.477027    3.407183
+             |
+      state1 |
+    d_parma  |   .1148515   .1813901     0.63   0.527    -.2422976    .4720006
+ gd_tuscany  |   .7950495    .227408     3.50   0.001     .3472931    1.242806
+   lombardy  |     1.7074    .438867     3.89   0.000     .8432897     2.57151
+papal_state  |   2.729703   .3901291     7.00   0.000     1.961556     3.49785
+   sardinia  |   1.212871   .2706341     4.48   0.000     .6800045    1.745738
+two_sicil~s  |   3.370297    .427219     7.89   0.000     2.529121    4.211473
+    venetia  |   1.382647   .4899186     2.82   0.005     .4180189    2.347276
+             |
+        year |
+       1782  |   .0391024     .89791     0.04   0.965    -1.728843    1.807048
+       1783  |   .8282048   1.337785     0.62   0.536    -1.805836    3.462245
+       1784  |   .8673072   1.778195     0.49   0.626    -2.633882    4.368496
+       1785  |    1.28141   2.229875     0.57   0.566    -3.109118    5.671937
+       1786  |   1.570512   2.661623     0.59   0.556    -3.670108    6.811132
+       1787  |   1.984614   3.105481     0.64   0.523    -4.129942    8.099171
+       1788  |   2.523717   3.543146     0.71   0.477    -4.452582    9.500015
+       1789  |   2.562819    3.99113     0.64   0.521    -5.295541    10.42118
+       1790  |   3.351922   4.442879     0.75   0.451    -5.395913    12.09976
+       1791  |   3.891024   4.884759     0.80   0.426    -5.726852     13.5089
+       1792  |   4.055126   5.325956     0.76   0.447    -6.431449     14.5417
+       1793  |   5.594229   5.810883     0.96   0.337    -5.847145     17.0356
+       1794  |   5.633331   6.243741     0.90   0.368    -6.660323    17.92699
+       1795  |   5.922434   6.662906     0.89   0.375    -7.196538     19.0414
+       1796  |   5.836536   7.108271     0.82   0.412    -8.159339    19.83241
+       1797  |   7.125638   7.562628     0.94   0.347    -7.764846    22.01612
+       1798  |   7.039741   7.989963     0.88   0.379    -8.692148    22.77163
+       1799  |   7.328843   8.434308     0.87   0.386    -9.277941    23.93563
+       1800  |   8.117946     8.8857     0.91   0.362    -9.377608     25.6135
+       1801  |  -.2746287   .3807611    -0.72   0.471    -1.024331    .4750733
+       1802  |   .4753713   .6167359     0.77   0.442    -.7389548    1.689697
+       1803  |  -.0246287   .6408727    -0.04   0.969    -1.286479    1.237222
+       1804  |   .4753713   .7455035     0.64   0.524    -.9924926    1.943235
+       1805  |   .4753713   .4485303     1.06   0.290    -.4077652    1.358508
+       1806  |  -.7746287   .4944988    -1.57   0.118    -1.748275    .1990179
+       1807  |  -.3996287   .4953266    -0.81   0.421    -1.374905    .5756476
+       1808  |   .3503713   .5861252     0.60   0.551    -.8036836    1.504426
+       1809  |   .2253713   .4380201     0.51   0.607    -.6370712    1.087814
+       1810  |   .7253713    .537817     1.35   0.179    -.3335669     1.78431
+       1811  |  -.6496287   .3587503    -1.81   0.071    -1.355992     .056735
+       1812  |   .7253713   .5110181     1.42   0.157    -.2808011    1.731544
+       1813  |   .2253713   .3791696     0.59   0.553     -.521197    .9719396
+       1814  |   .6003713   .7520232     0.80   0.425    -.8803296    2.081072
+       1815  |   .8503713   .7502664     1.13   0.258    -.6268704    2.327613
+       1816  |   .9753713   .4819051     2.02   0.044     .0265212    1.924221
+       1817  |  -.1496287   .4086458    -0.37   0.715    -.9542343    .6549769
+       1818  |   .2253713   .3510228     0.64   0.521    -.4657772    .9165197
+       1819  |   .2253713   .5305172     0.42   0.671    -.8191938    1.269936
+       1820  |   .4753713   .6596742     0.72   0.472    -.8234984    1.774241
+             |
+pretrend_~na |  -.3729137    .443583    -0.84   0.401    -1.246309    .5004818
+pretrend_~ma |  -.3471711   .4459677    -0.78   0.437    -1.225262    .5309198
+pretrend_g~y |  -.4195898   .4464369    -0.94   0.348    -1.298604    .4594249
+pretrend_l~y |  -.4783332   .4446567    -1.08   0.283    -1.353843    .3971763
+pretrend_p~e |  -.5214286   .4499622    -1.16   0.248    -1.407384    .3645272
+pretrend_s~a |  -.4086987   .4463498    -0.92   0.361    -1.287542    .4701444
+pretrend_t~s |  -.4386846   .4480318    -0.98   0.328     -1.32084    .4434704
+pretrend_v~a |  -.3259994   .4464886    -0.73   0.466    -1.205116    .5531171
+------------------------------------------------------------------------------
+
+. sum operas if post1801==0 & year<=1820
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+      operas |        160      .84375    1.291223          0          7
+
+. local premean : di %5.3f r(mean)
+
+. outreg2 using "${output}/table3.xls", append ctitle("Col 4") keep(copyright_p
+> ost1801) nocon dec(3) addtext(State FE, YES, Year FE, YES, Linear Pre-Trend, 
+> NO, State-Specific Pre-Trend, YES, Poisson, NO, Pre-Period Mean, `premean')
+D:/Giorcelli_Audit/11_opera_sensitivity/no_oneoff/Output/table3.xls
+dir : seeout
+
+. 
+. ***Column 5: Poisson
+. poisson operas copyright_post1801 i.state1 i.year if year<=1820, vce(robust)
+
+Iteration 0:   log pseudolikelihood = -401.20341  
+Iteration 1:   log pseudolikelihood = -397.99016  
+Iteration 2:   log pseudolikelihood = -397.82476  
+Iteration 3:   log pseudolikelihood = -397.82414  
+Iteration 4:   log pseudolikelihood = -397.82414  
+
+Poisson regression                                      Number of obs =    320
+                                                        Wald chi2(47) = 489.03
+                                                        Prob > chi2   = 0.0000
+Log pseudolikelihood = -397.82414                       Pseudo R2     = 0.3691
+
+------------------------------------------------------------------------------
+             |               Robust
+      operas | Coefficient  std. err.      z    P>|z|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+copyrig~1801 |   .5938784   .2429947     2.44   0.015     .1176175    1.070139
+             |
+      state1 |
+    d_parma  |   1.791759   .7332406     2.44   0.015     .3546343    3.228885
+ gd_tuscany  |   2.484907   .7063446     3.52   0.000     1.100497    3.869317
+   lombardy  |   3.442576   .7131566     4.83   0.000     2.044815    4.840337
+papal_state  |   3.688879   .6909042     5.34   0.000     2.334732    5.043027
+   sardinia  |   3.068053   .6976295     4.40   0.000     1.700724    4.435381
+two_sicil~s  |   4.119037   .6872962     5.99   0.000     2.771961    5.466113
+    venetia  |   3.621455   .7237927     5.00   0.000     2.202848    5.040063
+             |
+        year |
+       1782  |  -.4700036   .3852132    -1.22   0.222    -1.225008    .2850003
+       1783  |  -1.23e-16   .4176581    -0.00   1.000    -.8185948    .8185948
+       1784  |  -.4700036   .3799059    -1.24   0.216    -1.214606    .2745983
+       1785  |  -.4700036   .6679353    -0.70   0.482    -1.779133    .8391256
+       1786  |  -.6931472   .6334061    -1.09   0.274      -1.9346    .5483059
+       1787  |  -.6931472   .4956381    -1.40   0.162     -1.66458    .2782857
+       1788  |  -.4700036   .5013034    -0.94   0.348     -1.45254    .5125331
+       1789  |  -1.386294    .852167    -1.63   0.104    -3.056511    .2839222
+       1790  |  -.4700036   .6184202    -0.76   0.447    -1.682085    .7420777
+       1791  |  -.2876821   .5825984    -0.49   0.621    -1.429554    .8541898
+       1792  |  -.6931472   .5883632    -1.18   0.239    -1.846318    .4600235
+       1793  |   .4855078   .5548274     0.88   0.382     -.601934     1.57295
+       1794  |   .2231436   .5783871     0.39   0.700    -.9104744    1.356761
+       1795  |    .117783    .562144     0.21   0.834     -.983999    1.219565
+       1796  |  -.4700036   .8155091    -0.58   0.564    -2.068372    1.128365
+       1797  |   .4054651   .4988318     0.81   0.416    -.5722273    1.383158
+       1798  |  -1.80e-16   .4034059    -0.00   1.000    -.7906611    .7906611
+       1799  |  -.1335314    .490284    -0.27   0.785     -1.09447    .8274076
+       1800  |   .2231436   .4483868     0.50   0.619    -.6556784    1.101966
+       1801  |    .325077   .3952406     0.82   0.411    -.4495803    1.099734
+       1802  |    .681752   .4337165     1.57   0.116    -.1683168    1.531821
+       1803  |   .4586084   .4488437     1.02   0.307     -.421109    1.338326
+       1804  |    .681752   .4568984     1.49   0.136    -.2137524    1.577256
+       1805  |    .681752   .3776763     1.81   0.071      -.05848    1.421984
+       1806  |  -.0113952   .4662765    -0.02   0.981    -.9252803    .9024899
+       1807  |   .2509691   .3978765     0.63   0.528    -.5288546    1.030793
+       1808  |   .6304587   .4431864     1.42   0.155    -.2381706    1.499088
+       1809  |   .5763915   .4115803     1.40   0.161    -.2302911    1.383074
+       1810  |   .7770622   .3983247     1.95   0.051    -.0036399    1.557764
+       1811  |    .083915   .4178128     0.20   0.841    -.7349831     .902813
+       1812  |   .7770622   .3823897     2.03   0.042     .0275921    1.526532
+       1813  |   .5763915   .3815532     1.51   0.131    -.1714392    1.324222
+       1814  |   .7305421   .4421306     1.65   0.098    -.1360179    1.597102
+       1815  |   .8215139   .4108295     2.00   0.046     .0163029    1.626725
+       1816  |   .8640735   .3756147     2.30   0.021     .1278822    1.600265
+       1817  |   .3940699   .4183824     0.94   0.346    -.4259445    1.214084
+       1818  |   .5763915    .375614     1.53   0.125    -.1597984    1.312581
+       1819  |   .5763915   .3999465     1.44   0.150    -.2074893    1.360272
+       1820  |    .681752   .4372007     1.56   0.119    -.1751456     1.53865
+             |
+       _cons |  -3.270801   .7607541    -4.30   0.000    -4.761851    -1.77975
+------------------------------------------------------------------------------
+
+. margins, dydx(copyright_post1801) post
+
+Average marginal effects                                   Number of obs = 320
+Model VCE: Robust
+
+Expression: Predicted number of events, predict()
+dy/dx wrt:  copyright_post1801
+
+------------------------------------------------------------------------------
+             |            Delta-method
+             |      dy/dx   std. err.      z    P>|z|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+copyrig~1801 |   .9223674   .3724316     2.48   0.013     .1924149     1.65232
+------------------------------------------------------------------------------
+
+. sum operas if post1801==0 & year<=1820
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+      operas |        160      .84375    1.291223          0          7
+
+. local premean : di %5.3f r(mean)
+
+. outreg2 using "${output}/table3.xls", append ctitle("Col 5 Poisson") keep(cop
+> yright_post1801) nocon dec(3) addtext(State FE, YES, Year FE, YES, Linear Pre
+> -Trend, NO, State-Specific Pre-Trend, NO, Poisson, YES, Pre-Period Mean, `pre
+> mean')
+D:/Giorcelli_Audit/11_opera_sensitivity/no_oneoff/Output/table3.xls
+dir : seeout
+
+. 
+. 
+. *****************************************************************************
+> ********************************************************************
+. ************************TABLE 4: Effects of Copyrights on the Quality of New 
+> Operas  ************************************************************
+. *****************************************************************************
+> ********************************************************************
+. 
+. ****HISTORICALLY POPULAR OPERAS IN LOEWENBERG (1978)
+. ***Column 1: Count
+. reg operas_annals copyright_post1801 i.state1 i.year if year<=1820, nocon rob
+> ust
+
+Linear regression                               Number of obs     =        320
+                                                F(47, 273)        =       1.42
+                                                Prob > F          =     0.0475
+                                                R-squared         =     0.3446
+                                                Root MSE          =     .45174
+
+------------------------------------------------------------------------------
+             |               Robust
+operas_ann~s | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+copyrig~1801 |    .415493   .1515038     2.74   0.007     .1172287    .7137572
+             |
+      state1 |
+    d_parma  |   .0535211   .0554262     0.97   0.335    -.0555959    .1626382
+ gd_tuscany  |   .0035211   .0400158     0.09   0.930    -.0752577    .0822999
+   lombardy  |   .0457746   .0803717     0.57   0.569    -.1124525    .2040018
+papal_state  |   .1785211   .0699171     2.55   0.011     .0408759    .3161663
+   sardinia  |   .0535211   .0602313     0.89   0.375    -.0650558     .172098
+two_sicil~s  |   .3035211   .0916505     3.31   0.001     .1230895    .4839527
+    venetia  |   .2207746   .1115117     1.98   0.049     .0012424    .4403069
+             |
+        year |
+       1782  |  -.1073944   .0502865    -2.14   0.034     -.206393   -.0083957
+       1783  |  -.1073944   .0502865    -2.14   0.034     -.206393   -.0083957
+       1784  |  -.1073944   .0502865    -2.14   0.034     -.206393   -.0083957
+       1785  |  -.1073944   .0502865    -2.14   0.034     -.206393   -.0083957
+       1786  |  -.1073944   .0502865    -2.14   0.034     -.206393   -.0083957
+       1787  |  -.1073944   .0502865    -2.14   0.034     -.206393   -.0083957
+       1788  |   .0176056   .1158095     0.15   0.879    -.2103875    .2455988
+       1789  |  -.1073944   .0502865    -2.14   0.034     -.206393   -.0083957
+       1790  |   .0176056     .10491     0.17   0.867    -.1889298     .224141
+       1791  |  -.1073944   .0502865    -2.14   0.034     -.206393   -.0083957
+       1792  |   .1426056   .1551201     0.92   0.359    -.1627779    .4479892
+       1793  |   .2676056   .1691141     1.58   0.115    -.0653278    .6005391
+       1794  |   .1426056   .2253018     0.63   0.527    -.3009441    .5861553
+       1795  |   .1426056    .149252     0.96   0.340    -.1512254    .4364367
+       1796  |   .1426056   .2324319     0.61   0.540    -.3149811    .6001924
+       1797  |   .0176056   .1410874     0.12   0.901     -.260152    .2953632
+       1798  |   .0176056   .1410874     0.12   0.901     -.260152    .2953632
+       1799  |  -.1073944   .0502865    -2.14   0.034     -.206393   -.0083957
+       1800  |  -.1073944   .0502865    -2.14   0.034     -.206393   -.0083957
+       1801  |   .0387324   .1047257     0.37   0.712    -.1674402    .2449049
+       1802  |  -.0862676   .1206522    -0.72   0.475    -.3237945    .1512593
+       1803  |  -.0862676   .0937428    -0.92   0.358    -.2708183    .0982831
+       1804  |   .0387324   .1953593     0.20   0.843    -.3458699    .4233347
+       1805  |   .0387324   .1638467     0.24   0.813    -.2838311    .3612959
+       1806  |  -.0862676   .1206522    -0.72   0.475    -.3237945    .1512593
+       1807  |  -.0862676   .1581588    -0.55   0.586    -.3976336    .2250984
+       1808  |   .1637324   .1539939     1.06   0.289    -.1394341    .4668989
+       1809  |  -.2112676   .0933498    -2.26   0.024    -.3950447   -.0274905
+       1810  |   .0387324   .1451775     0.27   0.790    -.2470773     .324542
+       1811  |  -.2112676   .0933498    -2.26   0.024    -.3950447   -.0274905
+       1812  |   .0387324   .1953593     0.20   0.843    -.3458699    .4233347
+       1813  |   .1637324   .3112023     0.53   0.599    -.4489289    .7763937
+       1814  |   .0387324   .2229433     0.17   0.862    -.4001743    .4776391
+       1815  |  -.0862676   .1433356    -0.60   0.548    -.3684512     .195916
+       1816  |   .5387324   .3281557     1.64   0.102     -.107305     1.18477
+       1817  |   .2887324   .2396459     1.20   0.229    -.1830566    .7605214
+       1818  |   .1637324   .2481728     0.66   0.510    -.3248434    .6523081
+       1819  |   .0387324   .1495881     0.26   0.796    -.2557605    .3332253
+       1820  |   .2887324   .2966133     0.97   0.331    -.2952077    .8726725
+------------------------------------------------------------------------------
+
+. sum operas_annals if post1801==0 & year<=1820
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+operas_ann~s |        160      .09375    .3326447          0          2
+
+. local premean : di %5.3f r(mean)
+
+. outreg2 using "${output}/table4.xls", replace ctitle("Annals Count") keep(cop
+> yright_post1801) nocon dec(3) addtext(State FE, YES, Year FE, YES, Linear Pre
+> -Trend, NO, State-Specific Pre-Trend, NO, Poisson, NO, Pre-Period Mean, `prem
+> ean')
+D:/Giorcelli_Audit/11_opera_sensitivity/no_oneoff/Output/table4.xls
+dir : seeout
+
+. 
+. ***Column 2: Share
+. reg share_annals copyright_post1801 i.state1 i.year if year<=1820, nocon robu
+> st
+
+Linear regression                               Number of obs     =        185
+                                                F(46, 138)        =          .
+                                                Prob > F          =          .
+                                                R-squared         =     0.3916
+                                                Root MSE          =     .23972
+
+------------------------------------------------------------------------------
+             |               Robust
+share_annals | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+copyrig~1801 |   .1477594   .0858193     1.72   0.087    -.0219314    .3174501
+             |
+      state1 |
+    d_parma  |   .1551124    .153225     1.01   0.313      -.14786    .4580847
+ gd_tuscany  |   .0196057   .0692491     0.28   0.778    -.1173209    .1565323
+   lombardy  |  -.0584381    .073937    -0.79   0.431     -.204634    .0877579
+papal_state  |   .0795555   .0595747     1.34   0.184    -.0382417    .1973527
+   sardinia  |  -.0006907   .0502133    -0.01   0.989    -.0999776    .0985962
+two_sicil~s  |   .0331489   .0448583     0.74   0.461    -.0555496    .1218474
+    venetia  |  -.0279928   .0688902    -0.41   0.685    -.1642097    .1082241
+             |
+        year |
+       1782  |  -.0065684   .0522911    -0.13   0.900    -.1099637    .0968269
+       1783  |  -.0051166   .0456302    -0.11   0.911    -.0953414    .0851083
+       1784  |  -.0051166   .0456302    -0.11   0.911    -.0953414    .0851083
+       1785  |  -.0563522   .0480918    -1.17   0.243    -.1514444    .0387399
+       1786  |  -.0563522   .0480918    -1.17   0.243    -.1514444    .0387399
+       1787  |  -.0373379   .0443581    -0.84   0.401    -.1250473    .0503715
+       1788  |   .3050961   .3420525     0.89   0.374    -.3712455    .9814377
+       1789  |  -.0331489   .0448583    -0.74   0.461    -.1218474    .0555496
+       1790  |   .2474219   .1848594     1.34   0.183    -.1181013    .6129451
+       1791  |  -.0025781   .0502549    -0.05   0.959    -.1019474    .0967912
+       1792  |   .6132438   .2891784     2.12   0.036     .0414503    1.185037
+       1793  |   .2709509   .2051997     1.32   0.189    -.1347911    .6766929
+       1794  |   .0849217   .0731611     1.16   0.248      -.05974    .2295834
+       1795  |    .240044    .248349     0.97   0.335    -.2510175    .7311054
+       1796  |   .2643417   .2205587     1.20   0.233    -.1717698    .7004533
+       1797  |   .1058944   .1122955     0.94   0.347    -.1161479    .3279367
+       1798  |   .1365508   .1534256     0.89   0.375    -.1668182    .4399197
+       1799  |   .0134932   .0470613     0.29   0.775    -.0795613    .1065476
+       1800  |   -.051886   .0581617    -0.89   0.374    -.1668892    .0631173
+       1801  |   .0283594   .0869916     0.33   0.745    -.1436494    .2003681
+       1802  |  -.0182796   .0663474    -0.28   0.783    -.1494685    .1129093
+       1803  |  -.0491981   .0502061    -0.98   0.329    -.1484708    .0500747
+       1804  |  -.0115117   .0596609    -0.19   0.847    -.1294794    .1064561
+       1805  |   .0598821   .0939269     0.64   0.525    -.1258398     .245604
+       1806  |  -.0151179   .0580087    -0.26   0.795    -.1298188     .099583
+       1807  |   .0720258   .1648619     0.44   0.663    -.2539562    .3980077
+       1808  |   .1098821   .0896646     1.23   0.222     -.067412    .2871762
+       1809  |  -.0708314   .0537908    -1.32   0.190    -.1771921    .0355293
+       1810  |   .0003583   .0516876     0.01   0.994    -.1018438    .1025604
+       1811  |  -.0642203    .046656    -1.38   0.171    -.1564733    .0280327
+       1812  |  -.0287143   .0856031    -0.34   0.738    -.1979777    .1405491
+       1813  |   .0682154    .124348     0.55   0.584    -.1776584    .3140893
+       1814  |  -.0218734   .0648181    -0.34   0.736    -.1500386    .1062917
+       1815  |  -.0392203   .0574206    -0.68   0.496    -.1527583    .0743176
+       1816  |   .1376599   .0936432     1.47   0.144    -.0475012     .322821
+       1817  |    .169113   .1108257     1.53   0.129     -.050023     .388249
+       1818  |   .0657797   .1022716     0.64   0.521    -.1364422    .2680016
+       1819  |   .0225805   .0700951     0.32   0.748    -.1160188    .1611798
+       1820  |   .2043511    .218889     0.93   0.352    -.2284588     .637161
+------------------------------------------------------------------------------
+
+. sum share_annals if post1801==0 & year<=1820
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+share_annals |         73    .1227658    .3039768          0          1
+
+. local premean : di %5.3f r(mean)
+
+. outreg2 using "${output}/table4.xls", append ctitle("Annals Share") keep(copy
+> right_post1801) nocon dec(3) addtext(State FE, YES, Year FE, YES, Linear Pre-
+> Trend, NO, State-Specific Pre-Trend, NO, Poisson, NO, Pre-Period Mean, `preme
+> an')
+D:/Giorcelli_Audit/11_opera_sensitivity/no_oneoff/Output/table4.xls
+dir : seeout
+
+. 
+. ****OPERAS PERFORMED AT THE METROPOLITAN, 1900-2014
+. ***Column 3: Count
+. reg operas_met copyright_post1801 i.state1 i.year if year<=1820, nocon robust
+
+Linear regression                               Number of obs     =        320
+                                                F(47, 273)        =       1.61
+                                                Prob > F          =     0.0109
+                                                R-squared         =     0.3710
+                                                Root MSE          =     .42392
+
+------------------------------------------------------------------------------
+             |               Robust
+  operas_met | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+copyrig~1801 |    .456338   .1436621     3.18   0.002     .1735116    .7391644
+             |
+      state1 |
+    d_parma  |   .0059859   .0403519     0.15   0.882    -.0734545    .0854264
+ gd_tuscany  |   .0059859   .0380826     0.16   0.875     -.068987    .0809588
+   lombardy  |   .0278169   .0764717     0.36   0.716    -.1227322     .178366
+papal_state  |   .1559859   .0613235     2.54   0.012     .0352589     .276713
+   sardinia  |   .0559859   .0589832     0.95   0.343    -.0601338    .1721057
+two_sicil~s  |   .3059859   .0910357     3.36   0.001     .1267647    .4852072
+    venetia  |   .2028169   .0938871     2.16   0.032     .0179821    .3876517
+             |
+        year |
+       1782  |  -.0950704   .0490611    -1.94   0.054    -.1916566    .0015157
+       1783  |  -.0950704   .0490611    -1.94   0.054    -.1916566    .0015157
+       1784  |  -.0950704   .0490611    -1.94   0.054    -.1916566    .0015157
+       1785  |  -.0950704   .0490611    -1.94   0.054    -.1916566    .0015157
+       1786  |  -.0950704   .0490611    -1.94   0.054    -.1916566    .0015157
+       1787  |  -.0950704   .0490611    -1.94   0.054    -.1916566    .0015157
+       1788  |   .0299296   .1161938     0.26   0.797    -.1988202    .2586794
+       1789  |  -.0950704   .0490611    -1.94   0.054    -.1916566    .0015157
+       1790  |   .0299296   .1018818     0.29   0.769    -.1706442    .2305033
+       1791  |  -.0950704   .0490611    -1.94   0.054    -.1916566    .0015157
+       1792  |   .1549296   .1571988     0.99   0.325    -.1545463    .4644055
+       1793  |   .2799296   .1663724     1.68   0.094    -.0476065    .6074656
+       1794  |   .1549296   .2227784     0.70   0.487    -.2836523    .5935115
+       1795  |   .1549296   .1508337     1.03   0.305    -.1420154    .4518745
+       1796  |   .0299296   .1161938     0.26   0.797    -.1988202    .2586794
+       1797  |  -.0950704   .0490611    -1.94   0.054    -.1916566    .0015157
+       1798  |  -.0950704   .0490611    -1.94   0.054    -.1916566    .0015157
+       1799  |  -.0950704   .0490611    -1.94   0.054    -.1916566    .0015157
+       1800  |  -.0950704   .0490611    -1.94   0.054    -.1916566    .0015157
+       1801  |   .0408451    .100027     0.41   0.683    -.1560772    .2377673
+       1802  |  -.0841549    .120138    -0.70   0.484    -.3206696    .1523597
+       1803  |  -.0841549   .0930801    -0.90   0.367     -.267401    .0990911
+       1804  |   .0408451   .1928813     0.21   0.832    -.3388787    .4205689
+       1805  |   .0408451   .1656442     0.25   0.805    -.2852573    .3669474
+       1806  |  -.0841549    .120138    -0.70   0.484    -.3206696    .1523597
+       1807  |  -.0841549   .1626184    -0.52   0.605    -.4043005    .2359906
+       1808  |   .1658451   .1502475     1.10   0.271    -.1299459     .461636
+       1809  |  -.2091549   .0971012    -2.15   0.032    -.4003173   -.0179925
+       1810  |   .0408451   .1472031     0.28   0.782    -.2489525    .3306427
+       1811  |  -.2091549   .0971012    -2.15   0.032    -.4003173   -.0179925
+       1812  |   .0408451   .1928813     0.21   0.832    -.3388787    .4205689
+       1813  |   .1658451   .3082961     0.54   0.591     -.441095    .7727851
+       1814  |   .0408451   .2207751     0.19   0.853    -.3937931    .4754832
+       1815  |  -.0841549   .1451958    -0.58   0.563    -.3700006    .2016907
+       1816  |   .4158451   .2759214     1.51   0.133    -.1273592    .9590493
+       1817  |   .2908451   .2387602     1.22   0.224    -.1792002    .7608903
+       1818  |   .1658451   .2472053     0.67   0.503    -.3208259     .652516
+       1819  |   .1658451   .1167735     1.42   0.157     -.064046    .3957361
+       1820  |   .2908451    .298122     0.98   0.330    -.2960653    .8777554
+------------------------------------------------------------------------------
+
+. sum operas_met if post1801==0 & year<=1820
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+  operas_met |        160        .075    .2870365          0          2
+
+. local premean : di %5.3f r(mean)
+
+. outreg2 using "${output}/table4.xls", append ctitle("Met Count") keep(copyrig
+> ht_post1801) nocon dec(3) addtext(State FE, YES, Year FE, YES, Linear Pre-Tre
+> nd, NO, State-Specific Pre-Trend, NO, Poisson, NO, Pre-Period Mean, `premean'
+> )
+D:/Giorcelli_Audit/11_opera_sensitivity/no_oneoff/Output/table4.xls
+dir : seeout
+
+. 
+. ***Column 4: Share
+. reg share_met copyright_post1801 i.state1 i.year if year<=1820, nocon robust
+
+Linear regression                               Number of obs     =        185
+                                                F(46, 138)        =          .
+                                                Prob > F          =          .
+                                                R-squared         =     0.4227
+                                                Root MSE          =     .21329
+
+------------------------------------------------------------------------------
+             |               Robust
+   share_met | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+copyrig~1801 |   .1432058   .0821031     1.74   0.083     -.019137    .3055485
+             |
+      state1 |
+    d_parma  |  -.0520233   .0690523    -0.75   0.452    -.1885607    .0845142
+ gd_tuscany  |  -.0044055   .0596712    -0.07   0.941    -.1223936    .1135825
+   lombardy  |   -.074891   .0645063    -1.16   0.248    -.2024396    .0526576
+papal_state  |   .0580776     .04896     1.19   0.238    -.0387311    .1548863
+   sardinia  |  -.0032356   .0398106    -0.08   0.935    -.0819533    .0754821
+two_sicil~s  |   .0136991   .0327417     0.42   0.676    -.0510413    .0784394
+    venetia  |  -.0387806   .0610435    -0.64   0.526    -.1594822    .0819209
+             |
+        year |
+       1782  |   .0104737   .0408283     0.26   0.798    -.0702563    .0912037
+       1783  |   .0090261   .0332999     0.27   0.787    -.0568179    .0748701
+       1784  |   .0090261   .0332999     0.27   0.787    -.0568179    .0748701
+       1785  |  -.0358883   .0360676    -1.00   0.321     -.107205    .0354283
+       1786  |  -.0358883   .0360676    -1.00   0.321     -.107205    .0354283
+       1787  |   -.022847   .0296507    -0.77   0.442    -.0814754    .0357813
+       1788  |   .3223346   .3376763     0.95   0.341    -.3453539    .9900232
+       1789  |  -.0136991   .0327417    -0.42   0.676    -.0784394    .0510413
+       1790  |   .2625408   .1858285     1.41   0.160    -.1048986    .6299802
+       1791  |   .0125408   .0378587     0.33   0.741    -.0623174     .087399
+       1792  |   .6923683   .3118814     2.22   0.028      .075684    1.309053
+       1793  |   .3265184   .1840521     1.77   0.078    -.0374085    .6904452
+       1794  |   .0972306    .069388     1.40   0.163    -.0399706    .2344318
+       1795  |   .3047568    .224033     1.36   0.176    -.1382244     .747738
+       1796  |   .1460081   .1220397     1.20   0.234    -.0953015    .3873177
+       1797  |   .0038098    .020715     0.18   0.854      -.03715    .0447695
+       1798  |   .0161923    .030678     0.53   0.598    -.0444675    .0768521
+       1799  |    .025802   .0360235     0.72   0.475    -.0454273    .0970313
+       1800  |   .0046866   .0296346     0.16   0.875      -.05391    .0632832
+       1801  |   .0797632   .0656072     1.22   0.226    -.0499623    .2094886
+       1802  |   .0019778   .0587697     0.03   0.973    -.1142277    .1181833
+       1803  |  -.0298791   .0379812    -0.79   0.433    -.1049796    .0452213
+       1804  |   .0053647   .0497978     0.11   0.914    -.0931007    .1038301
+       1805  |   .0771874   .0897085     0.86   0.391    -.1001935    .2545684
+       1806  |   .0021874   .0493055     0.04   0.965    -.0953045    .0996794
+       1807  |   .1164497   .1557024     0.75   0.456    -.1914212    .4243206
+       1808  |   .1271874    .082186     1.55   0.124    -.0353192     .289694
+       1809  |  -.0264075   .0346298    -0.76   0.447    -.0948811    .0420662
+       1810  |   .0176636   .0415109     0.43   0.671    -.0644159    .0997432
+       1811  |  -.0482562   .0335069    -1.44   0.152    -.1145095    .0179971
+       1812  |    .028168    .064015     0.44   0.661     -.098409     .154745
+       1813  |   .0855208   .1198763     0.71   0.477    -.1515111    .3225526
+       1814  |   .0259507   .0476508     0.54   0.587    -.0682695    .1201709
+       1815  |  -.0232562   .0479002    -0.49   0.628    -.1179693     .071457
+       1816  |   .1271874   .0852579     1.49   0.138    -.0413933    .2957681
+       1817  |   .1850771   .1088429     1.70   0.091    -.0301383    .4002926
+       1818  |   .0817438   .0984643     0.83   0.408      -.11295    .2764376
+       1819  |   .0954414   .0631877     1.51   0.133    -.0294999    .2203827
+       1820  |   .2203152   .2133994     1.03   0.304    -.2016401    .6422706
+------------------------------------------------------------------------------
+
+. sum share_met if post1801==0 & year<=1820
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+   share_met |         73    .0919439    .2621634          0          1
+
+. local premean : di %5.3f r(mean)
+
+. outreg2 using "${output}/table4.xls", append ctitle("Met Share") keep(copyrig
+> ht_post1801) nocon dec(3) addtext(State FE, YES, Year FE, YES, Linear Pre-Tre
+> nd, NO, State-Specific Pre-Trend, NO, Poisson, NO, Pre-Period Mean, `premean'
+> )
+D:/Giorcelli_Audit/11_opera_sensitivity/no_oneoff/Output/table4.xls
+dir : seeout
+
+. 
+. ****DURABLE OPERAS ON AMAZON TODAY
+. ***Column 5: Count
+. reg operas_amazon copyright_post1801 i.state1 i.year if year<=1820, nocon rob
+> ust
+
+Linear regression                               Number of obs     =        320
+                                                F(47, 273)        =       1.08
+                                                Prob > F          =     0.3452
+                                                R-squared         =     0.3598
+                                                Root MSE          =     .40224
+
+------------------------------------------------------------------------------
+             |               Robust
+operas_ama~n | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+copyrig~1801 |   .2799296   .1285309     2.18   0.030     .0268919    .5329673
+             |
+      state1 |
+    d_parma  |  -.0147887   .0436762    -0.34   0.735    -.1007737    .0711963
+ gd_tuscany  |  -.0147887   .0436762    -0.34   0.735    -.1007737    .0711963
+   lombardy  |  -.0047535    .068596    -0.07   0.945    -.1397979    .1302908
+papal_state  |   .2102113   .0698543     3.01   0.003     .0726896    .3477329
+   sardinia  |  -.0147887   .0436762    -0.34   0.735    -.1007737    .0711963
+two_sicil~s  |   .2852113   .0988553     2.89   0.004     .0905957    .4798268
+    venetia  |   .1452465   .0760979     1.91   0.057    -.0045667    .2950597
+             |
+        year |
+       1782  |  -.0739437   .0530734    -1.39   0.165    -.1784288    .0305415
+       1783  |  -.0739437   .0530734    -1.39   0.165    -.1784288    .0305415
+       1784  |  -.0739437   .0530734    -1.39   0.165    -.1784288    .0305415
+       1785  |  -.0739437   .0530734    -1.39   0.165    -.1784288    .0305415
+       1786  |  -.0739437   .0530734    -1.39   0.165    -.1784288    .0305415
+       1787  |  -.0739437   .0530734    -1.39   0.165    -.1784288    .0305415
+       1788  |  -.0739437   .0530734    -1.39   0.165    -.1784288    .0305415
+       1789  |  -.0739437   .0530734    -1.39   0.165    -.1784288    .0305415
+       1790  |  -.0739437   .0530734    -1.39   0.165    -.1784288    .0305415
+       1791  |  -.0739437   .0530734    -1.39   0.165    -.1784288    .0305415
+       1792  |  -.0739437   .0530734    -1.39   0.165    -.1784288    .0305415
+       1793  |   .0510563   .1040298     0.49   0.624    -.1537463     .255859
+       1794  |  -.0739437   .0530734    -1.39   0.165    -.1784288    .0305415
+       1795  |   .0510563   .1161554     0.44   0.661    -.1776178    .2797304
+       1796  |   .0510563   .1231989     0.41   0.679    -.1914843     .293597
+       1797  |   .0510563   .1040298     0.49   0.624    -.1537463     .255859
+       1798  |  -.0739437   .0530734    -1.39   0.165    -.1784288    .0305415
+       1799  |  -.0739437   .0530734    -1.39   0.165    -.1784288    .0305415
+       1800  |  -.0739437   .0530734    -1.39   0.165    -.1784288    .0305415
+       1801  |  -.0189261   .1030587    -0.18   0.854    -.2218168    .1839646
+       1802  |  -.1439261   .0749078    -1.92   0.056    -.2913963    .0035442
+       1803  |  -.1439261   .0749078    -1.92   0.056    -.2913963    .0035442
+       1804  |  -.1439261   .0749078    -1.92   0.056    -.2913963    .0035442
+       1805  |  -.1439261   .0749078    -1.92   0.056    -.2913963    .0035442
+       1806  |  -.1439261   .0749078    -1.92   0.056    -.2913963    .0035442
+       1807  |  -.1439261   .0749078    -1.92   0.056    -.2913963    .0035442
+       1808  |  -.1439261   .0749078    -1.92   0.056    -.2913963    .0035442
+       1809  |  -.1439261   .0749078    -1.92   0.056    -.2913963    .0035442
+       1810  |  -.0189261   .1030587    -0.18   0.854    -.2218168    .1839646
+       1811  |  -.1439261   .0749078    -1.92   0.056    -.2913963    .0035442
+       1812  |   .6060739   .3643294     1.66   0.097    -.1111783    1.323326
+       1813  |   .2310739   .3294738     0.70   0.484    -.4175584    .8797063
+       1814  |   .1060739   .2341477     0.45   0.651    -.3548906    .5670385
+       1815  |   .2310739   .1465301     1.58   0.116    -.0573987    .5195466
+       1816  |   .4810739   .4022032     1.20   0.233    -.3107401    1.272888
+       1817  |   .2310739   .1625304     1.42   0.156    -.0888983    .5510462
+       1818  |   .2310739   .2485818     0.93   0.353     -.258307    .7204549
+       1819  |   .6060739   .2600856     2.33   0.021     .0940457    1.118102
+       1820  |   .1060739   .1477503     0.72   0.473    -.1848008    .3969487
+------------------------------------------------------------------------------
+
+. sum operas_amazon if post1801==0 & year<=1820
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+operas_ama~n |        160        .025    .1566151          0          1
+
+. local premean : di %5.3f r(mean)
+
+. outreg2 using "${output}/table4.xls", append ctitle("Amazon Count") keep(copy
+> right_post1801) nocon dec(3) addtext(State FE, YES, Year FE, YES, Linear Pre-
+> Trend, NO, State-Specific Pre-Trend, NO, Poisson, NO, Pre-Period Mean, `preme
+> an')
+D:/Giorcelli_Audit/11_opera_sensitivity/no_oneoff/Output/table4.xls
+dir : seeout
+
+. 
+. ***Column 6: Share
+. reg share_amazon copyright_post1801 i.state1 i.year if year<=1820, nocon robu
+> st
+
+Linear regression                               Number of obs     =        185
+                                                F(46, 138)        =          .
+                                                Prob > F          =          .
+                                                R-squared         =     0.4014
+                                                Root MSE          =     .16624
+
+------------------------------------------------------------------------------
+             |               Robust
+share_amazon | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+copyrig~1801 |   .0665197    .049368     1.35   0.180    -.0310958    .1641351
+             |
+      state1 |
+    d_parma  |  -.0490037   .0548233    -0.89   0.373    -.1574059    .0593985
+ gd_tuscany  |  -.0225547   .0478923    -0.47   0.638    -.1172524    .0721429
+   lombardy  |  -.0307899   .0564094    -0.55   0.586    -.1423284    .0807485
+papal_state  |   .1060985   .0576803     1.84   0.068    -.0079529    .2201499
+   sardinia  |   -.031892   .0458758    -0.70   0.488    -.1226024    .0588184
+two_sicil~s  |   .0682298   .0621036     1.10   0.274    -.0545678    .1910274
+    venetia  |    .016363   .0470517     0.35   0.729    -.0766726    .1093985
+             |
+        year |
+       1782  |  -.0399753   .0552559    -0.72   0.471     -.149233    .0692823
+       1783  |  -.0256019   .0532173    -0.48   0.631    -.1308287     .079625
+       1784  |  -.0256019   .0532173    -0.48   0.631    -.1308287     .079625
+       1785  |  -.0871641   .0554651    -1.57   0.118    -.1968355    .0225072
+       1786  |  -.0871641   .0554651    -1.57   0.118    -.1968355    .0225072
+       1787  |  -.0474788   .0617745    -0.77   0.443    -.1696257    .0746682
+       1788  |  -.0635638   .0531482    -1.20   0.234    -.1686538    .0415263
+       1789  |  -.0682298   .0621036    -1.10   0.274    -.1910274    .0545678
+       1790  |  -.0422964   .0544485    -0.78   0.439    -.1499577    .0653649
+       1791  |  -.0422964   .0544485    -0.78   0.439    -.1499577    .0653649
+       1792  |   -.011863   .0567636    -0.21   0.835    -.1241018    .1003758
+       1793  |   .0702178   .0701948     1.00   0.319    -.0685787    .2090143
+       1794  |  -.0054777   .0521749    -0.10   0.917    -.1086434    .0976879
+       1795  |   .2145781   .2368761     0.91   0.367    -.2537979    .6829541
+       1796  |   .1327645   .0928016     1.43   0.155    -.0507325    .3162615
+       1797  |   .1303942   .1333693     0.98   0.330    -.1333174    .3941057
+       1798  |  -.0131676   .0515459    -0.26   0.799    -.1150894    .0887542
+       1799  |  -.0054777   .0521749    -0.10   0.917    -.1086434    .0976879
+       1800  |  -.0238266   .0526219    -0.45   0.651    -.1278761    .0802229
+       1801  |   .0186585   .0718711     0.26   0.796    -.1234524    .1607694
+       1802  |  -.0540772   .0536175    -1.01   0.315    -.1600953    .0519409
+       1803  |  -.0732352   .0529421    -1.38   0.169    -.1779179    .0314475
+       1804  |  -.0340528   .0544218    -0.63   0.533    -.1416611    .0735555
+       1805  |   -.039749   .0529876    -0.75   0.454    -.1445216    .0650236
+       1806  |   -.039749   .0529876    -0.75   0.454    -.1445216    .0650236
+       1807  |    -.02707   .0517053    -0.52   0.601    -.1293072    .0751671
+       1808  |   -.039749   .0529876    -0.75   0.454    -.1445216    .0650236
+       1809  |    -.02707   .0517053    -0.52   0.601    -.1293072    .0751671
+       1810  |  -.0159395    .054643    -0.29   0.771    -.1239853    .0921064
+       1811  |  -.0522097   .0545237    -0.96   0.340    -.1600197    .0556002
+       1812  |    .179784   .1119897     1.61   0.111    -.0416537    .4012217
+       1813  |    .085251   .1314635     0.65   0.518    -.1746923    .3451943
+       1814  |   .0284051   .0584141     0.49   0.628    -.0870973    .1439075
+       1815  |   .2227903   .1857454     1.20   0.232    -.1444848    .5900653
+       1816  |   .0991399   .0973748     1.02   0.310    -.0933997    .2916795
+       1817  |   .1477903   .0998432     1.48   0.141    -.0496301    .3452106
+       1818  |   .0777903   .0911991     0.85   0.395     -.102538    .2581185
+       1819  |   .2300923   .0991803     2.32   0.022     .0339826    .4262019
+       1820  |   .0377903   .0790503     0.48   0.633    -.1185162    .1940968
+------------------------------------------------------------------------------
+
+. sum share_amazon if post1801==0 & year<=1820
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+share_amazon |         73    .0353881    .1700568          0          1
+
+. local premean : di %5.3f r(mean)
+
+. outreg2 using "${output}/table4.xls", append ctitle("Amazon Share") keep(copy
+> right_post1801) nocon dec(3) addtext(State FE, YES, Year FE, YES, Linear Pre-
+> Trend, NO, State-Specific Pre-Trend, NO, Poisson, NO, Pre-Period Mean, `preme
+> an')
+D:/Giorcelli_Audit/11_opera_sensitivity/no_oneoff/Output/table4.xls
+dir : seeout
+
+. 
+. 
+. *****************************************************************************
+> ********************************************************************
+. ************************FIGURE 2: New operas per state and year in Italy, 178
+> 1–1820  ************************************************************
+. *****************************************************************************
+> ********************************************************************
+. 
+. bys copyright year: egen total_operas=mean(operas)
+
+. 
+. twoway line total_operas year if copyright==1, lcolor(black) || line total_op
+> eras year if copyright==0, ///
+> lpattern(dash) lcolor(black) ytitle("Mean New Operas per Year") xtitle("")  /
+> //
+> xline(1801, lcolor(black) lpattern(shortdash)) text(8 1801.5 "1801 Copyright 
+> Law", placement(e)) ///
+> legend(label(1 "Lombardy & Venetia") label(2 "Other States")) ///
+> graphregion(color(white))
+
+. graph export "${output}/figure2.png", replace
+(file D:/Giorcelli_Audit/11_opera_sensitivity/no_oneoff/Output/figure2.png
+    not found)
+file D:/Giorcelli_Audit/11_opera_sensitivity/no_oneoff/Output/figure2.png
+    saved as PNG format
+
+. 
+. 
+. *****************************************************************************
+> ********************************************************************
+. ****************TABLE A3: Collapsing Pre and Post-Period Observations with Cl
+> ustering at the State Level*****************************************
+. *****************************************************************************
+> ********************************************************************
+. xtset state1 year
+
+Panel variable: state1 (strongly balanced)
+ Time variable: year, 1781 to 1821
+         Delta: 1 unit
+
+. 
+. egen cluster=group(state1 post1801) 
+
+. 
+. ***Column 1: State and Year Fixed Effects
+. reg operas copyright_post1801 i.state1 i.year if year<=1820, nocon cluster(cl
+> uster)
+
+Linear regression                               Number of obs     =        320
+                                                F(15, 15)         =          .
+                                                Prob > F          =          .
+                                                R-squared         =     0.7420
+                                                Root MSE          =     1.3675
+
+                               (Std. err. adjusted for 16 clusters in cluster)
+------------------------------------------------------------------------------
+             |               Robust
+      operas | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+copyrig~1801 |   2.287324   .6367426     3.59   0.003     .9301392    3.644509
+             |
+      state1 |
+    d_parma  |   .2130282   .4610507     0.46   0.651    -.7696781    1.195734
+ gd_tuscany  |   .5130282   .2915503     1.76   0.099    -.1083965    1.134453
+   lombardy  |   1.194366   .5988994     1.99   0.065    -.0821577     2.47089
+papal_state  |   1.913028    .668153     2.86   0.012     .4888938    3.337163
+   sardinia  |   .9880282   .2937962     3.36   0.004     .3618164     1.61424
+two_sicil~s  |   2.988028   .3266979     9.15   0.000     2.291688    3.684368
+    venetia  |   1.669366   .6006879     2.78   0.014     .3890302    2.949702
+             |
+        year |
+       1782  |  -.5598592    .367927    -1.52   0.149    -1.344077    .2243587
+       1783  |  -.1848592   .3989136    -0.46   0.650    -1.035123    .6654052
+       1784  |  -.5598592   .3924569    -1.43   0.174    -1.396361    .2766428
+       1785  |  -.5598592   .4869679    -1.15   0.268    -1.597807    .4780884
+       1786  |  -.6848592   .4321424    -1.58   0.134    -1.605949    .2362306
+       1787  |  -.6848592   .4079819    -1.68   0.114    -1.554452    .1847336
+       1788  |  -.5598592   .3647475    -1.53   0.146      -1.3373    .2175817
+       1789  |  -.9348592   .4369809    -2.14   0.049    -1.866262   -.0034565
+       1790  |  -.5598592   .4016084    -1.39   0.184    -1.415867    .2961488
+       1791  |  -.4348592   .4097087    -1.06   0.305    -1.308133    .4384144
+       1792  |  -.6848592   .4343539    -1.58   0.136    -1.610662    .2409442
+       1793  |   .4401408   .7356813     0.60   0.559    -1.127927    2.008208
+       1794  |   .0651408   .7283112     0.09   0.930    -1.487218    1.617499
+       1795  |  -.0598592   .5211956    -0.11   0.910    -1.170761    1.051043
+       1796  |  -.5598592   .5563668    -1.01   0.330    -1.745727    .6260085
+       1797  |   .3151408    .575349     0.55   0.592    -.9111864    1.541468
+       1798  |  -.1848592   .3891681    -0.48   0.642    -1.014351    .6446331
+       1799  |  -.3098592   .4516531    -0.69   0.503    -1.272535    .6528166
+       1800  |   .0651408   .4723253     0.14   0.892    -.9415967    1.071878
+       1801  |  -.0066901   .4575948    -0.01   0.989    -.9820303      .96865
+       1802  |   .7433099   .7642702     0.97   0.346    -.8856935    2.372313
+       1803  |   .2433099   .7502629     0.32   0.750    -1.355838    1.842457
+       1804  |   .7433099    .864903     0.86   0.404    -1.100187    2.586807
+       1805  |   .7433099   .5691504     1.31   0.211    -.4698056    1.956425
+       1806  |  -.5066901   .4973997    -1.02   0.325    -1.566872    .5534922
+       1807  |  -.1316901   .5528614    -0.24   0.815    -1.310086    1.046706
+       1808  |   .6183099   .6934527     0.89   0.387    -.8597496    2.096369
+       1809  |   .4933099   .5482787     0.90   0.382    -.6753185    1.661938
+       1810  |   .9933099   .6880356     1.44   0.169    -.4732033    2.459823
+       1811  |  -.3816901   .3866906    -0.99   0.339    -1.205902    .4425213
+       1812  |   .9933099   .6418413     1.55   0.143    -.3747425    2.361362
+       1813  |   .4933099   .4666709     1.06   0.307    -.5013757    1.487995
+       1814  |   .8683099   .7886881     1.10   0.288     -.812739    2.549359
+       1815  |    1.11831   .8482176     1.32   0.207    -.6896231    2.926243
+       1816  |    1.24331   .6540442     1.90   0.077    -.1507525    2.637372
+       1817  |   .1183099   .4727894     0.25   0.806     -.889417    1.126037
+       1818  |   .4933099   .4914994     1.00   0.331    -.5542963    1.540916
+       1819  |   .4933099   .6456503     0.76   0.457    -.8828613    1.869481
+       1820  |   .7433099   .8016959     0.93   0.369    -.9654645    2.452084
+------------------------------------------------------------------------------
+
+. sum operas if post1801==0 & year<=1820
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+      operas |        160      .84375    1.291223          0          7
+
+. local premean : di %5.3f r(mean)
+
+. outreg2 using "${output}/tableA3.xls", replace ctitle("Col 1") keep(copyright
+> _post1801) nocon dec(3) addtext(State FE, YES, Year FE, YES, Linear Pre-Trend
+> , NO, State-Specific Pre-Trend, NO, Poisson, NO, Pre-Period Mean, `premean')
+D:/Giorcelli_Audit/11_opera_sensitivity/no_oneoff/Output/tableA3.xls
+dir : seeout
+
+. 
+. ***Column 2: Year Fixed Effects
+. reg operas copyright_post1801 copyright i.year if year<=1820, nocon cluster(c
+> luster)
+
+Linear regression                               Number of obs     =        320
+                                                F(14, 15)         =          .
+                                                Prob > F          =          .
+                                                R-squared         =     0.6019
+                                                Root MSE          =     1.6804
+
+                               (Std. err. adjusted for 16 clusters in cluster)
+------------------------------------------------------------------------------
+             |               Robust
+      operas | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+copyrig~1801 |   2.215027    .955187     2.32   0.035     .1790945     4.25096
+   copyright |   .4016393   .6950108     0.58   0.572    -1.079741     1.88302
+             |
+        year |
+       1782  |   .5245902   .3743511     1.40   0.181    -.2733202    1.322501
+       1783  |   .8995902   .5907604     1.52   0.149    -.3595858    2.158766
+       1784  |   .5245902   .2809077     1.87   0.081    -.0741503    1.123331
+       1785  |   .5245902   .6375453     0.82   0.423    -.8343054    1.883486
+       1786  |   .3995902   .5184535     0.77   0.453    -.7054672    1.504648
+       1787  |   .3995902   .4116456     0.97   0.347    -.4778116    1.276992
+       1788  |   .5245902   .4745444     1.11   0.286    -.4868772    1.536058
+       1789  |   .1495902   .3917639     0.38   0.708    -.6854347    .9846151
+       1790  |   .5245902   .3889769     1.35   0.197    -.3044945    1.353675
+       1791  |   .6495902   .4960813     1.31   0.210    -.4077821    1.706962
+       1792  |   .3995902   .2330805     1.71   0.107    -.0972091    .8963894
+       1793  |    1.52459   .7727604     1.97   0.067    -.1225096     3.17169
+       1794  |    1.14959      .9728     1.18   0.256     -.923884    3.223064
+       1795  |    1.02459   .5308508     1.93   0.073    -.1068916    2.156072
+       1796  |   .5245902   .3707771     1.41   0.178    -.2657026    1.314883
+       1797  |    1.39959   .4236139     3.30   0.005     .4966785    2.302502
+       1798  |   .8995902   .3836535     2.34   0.033      .081852    1.717328
+       1799  |   .7745902   .6015186     1.29   0.217    -.5075164    2.056697
+       1800  |    1.14959    .545791     2.11   0.052    -.0137358    2.312916
+       1801  |   1.095833   .5229443     2.10   0.054    -.0187962    2.210463
+       1802  |   1.845833   1.040285     1.77   0.096    -.3714815    4.063148
+       1803  |   1.345833   .8476037     1.59   0.133    -.4607911    3.152458
+       1804  |   1.845833   .8150017     2.26   0.039     .1086983    3.582968
+       1805  |   1.845833   .6729905     2.74   0.015      .411388    3.280279
+       1806  |   .5958333   .4426915     1.35   0.198    -.3477413    1.539408
+       1807  |   .9708333   .6925279     1.40   0.181    -.5052549    2.446922
+       1808  |   1.720833   .7477308     2.30   0.036     .1270829    3.314584
+       1809  |   1.595833     .52758     3.02   0.009     .4713231    2.720344
+       1810  |   2.095833   .7982679     2.63   0.019     .3943657    3.797301
+       1811  |   .7208333   .6208692     1.16   0.264    -.6025181    2.044185
+       1812  |   2.095833   .8527713     2.46   0.027     .2781942    3.913472
+       1813  |   1.595833   .6310172     2.53   0.023      .250852    2.940815
+       1814  |   1.970833   .9695971     2.03   0.060     -.095814    4.037481
+       1815  |   2.220833   1.130461     1.96   0.068     -.188687    4.630354
+       1816  |   2.345833   1.027279     2.28   0.037     .1562397    4.535427
+       1817  |   1.220833   .6490469     1.88   0.080    -.1625773    2.604244
+       1818  |   1.595833   .8552506     1.87   0.082    -.2270903    3.418757
+       1819  |   1.595833   1.010289     1.58   0.135    -.5575465    3.749213
+       1820  |   1.845833   1.133033     1.63   0.124      -.56917    4.260837
+------------------------------------------------------------------------------
+
+. sum operas if post1801==0 & year<=1820
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+      operas |        160      .84375    1.291223          0          7
+
+. local premean : di %5.3f r(mean)
+
+. outreg2 using "${output}/tableA3.xls", append ctitle("Col 2") keep(copyright_
+> post1801 copyright) nocon dec(3) addtext(State FE, NO, Year FE, YES, Linear P
+> re-Trend, NO, State-Specific Pre-Trend, NO, Poisson, NO, Pre-Period Mean, `pr
+> emean')
+D:/Giorcelli_Audit/11_opera_sensitivity/no_oneoff/Output/tableA3.xls
+dir : seeout
+
+. 
+. ***Column 3: State and Year Fixed Effects + Linear Pre-Trend for Lombardy and
+>  Venetia
+. reg operas copyright_post1801 i.state1 i.year linear_pretrend if year<=1820, 
+> nocon cluster(cluster)
+
+Linear regression                               Number of obs     =        320
+                                                F(15, 15)         =          .
+                                                Prob > F          =          .
+                                                R-squared         =     0.7422
+                                                Root MSE          =     1.3695
+
+                               (Std. err. adjusted for 16 clusters in cluster)
+------------------------------------------------------------------------------
+             |               Robust
+      operas | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+copyrig~1801 |   2.481382   .4857394     5.11   0.000     1.446053    3.516711
+             |
+      state1 |
+    d_parma  |   .2205426   .4628347     0.48   0.641    -.7659662    1.207051
+ gd_tuscany  |   .5205426   .2945674     1.77   0.098    -.1073129    1.148398
+   lombardy  |    1.00657   .4184962     2.41   0.030     .1145668    1.898574
+papal_state  |   1.920543    .668964     2.87   0.012     .4946796    3.346406
+   sardinia  |   .9955426   .2969009     3.35   0.004     .3627133    1.628372
+two_sicil~s  |   2.995543   .3286816     9.11   0.000     2.294974    3.696111
+    venetia  |    1.48157   .4342227     3.41   0.004     .5560466    2.407094
+             |
+        year |
+       1782  |  -.5269669   .3447776    -1.53   0.147    -1.261843    .2079091
+       1783  |  -.1566469   .3796573    -0.41   0.686    -.9658674    .6525735
+       1784  |   -.536327   .3724938    -1.44   0.170    -1.330279    .2576247
+       1785  |  -.5410071   .4745131    -1.14   0.272    -1.552408    .4703937
+       1786  |  -.6706871   .4211659    -1.59   0.132    -1.568381    .2270068
+       1787  |  -.6753672   .3990957    -1.69   0.111     -1.52602    .1752852
+       1788  |  -.5550473   .3641829    -1.52   0.148    -1.331285    .2211902
+       1789  |  -.9347273    .439428    -2.13   0.050    -1.871346    .0018913
+       1790  |  -.5644074   .4017387    -1.40   0.180    -1.420693    .2918784
+       1791  |  -.4440874   .4074681    -1.09   0.293    -1.312585    .4244103
+       1792  |  -.6987675   .4411789    -1.58   0.134    -1.639118    .2415832
+       1793  |   .4215524   .7155702     0.59   0.565    -1.103649    1.946754
+       1794  |   .0418724   .7398407     0.06   0.956    -1.535061    1.618805
+       1795  |  -.0878077   .4951849    -0.18   0.862    -1.143269     .967654
+       1796  |  -.5924878   .5441613    -1.09   0.293     -1.75234    .5673646
+       1797  |   .2778322   .6019158     0.46   0.651    -1.005121    1.560785
+       1798  |  -.2268479    .446078    -0.51   0.618    -1.177641    .7239449
+       1799  |  -.3565279   .4944958    -0.72   0.482    -1.410521    .6974649
+       1800  |    .013792   .5159161     0.03   0.979    -1.085857    1.113441
+       1801  |  -.0129522    .458433    -0.03   0.978     -.990079    .9641746
+       1802  |   .7370478   .7649729     0.96   0.351    -.8934534    2.367549
+       1803  |   .2370478   .7515977     0.32   0.757    -1.364945     1.83904
+       1804  |   .7370478   .8662356     0.85   0.408     -1.10929    2.583385
+       1805  |   .7370478    .569913     1.29   0.215     -.477693    1.951789
+       1806  |  -.5129522   .4988472    -1.03   0.320     -1.57622    .5503155
+       1807  |  -.1379522   .5540904    -0.25   0.807    -1.318968    1.043063
+       1808  |   .6120478   .6942693     0.88   0.392    -.8677521    2.091848
+       1809  |   .4870478   .5489331     0.89   0.389    -.6829754    1.657071
+       1810  |   .9870478   .6887031     1.43   0.172    -.4808881    2.454984
+       1811  |  -.3879522   .3877702    -1.00   0.333    -1.214465    .4385604
+       1812  |   .9870478   .6425105     1.54   0.145    -.3824308    2.356526
+       1813  |   .4870478   .4673677     1.04   0.314    -.5091229    1.483219
+       1814  |   .8620478    .790416     1.09   0.293     -.822684     2.54678
+       1815  |   1.112048   .8493992     1.31   0.210    -.6984036    2.922499
+       1816  |   1.237048   .6542482     1.89   0.078    -.1574493    2.631545
+       1817  |   .1120478   .4736756     0.24   0.816    -.8975677    1.121663
+       1818  |   .4870478   .4918295     0.99   0.338     -.561262    1.535358
+       1819  |   .4870478   .6464128     0.75   0.463    -.8907486    1.864844
+       1820  |   .7370478   .8024765     0.92   0.373    -.9733904    2.447486
+             |
+linear_pre~d |   .0187203   .0306274     0.61   0.550    -.0465606    .0840011
+------------------------------------------------------------------------------
+
+. sum operas if post1801==0 & year<=1820
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+      operas |        160      .84375    1.291223          0          7
+
+. local premean : di %5.3f r(mean)
+
+. outreg2 using "${output}/tableA3.xls", append ctitle("Col 3") keep(copyright_
+> post1801) nocon dec(3) addtext(State FE, YES, Year FE, YES, Linear Pre-Trend,
+>  YES, State-Specific Pre-Trend, NO, Poisson, NO, Pre-Period Mean, `premean')
+D:/Giorcelli_Audit/11_opera_sensitivity/no_oneoff/Output/tableA3.xls
+dir : seeout
+
+. 
+. ***Column 4: State and Year Fixed Effects + State Specific Pre-Trend
+. reg operas copyright_post1801 i.state1 i.year pretrend_* if year<=1820, nocon
+>  cluster(cluster)
+
+Linear regression                               Number of obs     =        320
+                                                F(15, 15)         =          .
+                                                Prob > F          =          .
+                                                R-squared         =     0.7690
+                                                Root MSE          =     1.3135
+
+                               (Std. err. adjusted for 16 clusters in cluster)
+------------------------------------------------------------------------------
+             |               Robust
+      operas | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+copyrig~1801 |   2.442105   .4807919     5.08   0.000     1.417322    3.466889
+             |
+      state1 |
+    d_parma  |   .1148515   .2785816     0.41   0.686    -.4789312    .7086342
+ gd_tuscany  |   .7950495    .245438     3.24   0.006     .2719107    1.318188
+   lombardy  |     1.7074   .5497278     3.11   0.007     .5356825    2.879117
+papal_state  |   2.729703   .3888321     7.02   0.000     1.900927    3.558479
+   sardinia  |   1.212871    .244432     4.96   0.000     .6918768    1.733866
+two_sicil~s  |   3.370297    .250416    13.46   0.000     2.836548    3.904046
+    venetia  |   1.382647   .5497278     2.52   0.024       .21093    2.554364
+             |
+        year |
+       1782  |   .0391024   .8674266     0.05   0.965    -1.809774    1.887978
+       1783  |   .8282048   1.483154     0.56   0.585    -2.333063    3.989473
+       1784  |   .8673072   1.714426     0.51   0.620    -2.786906    4.521521
+       1785  |    1.28141   2.547167     0.50   0.622    -4.147749    6.710568
+       1786  |   1.570512   2.956361     0.53   0.603    -4.730823    7.871847
+       1787  |   1.984614   3.328673     0.60   0.560    -5.110285    9.079514
+       1788  |   2.523717   3.902296     0.65   0.528     -5.79383    10.84126
+       1789  |   2.562819   4.363979     0.59   0.566    -6.738781    11.86442
+       1790  |   3.351922   4.698901     0.71   0.487    -6.663549    13.36739
+       1791  |   3.891024   5.292216     0.74   0.474    -7.389067    15.17112
+       1792  |   4.055126    5.67435     0.71   0.486    -8.039465    16.14972
+       1793  |   5.594229   6.164731     0.91   0.379    -7.545583    18.73404
+       1794  |   5.633331   7.271367     0.77   0.451    -9.865222    21.13188
+       1795  |   5.922434   7.136608     0.83   0.420    -9.288886    21.13375
+       1796  |   5.836536   7.465489     0.78   0.446    -10.07578    21.74885
+       1797  |   7.125638    8.03895     0.89   0.389    -10.00898    24.26025
+       1798  |   7.039741   8.823709     0.80   0.437    -11.76755    25.84703
+       1799  |   7.328843   9.530338     0.77   0.454    -12.98459    27.64228
+       1800  |   8.117946   10.02713     0.81   0.431    -13.25438    29.49027
+       1801  |  -.2746287   .4224276    -0.65   0.525    -1.175012    .6257544
+       1802  |   .4753713   .6678988     0.71   0.488    -.9482213    1.898964
+       1803  |  -.0246287   .7262433    -0.03   0.973     -1.57258    1.523322
+       1804  |   .4753713   .8355819     0.57   0.578    -1.305629    2.256372
+       1805  |   .4753713   .5416128     0.88   0.394     -.679049    1.629792
+       1806  |  -.7746287   .5119212    -1.51   0.151    -1.865763    .3165056
+       1807  |  -.3996287   .5619352    -0.71   0.488    -1.597365    .7981078
+       1808  |   .3503713   .6474641     0.54   0.596    -1.029666    1.730408
+       1809  |   .2253713   .5009735     0.45   0.659    -.8424284    1.293171
+       1810  |   .7253713   .6177202     1.17   0.259    -.5912681    2.042011
+       1811  |  -.6496287   .3588231    -1.81   0.090    -1.414442    .1151847
+       1812  |   .7253713   .5870297     1.24   0.236     -.525853    1.976596
+       1813  |   .2253713   .4538154     0.50   0.627    -.7419133    1.192656
+       1814  |   .6003713   .8124478     0.74   0.471     -1.13132    2.332063
+       1815  |   .8503713   .8351662     1.02   0.325    -.9297434    2.630486
+       1816  |   .9753713   .5425302     1.80   0.092    -.1810044    2.131747
+       1817  |  -.1496287   .4465116    -0.34   0.742    -1.101346    .8020883
+       1818  |   .2253713   .4013219     0.56   0.583    -.6300261    1.080769
+       1819  |   .2253713   .5935867     0.38   0.710    -1.039829    1.490571
+       1820  |   .4753713   .7115756     0.67   0.514    -1.041316    1.992059
+             |
+pretrend_~na |  -.3729137   .4856241    -0.77   0.454    -1.407997    .6621696
+pretrend_~ma |  -.3471711    .494887    -0.70   0.494    -1.401998    .7076555
+pretrend_g~y |  -.4195898   .4949962    -0.85   0.410    -1.474649    .6354696
+pretrend_l~y |  -.4783332   .4903289    -0.98   0.345    -1.523444    .5667781
+pretrend_p~e |  -.5214286   .4953758    -1.05   0.309    -1.577297    .5344399
+pretrend_s~a |  -.4086987   .4950961    -0.83   0.422    -1.463971    .6465737
+pretrend_t~s |  -.4386846   .4935935    -0.89   0.388    -1.490754    .6133851
+pretrend_v~a |  -.3259994   .4887621    -0.67   0.515    -1.367771    .7157723
+------------------------------------------------------------------------------
+
+. sum operas if post1801==0 & year<=1820
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+      operas |        160      .84375    1.291223          0          7
+
+. local premean : di %5.3f r(mean)
+
+. outreg2 using "${output}/tableA3.xls", append ctitle("Col 4") keep(copyright_
+> post1801) nocon dec(3) addtext(State FE, YES, Year FE, YES, Linear Pre-Trend,
+>  NO, State-Specific Pre-Trend, YES, Poisson, NO, Pre-Period Mean, `premean')
+D:/Giorcelli_Audit/11_opera_sensitivity/no_oneoff/Output/tableA3.xls
+dir : seeout
+
+. 
+. 
+. *****************************************************************************
+> ********************************************************************
+. ****************TABLE A5: De-Trending the Dependent Variable ****************
+> ********************************************************************
+. *****************************************************************************
+> ********************************************************************
+. xtset state1 year
+
+Panel variable: state1 (strongly balanced)
+ Time variable: year, 1781 to 1821
+         Delta: 1 unit
+
+. 
+. reg operas year i.state1 i.year if year<=1801 & (state=="lombardy" | state=="
+> venetia")
+note: 1801.year omitted because of collinearity.
+
+      Source |       SS           df       MS      Number of obs   =        42
+-------------+----------------------------------   F(21, 20)       =      1.68
+       Model |  62.9047619        21  2.99546485   Prob > F        =    0.1244
+    Residual |  35.5714286        20  1.77857143   R-squared       =    0.6388
+-------------+----------------------------------   Adj R-squared   =    0.2595
+       Total |  98.4761905        41   2.4018583   Root MSE        =    1.3336
+
+------------------------------------------------------------------------------
+      operas | Coefficient  Std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+        year |       .075   .0666815     1.12   0.274    -.0640953    .2140953
+             |
+      state1 |
+    venetia  |   1.428571   .4115674     3.47   0.002     .5700568    2.287086
+             |
+        year |
+       1782  |      -.575   1.301572    -0.44   0.663    -3.290031    2.140031
+       1783  |       -.65   1.272203    -0.51   0.615    -3.303769    2.003769
+       1784  |      -.725   1.245714    -0.58   0.567    -3.323514    1.873514
+       1785  |       -1.8   1.222293    -1.47   0.156    -4.349658    .7496584
+       1786  |     -1.875   1.202119    -1.56   0.135    -4.382576    .6325756
+       1787  |      -1.95   1.185357    -1.65   0.116    -4.422612    .5226116
+       1788  |     -1.525   1.172155    -1.30   0.208    -3.970072    .9200717
+       1789  |       -2.1   1.162632    -1.81   0.086    -4.525209    .3252089
+       1790  |      -.675   1.156882    -0.58   0.566    -3.088213    1.738213
+       1791  |       -.75   1.154958    -0.65   0.523    -3.159201    1.659201
+       1792  |     -1.325   1.156882    -1.15   0.266    -3.738213    1.088213
+       1793  |        1.6   1.162632     1.38   0.184    -.8252089    4.025209
+       1794  |     -1.475   1.172155    -1.26   0.223    -3.920072    .9700717
+       1795  |       -.05   1.185357    -0.04   0.967    -2.522612    2.422612
+       1796  |      -.625   1.202119    -0.52   0.609    -3.132576    1.882576
+       1797  |       -1.7   1.222293    -1.39   0.180    -4.249658    .8496584
+       1798  |     -1.775   1.245714    -1.42   0.170    -4.373514     .823514
+       1799  |      -1.85   1.272203    -1.45   0.161    -4.503769    .8037686
+       1800  |     -2.425   1.301572    -1.86   0.077    -5.140031    .2900313
+       1801  |          0  (omitted)
+             |
+       _cons |  -132.7893   119.4287    -1.11   0.279    -381.9132    116.3346
+------------------------------------------------------------------------------
+
+. 
+. predict res if e(sample), res
+(286 missing values generated)
+
+. 
+. replace res=0 if missing(res)
+(286 real changes made)
+
+. 
+. gen pred_operas=operas-res
+
+. 
+. ***Column 1: State and Year Fixed Effects
+. reg pred_operas copyright_post1801 i.state1 i.year if year<=1820, nocon robus
+> t
+
+Linear regression                               Number of obs     =        320
+                                                F(47, 273)        =      13.08
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.7556
+                                                Root MSE          =      1.319
+
+------------------------------------------------------------------------------
+             |               Robust
+ pred_operas | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+copyrig~1801 |   2.287324    .368317     6.21   0.000     1.562221    3.012427
+             |
+      state1 |
+    d_parma  |   .2130282   .1618493     1.32   0.189    -.1056031    .5316595
+ gd_tuscany  |   .5130282   .1584831     3.24   0.001     .2010239    .8250325
+   lombardy  |   1.194366   .2542256     4.70   0.000     .6938745    1.694858
+papal_state  |   1.913028   .2854001     6.70   0.000     1.351163    2.474893
+   sardinia  |   .9880282   .2058555     4.80   0.000     .5827621    1.393294
+two_sicil~s  |   2.988028   .3166465     9.44   0.000     2.364649    3.611407
+    venetia  |   1.669366   .2545945     6.56   0.000     1.168148    2.170584
+             |
+        year |
+       1782  |  -.5598592   .1993436    -2.81   0.005    -.9523052   -.1674131
+       1783  |  -.1848592   .2473099    -0.75   0.455    -.6717361    .3020178
+       1784  |  -.5598592   .2744742    -2.04   0.042    -1.100214   -.0195041
+       1785  |  -.5598592   .3246542    -1.72   0.086    -1.199003    .0792849
+       1786  |  -.6848592   .2576841    -2.66   0.008     -1.19216   -.1775586
+       1787  |  -.6848592   .2576841    -2.66   0.008     -1.19216   -.1775586
+       1788  |  -.5598592    .215375    -2.60   0.010    -.9838661   -.1358523
+       1789  |  -.9348592   .2820726    -3.31   0.001    -1.490173   -.3795452
+       1790  |  -.5598591   .2877238    -1.95   0.053    -1.126299    .0065803
+       1791  |  -.4348591   .2874702    -1.51   0.132    -1.000799     .131081
+       1792  |  -.6848592     .36323    -1.89   0.060    -1.399947    .0302288
+       1793  |   .4401409   .5635199     0.78   0.435     -.669256    1.549538
+       1794  |   .0651408   .6192101     0.11   0.916    -1.153893    1.284175
+       1795  |  -.0598591   .3514826    -0.17   0.865    -.7518199    .6321016
+       1796  |  -.5598591   .4652587    -1.20   0.230     -1.47581    .3560917
+       1797  |   .3151408   .5291411     0.60   0.552    -.7265749    1.356857
+       1798  |  -.1848592   .2979107    -0.62   0.535    -.7713535    .4016352
+       1799  |  -.3098592   .3211479    -0.96   0.335    -.9421003     .322382
+       1800  |   .0651408   .3853466     0.17   0.866    -.6934877    .8237694
+       1801  |  -.0066901   .3844401    -0.02   0.986    -.7635341    .7501538
+       1802  |   .7433099   .7048598     1.05   0.293    -.6443417    2.130961
+       1803  |   .2433099   .5878817     0.41   0.679    -.9140478    1.400668
+       1804  |   .7433099   .7323464     1.01   0.311    -.6984543    2.185074
+       1805  |   .7433099    .403901     1.84   0.067    -.0518467    1.538466
+       1806  |  -.5066901   .4916024    -1.03   0.304    -1.474504    .4611233
+       1807  |  -.1316901   .4063911    -0.32   0.746     -.931749    .6683687
+       1808  |   .6183099    .630236     0.98   0.327    -.6224305     1.85905
+       1809  |   .4933099   .4531074     1.09   0.277    -.3987188    1.385339
+       1810  |   .9933099    .557131     1.78   0.076    -.1035093    2.090129
+       1811  |  -.3816901   .3912284    -0.98   0.330    -1.151898    .3885179
+       1812  |   .9933099   .5446197     1.82   0.069    -.0788783    2.065498
+       1813  |   .4933099   .3653192     1.35   0.178     -.225891    1.212511
+       1814  |   .8683099    .755778     1.15   0.252     -.619584    2.356204
+       1815  |    1.11831   .7740463     1.44   0.150    -.4055485    2.642168
+       1816  |    1.24331   .5731734     2.17   0.031     .1149081    2.371712
+       1817  |   .1183099   .4543635     0.26   0.795    -.7761918    1.012812
+       1818  |   .4933099   .4190684     1.18   0.240    -.3317065    1.318326
+       1819  |   .4933099   .5599152     0.88   0.379    -.6089904     1.59561
+       1820  |   .7433099   .7502476     0.99   0.323    -.7336963    2.220316
+------------------------------------------------------------------------------
+
+. sum pred_operas if post1801==0 & year<=1820
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+ pred_operas |        160      .84375    1.198799  -.7142857          7
+
+. local premean : di %5.3f r(mean)
+
+. outreg2 using "${output}/tableA5.xls", replace ctitle("Col 1") keep(copyright
+> _post1801) nocon dec(3) addtext(State FE, YES, Year FE, YES, Linear Pre-Trend
+> , NO, State-Specific Pre-Trend, NO, Poisson, NO, Pre-Period Mean, `premean')
+D:/Giorcelli_Audit/11_opera_sensitivity/no_oneoff/Output/tableA5.xls
+dir : seeout
+
+. 
+. ***Column 2: Year Fixed Effects
+. reg pred_operas copyright_post1801 copyright i.year if year<=1820, nocon robu
+> st
+
+Linear regression                               Number of obs     =        320
+                                                F(41, 279)        =      10.85
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.6129
+                                                Root MSE          =      1.642
+
+------------------------------------------------------------------------------
+             |               Robust
+ pred_operas | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+copyrig~1801 |   2.215027   .4005878     5.53   0.000     1.426469    3.003586
+   copyright |   .4016394   .2154216     1.86   0.063    -.0224187    .8256974
+             |
+        year |
+       1782  |   .5245902   .2905377     1.81   0.072    -.0473342    1.096514
+       1783  |   .8995902   .4955253     1.82   0.071     -.075853    1.875033
+       1784  |   .5245902   .2177032     2.41   0.017     .0960407    .9531396
+       1785  |   .5245902   .5433485     0.97   0.335    -.5449931    1.594173
+       1786  |   .3995902   .4287038     0.93   0.352    -.4443147    1.243495
+       1787  |   .3995902   .3312885     1.21   0.229    -.2525523    1.051733
+       1788  |   .5245902   .4040197     1.30   0.195     -.270724    1.319904
+       1789  |   .1495902   .3076576     0.49   0.627    -.4560349    .7552152
+       1790  |   .5245902   .3094926     1.70   0.091    -.0846469    1.133827
+       1791  |   .6495902   .4088979     1.59   0.113    -.1553267    1.454507
+       1792  |   .3995902   .2140823     1.87   0.063    -.0218315    .8210118
+       1793  |    1.52459   .5812994     2.62   0.009     .3803005     2.66888
+       1794  |    1.14959   .8723344     1.32   0.189    -.5676029    2.866783
+       1795  |    1.02459   .3641043     2.81   0.005     .3078498    1.741331
+       1796  |   .5245902   .2937688     1.79   0.075    -.0536946    1.102875
+       1797  |    1.39959   .4287038     3.26   0.001     .5556853    2.243495
+       1798  |   .8995902   .3122107     2.88   0.004     .2850024    1.514178
+       1799  |   .7745902   .5082363     1.52   0.129    -.2258745    1.775055
+       1800  |    1.14959   .4945402     2.32   0.021     .1760861    2.123094
+       1801  |   1.095833   .4266533     2.57   0.011      .255965    1.935702
+       1802  |   1.845833   .9014918     2.05   0.042     .0712438    3.620423
+       1803  |   1.345833   .6912027     1.95   0.053    -.0148014    2.706468
+       1804  |   1.845833   .7088951     2.60   0.010     .4503712    3.241296
+       1805  |   1.845833   .5297439     3.48   0.001     .8030308    2.888636
+       1806  |   .5958333   .3934745     1.51   0.131    -.1787224    1.370389
+       1807  |   .9708333   .5525396     1.76   0.080    -.1168427    2.058509
+       1808  |   1.720833   .6564354     2.62   0.009     .4286383    3.013028
+       1809  |   1.595833   .4265942     3.74   0.000     .7560812    2.435585
+       1810  |   2.095833   .6590238     3.18   0.002     .7985429    3.393124
+       1811  |   .7208333    .509061     1.42   0.158    -.2812549    1.722922
+       1812  |   2.095833    .720292     2.91   0.004     .6779363     3.51373
+       1813  |   1.595833   .5185367     3.08   0.002     .5750922    2.616574
+       1814  |   1.970833   .8881512     2.22   0.027     .2225049    3.719162
+       1815  |   2.220833   1.012528     2.19   0.029     .2276693    4.213997
+       1816  |   2.345833   .8696068     2.70   0.007     .6340096    4.057657
+       1817  |   1.220833   .5485611     2.23   0.027      .140989    2.300678
+       1818  |   1.595833   .7054881     2.26   0.024     .2070778    2.984589
+       1819  |   1.595833   .8598664     1.86   0.065    -.0968163    3.288483
+       1820  |   1.845833   .9870646     1.87   0.063    -.0972064    3.788873
+------------------------------------------------------------------------------
+
+. sum pred_operas if post1801==0 & year<=1820
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+ pred_operas |        160      .84375    1.198799  -.7142857          7
+
+. local premean : di %5.3f r(mean)
+
+. outreg2 using "${output}/tableA5.xls", append ctitle("Col 2") keep(copyright_
+> post1801 copyright) nocon dec(3) addtext(State FE, NO, Year FE, YES, Linear P
+> re-Trend, NO, State-Specific Pre-Trend, NO, Poisson, NO, Pre-Period Mean, `pr
+> emean')
+D:/Giorcelli_Audit/11_opera_sensitivity/no_oneoff/Output/tableA5.xls
+dir : seeout
+
+. 
+. ***Column 3: State and Year Fixed Effects + Linear Pre-Trend for Lombardy and
+>  Venetia
+. reg pred_operas copyright_post1801 i.state1 i.year linear_pretrend if year<=1
+> 820, nocon robust
+
+Linear regression                               Number of obs     =        320
+                                                F(48, 272)        =      12.76
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.7558
+                                                Root MSE          =     1.3209
+
+------------------------------------------------------------------------------
+             |               Robust
+ pred_operas | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+copyrig~1801 |   2.481382   .4165794     5.96   0.000     1.661252    3.301512
+             |
+      state1 |
+    d_parma  |   .2205426   .1623888     1.36   0.176    -.0991561    .5402413
+ gd_tuscany  |   .5205426   .1591819     3.27   0.001     .2071574    .8339279
+   lombardy  |    1.00657   .3252242     3.10   0.002     .3662938    1.646847
+papal_state  |   1.920543   .2854436     6.73   0.000     1.358583    2.482502
+   sardinia  |   .9955426   .2058448     4.84   0.000      .590291    1.400794
+two_sicil~s  |   2.995543   .3165998     9.46   0.000     2.372245     3.61884
+    venetia  |    1.48157    .327023     4.53   0.000     .8377524    2.125389
+             |
+        year |
+       1782  |  -.5269669   .2063369    -2.55   0.011    -.9331872   -.1207465
+       1783  |   -.156647   .2472502    -0.63   0.527    -.6434143    .3301204
+       1784  |   -.536327   .2800908    -1.91   0.057    -1.087748    .0150943
+       1785  |  -.5410071   .3155786    -1.71   0.088    -1.162294      .08028
+       1786  |  -.6706871   .2491339    -2.69   0.008    -1.161163   -.1802113
+       1787  |  -.6753672   .2513794    -2.69   0.008    -1.170264   -.1804705
+       1788  |  -.5550473   .2132875    -2.60   0.010    -.9749514   -.1351431
+       1789  |  -.9347273   .2815154    -3.32   0.001    -1.488953   -.3805013
+       1790  |  -.5644074   .2895347    -1.95   0.052    -1.134421    .0056066
+       1791  |  -.4440874    .288441    -1.54   0.125    -1.011948    .1237733
+       1792  |  -.6987675   .3652168    -1.91   0.057    -1.417778    .0202434
+       1793  |   .4215524   .5559449     0.76   0.449    -.6729495    1.516054
+       1794  |   .0418724   .6276129     0.07   0.947    -1.193724    1.277469
+       1795  |  -.0878077   .3429434    -0.26   0.798    -.7629686    .5873532
+       1796  |  -.5924878   .4616997    -1.28   0.200    -1.501447    .3164715
+       1797  |   .2778322   .5469835     0.51   0.612    -.7990274    1.354692
+       1798  |  -.2268479   .3144934    -0.72   0.471    -.8459986    .3923028
+       1799  |   -.356528   .3405478    -1.05   0.296    -1.026973    .3139167
+       1800  |    .013792   .4026388     0.03   0.973    -.7788926    .8064766
+       1801  |  -.0129522   .3848708    -0.03   0.973    -.7706566    .7447522
+       1802  |   .7370478   .7057368     1.04   0.297    -.6523531    2.126449
+       1803  |   .2370478   .5888884     0.40   0.688    -.9223108    1.396406
+       1804  |   .7370478   .7334979     1.00   0.316     -.707007    2.181103
+       1805  |   .7370478   .4043599     1.82   0.069    -.0590251    1.533121
+       1806  |  -.5129522   .4924771    -1.04   0.299    -1.482504    .4565992
+       1807  |  -.1379522    .406912    -0.34   0.735    -.9390496    .6631452
+       1808  |   .6120478   .6309742     0.97   0.333    -.6301661    1.854262
+       1809  |   .4870478   .4535432     1.07   0.284    -.4058535    1.379949
+       1810  |   .9870478   .5578121     1.77   0.078    -.1111302    2.085226
+       1811  |  -.3879522    .391879    -0.99   0.323    -1.159454    .3835493
+       1812  |   .9870478   .5453317     1.81   0.071    -.0865598    2.060655
+       1813  |   .4870478   .3656033     1.33   0.184    -.2327241     1.20682
+       1814  |   .8620478   .7570571     1.14   0.256    -.6283885    2.352484
+       1815  |   1.112048   .7751071     1.43   0.153    -.4139241     2.63802
+       1816  |   1.237048   .5736794     2.16   0.032     .1076315    2.366464
+       1817  |   .1120478   .4550366     0.25   0.806    -.7837936    1.007889
+       1818  |   .4870478   .4193818     1.16   0.247    -.3385991    1.312695
+       1819  |   .4870478   .5605232     0.87   0.386    -.6164677    1.590563
+       1820  |   .7370478   .7512049     0.98   0.327    -.7418671    2.215963
+             |
+linear_pre~d |   .0187203   .0275995     0.68   0.498    -.0356155     .073056
+------------------------------------------------------------------------------
+
+. sum pred_operas if post1801==0 & year<=1820
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+ pred_operas |        160      .84375    1.198799  -.7142857          7
+
+. local premean : di %5.3f r(mean)
+
+. outreg2 using "${output}/tableA5.xls", append ctitle("Col 3") keep(copyright_
+> post1801) nocon dec(3) addtext(State FE, YES, Year FE, YES, Linear Pre-Trend,
+>  YES, State-Specific Pre-Trend, NO, Poisson, NO, Pre-Period Mean, `premean')
+D:/Giorcelli_Audit/11_opera_sensitivity/no_oneoff/Output/tableA5.xls
+dir : seeout
+
+. 
+. ***Column 4: State and Year Fixed Effects + State Specific Pre-Trend
+. reg pred_operas copyright_post1801 i.state1 i.year pretrend_* if year<=1820, 
+> nocon robust
+
+Linear regression                               Number of obs     =        320
+                                                F(55, 265)        =      12.95
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.7783
+                                                Root MSE          =      1.275
+
+------------------------------------------------------------------------------
+             |               Robust
+ pred_operas | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+copyrig~1801 |   2.442105   .4444958     5.49   0.000     1.566912    3.317298
+             |
+      state1 |
+    d_parma  |   .1148515   .1813901     0.63   0.527    -.2422976    .4720006
+ gd_tuscany  |   .7950495    .227408     3.50   0.001     .3472931    1.242806
+   lombardy  |   1.604924   .4118297     3.90   0.000     .7940498    2.415799
+papal_state  |   2.729703   .3901291     7.00   0.000     1.961556     3.49785
+   sardinia  |   1.212871   .2706341     4.48   0.000     .6800045    1.745738
+two_sicil~s  |   3.370297    .427219     7.89   0.000     2.529121    4.211473
+    venetia  |   1.485122   .4162047     3.57   0.000     .6656336    2.304611
+             |
+        year |
+       1782  |   .0391024   .7644287     0.05   0.959    -1.466024    1.544229
+       1783  |   .8282048   1.141445     0.73   0.469     -1.41925    3.075659
+       1784  |   .8673071   1.520305     0.57   0.569    -2.126107    3.860721
+       1785  |    1.28141   1.912918     0.67   0.504    -2.485043    5.047862
+       1786  |   1.570512   2.282689     0.69   0.492    -2.924003    6.065027
+       1787  |   1.984614   2.666927     0.74   0.457    -3.266449    7.235677
+       1788  |   2.523717   3.047026     0.83   0.408    -3.475745    8.523178
+       1789  |   2.562819   3.433956     0.75   0.456    -4.198491    9.324129
+       1790  |   3.351921   3.823769     0.88   0.381    -4.176913    10.88076
+       1791  |   3.891024   4.209722     0.92   0.356    -4.397735    12.17978
+       1792  |   4.055126    4.59765     0.88   0.379    -4.997445     13.1077
+       1793  |   5.594229   5.009197     1.12   0.265    -4.268662    15.45712
+       1794  |   5.633331   5.402142     1.04   0.298     -5.00325    16.26991
+       1795  |   5.922433   5.758874     1.03   0.305    -5.416537     17.2614
+       1796  |   5.836536   6.149908     0.95   0.343    -6.272364    17.94544
+       1797  |   7.125638   6.547628     1.09   0.277    -5.766356    20.01763
+       1798  |   7.039741   6.919549     1.02   0.310     -6.58455    20.66403
+       1799  |   7.328843   7.309136     1.00   0.317    -7.062525    21.72021
+       1800  |   8.117945   7.699762     1.05   0.293     -7.04255    23.27844
+       1801  |  -.2746287   .4056587    -0.68   0.499    -1.073353    .5240955
+       1802  |   .4753713    .619023     0.77   0.443    -.7434579      1.6942
+       1803  |  -.0246287   .6266277    -0.04   0.969    -1.258431    1.209174
+       1804  |   .4753713   .7380248     0.64   0.520    -.9777673     1.92851
+       1805  |   .4753713     .43996     1.08   0.281    -.3908907    1.341633
+       1806  |  -.7746287   .5042975    -1.54   0.126    -1.767568     .218311
+       1807  |  -.3996287   .4839974    -0.83   0.410    -1.352598    .5533411
+       1808  |   .3503713   .5914806     0.59   0.554    -.8142282    1.514971
+       1809  |   .2253713   .4372729     0.52   0.607       -.6356    1.086343
+       1810  |   .7253713   .5306906     1.37   0.173    -.3195354    1.770278
+       1811  |  -.6496287   .3721407    -1.75   0.082    -1.382357       .0831
+       1812  |   .7253713    .513776     1.41   0.159    -.2862312    1.736974
+       1813  |   .2253713   .3828783     0.59   0.557    -.5284994     .979242
+       1814  |   .6003713   .7607931     0.79   0.431     -.897597     2.09834
+       1815  |   .8503713   .7567605     1.12   0.262    -.6396571      2.3404
+       1816  |   .9753713   .4848286     2.01   0.045     .0207649    1.929978
+       1817  |  -.1496287   .4245686    -0.35   0.725    -.9855857    .6863283
+       1818  |   .2253713   .3550257     0.63   0.526    -.4736588    .9244014
+       1819  |   .2253713   .5299004     0.43   0.671    -.8179795    1.268722
+       1820  |   .4753713   .6644371     0.72   0.475    -.8328763    1.783619
+             |
+pretrend_~na |  -.3729137   .3834402    -0.97   0.332    -1.127891    .3820633
+pretrend_~ma |  -.3471711   .3861965    -0.90   0.369    -1.107575    .4132328
+pretrend_g~y |  -.4195898   .3867382    -1.08   0.279     -1.18106    .3418807
+pretrend_l~y |  -.4588141   .3930308    -1.17   0.244    -1.232675    .3150464
+pretrend_p~e |  -.5214286   .3908023    -1.33   0.183    -1.290901    .2480442
+pretrend_s~a |  -.4086987   .3866376    -1.06   0.291    -1.169971    .3525738
+pretrend_t~s |  -.4386846   .3885782    -1.13   0.260    -1.203778    .3264089
+pretrend_v~a |  -.3455185   .3934225    -0.88   0.381     -1.12015    .4291132
+------------------------------------------------------------------------------
+
+. sum pred_operas if post1801==0 & year<=1820
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+ pred_operas |        160      .84375    1.198799  -.7142857          7
+
+. local premean : di %5.3f r(mean)
+
+. outreg2 using "${output}/tableA5.xls", append ctitle("Col 4") keep(copyright_
+> post1801) nocon dec(3) addtext(State FE, YES, Year FE, YES, Linear Pre-Trend,
+>  NO, State-Specific Pre-Trend, YES, Poisson, NO, Pre-Period Mean, `premean')
+D:/Giorcelli_Audit/11_opera_sensitivity/no_oneoff/Output/tableA5.xls
+dir : seeout
+
+. 
+. ***Column 5: Poisson
+. poisson pred_operas copyright_post1801 i.state1 i.year if year<=1820, vce(rob
+> ust)
+pred_operas must be greater than or equal to zero
+r(459);
+
+end of do-file
+r(459);
+
+end of do-file
+r(459);

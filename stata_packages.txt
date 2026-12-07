@@ -1,0 +1,2 @@
+Stata 17 (MP or SE), run in batch mode.
+User-written packages: reghdfe, ftools, ivreghdfe, ivreg2, ranktest, boottest.

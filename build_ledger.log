@@ -1,0 +1,13 @@
+This is XeTeX, Version 3.141592653-2.6-0.999995 (MiKTeX 23.4) (preloaded format=xelatex.fmt)
+ restricted \write18 enabled.
+entering extended mode
+! I can't find file `findings_ledger.tex'.
+<*> findings_ledger.tex
+                       
+(Press Enter to retry, or Control-C to exit)
+Please type another input file name
+! Emergency stop.
+<*> findings_ledger.tex
+                       
+No pages of output.
+Transcript written on ledger_build.log.
